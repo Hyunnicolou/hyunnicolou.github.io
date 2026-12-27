@@ -1,0 +1,354 @@
+{
+  "record": "Protocol and forecasts before recognition on the new mixtures",
+  "scope": "Public design record. The original role-swap results and the new sample inventory were available. The repeat fits on the earlier training set had begun. The new mixture outcomes were still unknown.",
+  "verification": "Compare this Git revision to the article revision. Match program bytes using SHA-256 after publication. The sample identifier covers the ordered assignment of padded audio with labels and block boundaries. See assignment_id in paired_corpus.py. This record is a research log, without a third-party registry or peer review.",
+  "protocol": {
+    "id": "matched-residual-v1",
+    "topic": "echo",
+    "slug": "same-energy-different-echo",
+    "script": "matched_speech.py",
+    "dependencies": [
+      "paired_audio.py",
+      "paired_corpus.py",
+      "paired_scores.py",
+      "refit_speech.py"
+    ],
+    "shared": "duplex_lab.py",
+    "question": "If the echo left in a mixture has the same energy, does its shape change how often a speech recognizer follows the right speaker in both directions?",
+    "estimand": "In each disjoint speaker pair, subtract the gain residual's strict success rate from the scaled lag residual's rate. Each rate averages all matched different-word pairs within this block, both polarities and all three fixed seeds. Give each speaker pair equal weight.",
+    "source": {
+      "id": "arXiv:2111.10639v1",
+      "title": "Implicit Acoustic Echo Cancellation for Keyword Spotting and Device-Directed Speech Detection",
+      "url": "https://arxiv.org/abs/2111.10639v1",
+      "authors": [
+        "Samuele Cornell",
+        "Thomas Balestri",
+        "Thibaud S\u00e9n\u00e9chal"
+      ]
+    },
+    "origin": "https://hyunnicolou.github.io/notes/full-duplex-speech/",
+    "selection": "Hold the earlier eight-word training set, selection rule and three aligned model seeds fixed. No measurements on the new recordings before commitment. Corpus counts, label and speaker availability and exact duplicate checks have been inspected. Old results and the first validation updates of the refits were available during planning.",
+    "protocol": {
+      "design": "Follow-up after seeing an unmatched contrast in the original role-swap study. The original 10 ms and 20 percent amplitude errors had different energies. Test residual shape at fixed energy using an independent set of file IDs, not the physical severity of the two device errors.",
+      "inputs": [
+        "https://storage.googleapis.com/download.tensorflow.org/data/mini_speech_commands.zip",
+        "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_test_set_v0.02.tar.gz"
+      ],
+      "training": "Use the three aligned fits of duplex_lab.py, trained again with unchanged settings and CPU thread count 3. Reproduce all 18 original training records, validation choices and mini clean counts per fit. Hold on disagreement. Do not choose a fit using the new data.",
+      "seeds": [
+        11,
+        29,
+        47
+      ],
+      "data": "Use the eight original words only. Drop every speaker prefix present anywhere in mini. Exclude any exact padded PCM from mini, silent clips and every member of a repeated candidate PCM group. Hold on label conflict. Speaker prefixes are proxies and the two archives come from the same collection.",
+      "pairing": "Shuffle sorted proxies with Python Random(37261). Pair consecutively, discard an unmatched last speaker. Continue that random stream to shuffle the file order in each block. Maximum-cardinality matching without word equality or clip reuse. Empty blocks are dropped and counted. No outcome-dependent exclusions, including clean recognition failures.",
+      "observed_before_scoring": {
+        "mini": 8000,
+        "official": 4890,
+        "keyword": 3276,
+        "unseen": 1422,
+        "unseen_speakers": 70,
+        "excluded_repeats": 154,
+        "eligible": 1268,
+        "blocks": 35,
+        "pairs": 304
+      },
+      "stopping": "One frozen sample. Require at least 26 usable blocks and 240 different-word pairs. Bind the inspected archive counts and exact assignment in the selection program. Keep either direction, including a tie, and all diagnostics.",
+      "signals": "At 16 kHz use signed tracks (a, s*b) with s=+1 and -1, then swap those same signed tracks. For each orientation u is the target, r the reference and d is r minus r shifted right 160 samples with zero fill and a truncated tail. Use unclipped u+e. Clean e=0. Unadjusted mixture e=r. Gain e=0.2*r. Lag e=0.2*norm(r)/norm(d)*d. Raw lag e=d. Window uses the same lag formula with the analysis norm. No per-mixture gain control.",
+      "norms": "Primary uses the ordinary length-16000 Euclidean norm. Secondary uses the Euclidean norm after stacking 98 uncentered length-400 frames at hop 160 with periodic Hann weights. The last 80 samples have no analysis weight. Check matched powers before and after float32 rounding. Report any remaining windowed mismatch in the primary.",
+      "outcome": "The frozen reader gets the copy instruction. The strict score is one only when both orientations identify the user word. A change by itself earns no credit. Clean sign pairs must agree. The mixture must score zero strict successes. Report singleton orientation scores as diagnostics.",
+      "secondary": "Compare window-matched lag to gain, inspect unscaled lag, per-seed and per-polarity results, and pooled paired gains and losses. No endpoint switching.",
+      "uncertainty": "Resample the 35 whole speaker-pair blocks with replacement 10000 times using NumPy PCG64(90071). Take linear percentile endpoints at 2.5 and 97.5 percent. Also leave each block out once. These are descriptive intervals conditional on this corpus, pairing and three fitted models. No significance, equivalence or device-level inference.",
+      "forecasts": "Before scorers may touch the new waveforms, request one integer in signed basis points for the primary difference from each of DeepSeek, GLM and Qwen independently. Freeze all forecasts. Compare their median to predicting zero by absolute error. Descriptive only, one target. Models see the old study summary, protocol and design counts. Model calls do not choose the intervention, the data or any scoring rule. Use the median of exactly three precommitted predictions or withhold. Calibration records determine final reviewers independently. Missing or ambiguous forecasts cannot be inferred from the observed result.",
+      "checks": "Use separate implementations for residual construction and window power. Require identical decision tables from each construction, including all three seeds and both polarities. Repeat inference from saved local tensors before publication. The feature extractor, fitting software and pairing are shared. Per-orientation maximum relative errors are 1e-10 for pre-cast target power and 1e-4 for the power reconstructed from float32 mixtures after subtraction. The direct and alternate waveforms must agree to absolute error 1e-6 on normalized samples.",
+      "boundary": "Offline perturbations, eight isolated English words, clean recordings from one collection, shared speaker-pair assignment. No adaptive canceller, microphones, dialogue, user traffic or measured system latency.",
+      "audit_counts": "Before this protocol was recorded, matching and metadata were inspected, including 77 duplicate groups, 154 excluded clips and block sizes from 1 to 39. Model outputs for these mixtures have not been computed.",
+      "scope": "The cited study concerns keyword spotting with reference information. This is an original follow-up on symmetric offline mixtures. It does not reproduce their neural system or test whether these results generalize to open-vocabulary recognition."
+    },
+    "origin_revision": "20aa2308ebb5c43ded66302a911d185bc71b847e"
+  },
+  "forecasts": {
+    "study": "matched-residual-v1",
+    "saved_at": "2026-12-27T12:16:14+00:00",
+    "predictions": {
+      "rows": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "lag_minus_gain_bp": 220
+        },
+        {
+          "model": "glm-5.2",
+          "lag_minus_gain_bp": -2000
+        },
+        {
+          "model": "qwen3-235b-a22b-instruct",
+          "lag_minus_gain_bp": 150
+        }
+      ],
+      "median_bp": 150,
+      "null_bp": 0
+    }
+  },
+  "selection_counts": {
+    "mini_clips": 8000,
+    "mini_speakers": 1750,
+    "mini_distinct_pcm": 7973,
+    "keyword_clips": 3276,
+    "keyword_speakers": 236,
+    "unseen_clips": 1422,
+    "unseen_speakers": 70,
+    "mini_pcm_conflict_groups": 0,
+    "duplicate_groups": 77,
+    "conflicting_label_groups": 0,
+    "eligible_clips": 1268,
+    "eligible_speakers": 70,
+    "by_word": {
+      "mini": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "keywords": [
+        406,
+        425,
+        412,
+        396,
+        405,
+        419,
+        411,
+        402
+      ],
+      "seen_speaker": [
+        232,
+        237,
+        248,
+        226,
+        223,
+        233,
+        235,
+        220
+      ],
+      "unseen": [
+        174,
+        188,
+        164,
+        170,
+        182,
+        186,
+        176,
+        182
+      ],
+      "mini_pcm": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "silence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "duplicate": [
+        20,
+        26,
+        12,
+        8,
+        24,
+        20,
+        30,
+        14
+      ],
+      "eligible": [
+        154,
+        162,
+        152,
+        162,
+        158,
+        166,
+        146,
+        168
+      ],
+      "unpaired": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unmatched": [
+        76,
+        85,
+        84,
+        80,
+        86,
+        88,
+        76,
+        85
+      ],
+      "used": [
+        78,
+        77,
+        68,
+        82,
+        72,
+        78,
+        70,
+        83
+      ]
+    },
+    "official_clips": 4890,
+    "n_blocks": 35,
+    "n_pairs": 304,
+    "block_sizes": [
+      7,
+      4,
+      3,
+      31,
+      11,
+      2,
+      37,
+      22,
+      39,
+      1,
+      1,
+      13,
+      4,
+      36,
+      10,
+      1,
+      1,
+      2,
+      6,
+      5,
+      1,
+      2,
+      2,
+      4,
+      5,
+      19,
+      2,
+      2,
+      2,
+      7,
+      2,
+      1,
+      4,
+      13,
+      2
+    ],
+    "word_pairs": [
+      [
+        0,
+        5,
+        5,
+        7,
+        5,
+        3,
+        5,
+        6
+      ],
+      [
+        4,
+        0,
+        4,
+        14,
+        4,
+        9,
+        6,
+        4
+      ],
+      [
+        6,
+        6,
+        0,
+        2,
+        6,
+        4,
+        3,
+        7
+      ],
+      [
+        4,
+        6,
+        7,
+        0,
+        10,
+        6,
+        5,
+        4
+      ],
+      [
+        8,
+        2,
+        4,
+        4,
+        0,
+        5,
+        6,
+        5
+      ],
+      [
+        8,
+        3,
+        5,
+        6,
+        5,
+        0,
+        4,
+        7
+      ],
+      [
+        5,
+        5,
+        4,
+        2,
+        4,
+        5,
+        0,
+        9
+      ],
+      [
+        7,
+        5,
+        5,
+        5,
+        4,
+        8,
+        7,
+        0
+      ]
+    ],
+    "empty_blocks": 0,
+    "unpaired_speakers": 0
+  },
+  "sample": {
+    "scheme": "sha256-ordered-pcm16le-labels-v1",
+    "assignment": "5465da7f99753dd5d1917fbea4349a865ab5d49fae4170d1ae260c21672d9db4"
+  },
+  "programs_sha256": {
+    "duplex_lab.py": "6a16eeec8d741d167366997a6a84dbb314cf58bd3c802e63055123b114ba22e6",
+    "matched_speech.py": "5bbb7012d39607707c316083bf846b0fbf609c214187d91ed4e3c3b9976a4c47",
+    "paired_audio.py": "b5cfc9619af84454889c39213e4ae61e2924927cf9726e5b5b70c90053ae0aa3",
+    "paired_corpus.py": "fb0a12b2ced5e01b7d9961265fd4750b5c827be8617bc5194490df84d496aa72",
+    "paired_scores.py": "31018d5a46b34dfdaf536903950bc3121518fc80036b17650c74360ab35fd550",
+    "refit_speech.py": "82b7149fa3ad452efdb5840c97734fdfb7b25c1de39991aa2341624fc4d09ffc"
+  }
+}

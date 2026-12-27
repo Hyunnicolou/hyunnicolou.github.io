@@ -17,6 +17,10 @@ npm run dev
 
 Articles live in `src/notes/`. A note needs a title, description, topic, ISO date and `draft: false` for publication. A single featured article leads the home page. Draft filtering controls the generated pages only. Every file committed to this repository is public.
 
+## A prospective test of echo shape
+
+I recorded the [design and three forecasts](public/protocols/matched-residual-v1.json) before scoring the new mixtures. The [earlier speech experiment](https://hyunnicolou.github.io/notes/full-duplex-speech/) compared two errors with very different energies. This test holds residual energy fixed and gives each of 35 speaker pairs equal weight. The sample inventory and earlier results were known at design time. Training on the earlier data had started. The public record includes the ordered sample commitment and the SHA-256 values of the scoring programs. It contains no recordings or speaker IDs.
+
 ## Check the results
 
 The [open lab](https://hyunnicolou.github.io/research/#open-lab) is a set of small, executable studies. Some test a choice made by a language model against a simpler rule. The models can be wrong. The protocols, comparisons and negative findings are part of the record.
