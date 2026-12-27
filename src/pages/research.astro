@@ -17,7 +17,8 @@ const published=new Set((await visibleNotes()).map(n=>n.id));
     <div><h2>Listening while speaking</h2>
     <p>I helped train and align speech language models, then led work on streaming inference and the serving layer for full-duplex voice interaction. I also built cascaded speech pipelines and worked on speech translation and synthesis.</p>
     <p>For a voice system, I want to measure both how quickly a reply starts and how quickly it stops when someone takes the floor. I made a small timing model so you can vary the amount of queued audio independently of the time it takes to recognize the interruption.</p>
-    <div class="mini-actions">{published.has('voice-interruptions') && <a href="/notes/voice-interruptions/">Try the illustration</a>}<a href="/examples/duplex_timing.py" download>Python example</a></div></div>
+    <p>I also built a packet replay test. It measures the last frame of an interrupted answer in a synthetic audio stream, even if that answer resumes after a gap.</p>
+    <div class="mini-actions">{published.has('voice-interruptions') && <a href="/notes/voice-interruptions/">Try the two demos</a>}<a href="/examples/packet_replay.py" download>Run the PCM test</a><a href="/packet-replay.csv" download>Simulated traces</a></div></div>
   </section>
   <section class="work">
     <aside>Public manuscript</aside>

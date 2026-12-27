@@ -19,14 +19,18 @@ Articles live in `src/notes/`. A note needs a title, description, topic, ISO dat
 
 ## Reproduce the examples
 
-The two short Python scripts use the standard library. They run without model weights, audio recordings or network access.
+The examples use the Python 3.9+ standard library. They run without model weights, audio recordings or network access.
 
 ```sh
 python3 -B public/examples/duplex_timing.py
+python3 -B public/examples/packet_replay.py
 python3 -B public/examples/feedback_control.py
+python3 -B tests/examples.py
 ```
 
-The timing model and eight-box task are teaching examples. The Voxtral figure, [CSV](https://hyunnicolou.github.io/voxtral.csv) and table are derived from the [published measurements](https://github.com/Hyunnicolou/fp8-kv-audio-llm/blob/68b236383ac23c06e650d5a5bce84ab27a2bb118/data/throughput_sweep.json) by Guo Jiaqi, Sun Ying, Wu Yue and Guo Fengyi. Values were selected, relabelled and reformatted. The measurement data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The timing model and eight-box task are teaching examples. The [packet replay](https://hyunnicolou.github.io/notes/voice-interruptions/) uses synthetic PCM buffers. Two 20 ms frames are already committed at cancellation. The experiment tests one late packet under three policies and ten arrival times. `A` marks old audio, `B` marks new audio, and `.` marks silence. The [replay CSV](https://hyunnicolou.github.io/packet-replay.csv) reports the duration of all A frames separately from the endpoint of the first run and the endpoint of the last A frame. Use `python3 -B public/examples/packet_replay.py --json` to regenerate the values in `src/data/packet-replay.json`.
+
+The Voxtral figure, [CSV](https://hyunnicolou.github.io/voxtral.csv) and table are derived from the [published measurements](https://github.com/Hyunnicolou/fp8-kv-audio-llm/blob/68b236383ac23c06e650d5a5bce84ab27a2bb118/data/throughput_sweep.json) by Guo Jiaqi, Sun Ying, Wu Yue and Guo Fengyi. Values were selected, relabelled and reformatted. The measurement data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Credits
 

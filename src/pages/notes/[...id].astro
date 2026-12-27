@@ -1,6 +1,7 @@
 ---
 import Journal from '../../layouts/Journal.astro';
 import Timing from '../../components/Timing.astro';
+import PacketReplay from '../../components/PacketReplay.astro';
 import Throughput from '../../components/Throughput.astro';
 import Control from '../../components/Control.astro';
 import CheckClaim from '../../components/CheckClaim.astro';
@@ -17,6 +18,8 @@ const body=post.rendered?.html ?? '';
 if(!body) throw new Error('Missing Markdown content for '+post.id);
 const parts=body.split(/<!--\s*figure\s*-->|<div data-figure(?:="")?><\/div>/);
 if(figure && parts.length!==2)throw new Error('Unexpected figure marker in '+post.id+' '+parts.length);
+const followUp=parts[1]?.split(/<!--\s*replay\s*-->/) ?? [];
+if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Error('Unexpected replay in '+post.id);
 ---
 <Journal title={d.title} summary={d.description} article date={d.date}>
   <article class="reader">
@@ -31,7 +34,9 @@ if(figure && parts.length!==2)throw new Error('Unexpected figure marker in '+pos
       {figure==='voxtral' && <Throughput />}
       {figure==='control' && <Control />}
       {figure==='citations' && <CheckClaim />}
-      {parts[1] && <Fragment set:html={parts[1]}/>}
+      {followUp[0] && <Fragment set:html={followUp[0]}/>}
+      {followUp.length===2 && <PacketReplay/>}
+      {followUp[1] && <Fragment set:html={followUp[1]}/>}
     </div>
     <div class="after">
       {next && <div><span>Read next</span><h2><a href={notePath(next)}>{next.data.title}</a></h2></div>}

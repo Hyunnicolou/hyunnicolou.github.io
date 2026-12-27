@@ -1,0 +1,78 @@
+---
+import rows from '../data/packet-replay.json';
+const labels={cancel:'Cancel only',clear:'Also clear the queue',guard:'Clear and check the turn'};
+const shown=rows.filter(row=>row.arrival_ms===120);
+const symbols:Record<string,string>={A:'old answer',B:'new answer','.':'silence'};
+---
+<figure class="replay" data-traces={JSON.stringify(rows)} aria-label="Synthetic PCM output after cancellation">
+  <div class="plot-title"><strong>When does the old answer end?</strong></div>
+  <div class="legend">
+    <span><i class="queue"></i>A · Old answer</span>
+    <span><i class="decision"></i>B · New answer</span>
+    <span><i class="quiet"></i>Silence</span>
+  </div>
+  <div class="arrival">
+    <label for="arrival-ms">Old packet arrives at <output for="arrival-ms" id="arrival-time">120 ms</output></label>
+    <input id="arrival-ms" type="range" min="20" max="200" step="20" value="120" hidden aria-describedby="packet-key"/>
+  </div>
+  {shown.map(row=><div data-policy={row.policy}>
+    <div class="bar-label"><span>{labels[row.policy as keyof typeof labels]}</span><output>{row.last_old_end_ms} ms</output></div>
+    <div class="frames" role="img" aria-label={row.trace.split('').map(x=>symbols[x]).join(', ')}>
+      {row.trace.split('').map(ch=><span data-marker={ch} aria-hidden="true">{ch==='.'?'':ch}</span>)}
+    </div>
+  </div>)}
+  <div class="axis" aria-hidden="true"><span>0</span><span>60</span><span>120</span><span>180</span><span>240 ms</span></div>
+  <figcaption id="packet-key">Each block is 20 ms of output. The clock starts when the player receives the cancellation. The numbers on the right mark the end of the last A frame.</figcaption>
+  <p class="replay-note" aria-live="polite">After a queue clear, the first run of A ends at 40 ms. A returns and ends at 140 ms.</p>
+  <div class="mini-actions"><a href="/examples/packet_replay.py" download>Download Python</a><a href="/packet-replay.csv" download>All 30 simulated traces (CSV)</a></div>
+</figure>
+<script is:inline>
+document.querySelectorAll('.replay[data-traces]').forEach(el=>{
+  if(el.dataset.ready) return;
+  el.dataset.ready='yes';
+  const data=JSON.parse(el.dataset.traces);
+  const input=el.querySelector('input');
+  const symbols={'A':'old answer','B':'new answer','.':'silence'};
+  function redraw(){
+    const t=Number(input.value);
+    input.setAttribute('aria-valuetext',t+' milliseconds after cancellation');
+    el.querySelector('#arrival-time').textContent=t+' ms';
+    for(const r of data.filter(d=>d.arrival_ms===t)){
+      const line=el.querySelector('[data-policy="'+r.policy+'"]');
+      line.querySelector('output').textContent=r.last_old_end_ms+' ms';
+      line.querySelector('.frames').setAttribute('aria-label',Array.from(r.trace,c=>symbols[c]).join(', '));
+      line.querySelectorAll('[data-marker]').forEach((cell,j)=>{
+        const ch=r.trace[j];
+        cell.dataset.marker=ch;
+        cell.textContent=ch==='.'?'':ch;
+      });
+      if(r.policy==='clear'){
+        el.querySelector('.replay-note').textContent='After a queue clear, the first run of A ends at '+r.first_run_end_ms+' ms. A returns and ends at '+r.last_old_end_ms+' ms.';
+      }
+    }
+  }
+  input.hidden=false;
+  input.addEventListener('input',redraw);
+  redraw();
+});
+</script>
+<style>
+  .replay{font:15px/1.5 var(--sans);margin:32px 0;padding:25px 0;border-block:1px solid var(--rule);color:var(--ink);font-variant-numeric:tabular-nums}
+  .replay .quiet,.frames span{background:#edf0f6}
+  .replay .legend{margin:0 0 21px}
+  .arrival label{display:flex;justify-content:space-between;align-items:baseline;gap:9px}
+  .arrival input{margin-top:8px;}
+  .arrival output{color:var(--blue);font-weight:600}
+  .bar-label{margin:14px 0 5px}
+  .frames{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+  .frames span{display:grid;place-items:center;height:30px;color:#fff;font-size:13px}
+  .frames [data-marker=A]{background:var(--orange)}
+  .frames [data-marker=B]{background:var(--blue)}
+  .axis{display:grid;grid-template-columns:repeat(4,1fr) 0;margin:5px 0 16px;color:var(--muted);font-size:13px}
+  .axis span{transform:translateX(-50%);justify-self:start;white-space:nowrap}
+  .axis span:first-child{transform:none}
+  .axis span:last-child{transform:translateX(-100%)}
+  .replay figcaption{font-size:14px;color:var(--muted)}
+  .replay-note{margin:13px 0 17px;font:19px/1.42 var(--serif)}
+  @media(max-width:440px){.frames{gap:2px}.frames span{height:25px;font-size:12px}.replay .legend{font-size:13px}}
+</style>

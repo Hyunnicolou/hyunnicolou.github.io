@@ -45,7 +45,19 @@ I tried this with labeled chunks in a small Python player. At cancellation, chun
 
 The middle row is the one I’d include in a regression test. It gets rid of `A1`, so an immediate check passes. Only later does the old answer slip back in.
 
-This replay checks software ordering. To test what a person would hear, I’d repeat it with distinct tones for A and B, capture the output and check for the first tone after the interruption.
+## A test that catches the second ending
+
+I repeated the test with two synthetic signals. Each A packet carries a 400 Hz tone and each B packet a 1,000 Hz tone. The player writes 16-bit PCM samples to an in-memory buffer at 16 kHz. A separate function gets only the samples. It counts cycles in each 20 ms frame to identify which signal came out.
+
+For this test, start the clock when the player gets the cancellation. Two frames of A are already committed to the device and one is waiting in software. The B packets arrive at 0 and 40 ms. A late A packet arrives somewhere between 20 and 200 ms. Packets join the queue before each playback step. On a tie, B joins first.
+
+<!--replay-->
+
+At 120 ms, clearing the queue cuts the total amount of old audio from 80 to 60 ms. The last old sample still arrives at the same time under both policies. You can see why in the middle row. Two blue frames play, there’s a gap, and then the orange frame turns up on its own.
+
+Across all ten arrival times, clearing the queue and checking the turn on arrival kept A inside the first 40 ms. That’s the limit imposed by the two frames already committed in this player.
+
+This is a deterministic software test. It has no microphone, network or physical speaker. The detector works with these perfectly aligned tones. I’d need an output recording and a detector that tolerates clock drift and noise to make a claim about a real device.
 
 The [Twilio Media Streams documentation](https://www.twilio.com/docs/voice/media-streams/websocket-messages#send-a-clear-message) gives a concrete example of clearing buffered audio. The [LiveKit guide to turn handling](https://docs.livekit.io/agents/logic/turns/) covers the earlier decision of when a speaker is taking the floor.
 
@@ -55,4 +67,4 @@ There’s one more place to look for the cancelled answer. Suppose the assistant
 
 I’d compare three records for the same turn. What did the model generate? What did the player acknowledge? What reached the audio output? They can disagree. Recording that disagreement makes an interruption much easier to debug.
 
-[Download the timing example in Python](/examples/duplex_timing.py). It runs offline using only the standard library. It checks the timing arithmetic and replays the late packet using labels alone.
+[Run the timing and ordering checks](/examples/duplex_timing.py) or [repeat the signal experiment](/examples/packet_replay.py) with Python 3.9 or later. Both scripts use only the standard library. The signal experiment prints its observations without playing sound.

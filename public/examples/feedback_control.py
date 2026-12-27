@@ -13,7 +13,7 @@ class Round(NamedTuple):
 
 
 def run(target, use_feedback):
-    if target not in range(0, 9):
+    if type(target) is not int or target not in range(0, 9):
         raise ValueError("Choose a target threshold from 0 to 8.")
     threshold = 2
     results = []

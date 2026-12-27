@@ -1,0 +1,242 @@
+[
+  {
+    "arrival_ms": 20,
+    "policy": "cancel",
+    "trace": "AAABAB......",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 100,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 20,
+    "policy": "clear",
+    "trace": "AABAB.......",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 80,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 20,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 40,
+    "policy": "cancel",
+    "trace": "AAABBA......",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 120,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 40,
+    "policy": "clear",
+    "trace": "AABBA.......",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 100,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 40,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 60,
+    "policy": "cancel",
+    "trace": "AAABBA......",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 120,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 60,
+    "policy": "clear",
+    "trace": "AABBA.......",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 100,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 60,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 80,
+    "policy": "cancel",
+    "trace": "AAABBA......",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 120,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 80,
+    "policy": "clear",
+    "trace": "AABBA.......",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 100,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 80,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 100,
+    "policy": "cancel",
+    "trace": "AAABBA......",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 120,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 100,
+    "policy": "clear",
+    "trace": "AABB.A......",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 120,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 100,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 120,
+    "policy": "cancel",
+    "trace": "AAABB.A.....",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 140,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 120,
+    "policy": "clear",
+    "trace": "AABB..A.....",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 140,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 120,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 140,
+    "policy": "cancel",
+    "trace": "AAABB..A....",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 160,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 140,
+    "policy": "clear",
+    "trace": "AABB...A....",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 160,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 140,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 160,
+    "policy": "cancel",
+    "trace": "AAABB...A...",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 180,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 160,
+    "policy": "clear",
+    "trace": "AABB....A...",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 180,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 160,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 180,
+    "policy": "cancel",
+    "trace": "AAABB....A..",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 200,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 180,
+    "policy": "clear",
+    "trace": "AABB.....A..",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 200,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 180,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  },
+  {
+    "arrival_ms": 200,
+    "policy": "cancel",
+    "trace": "AAABB.....A.",
+    "first_run_end_ms": 60,
+    "last_old_end_ms": 220,
+    "old_duration_ms": 80
+  },
+  {
+    "arrival_ms": 200,
+    "policy": "clear",
+    "trace": "AABB......A.",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 220,
+    "old_duration_ms": 60
+  },
+  {
+    "arrival_ms": 200,
+    "policy": "guard",
+    "trace": "AABB........",
+    "first_run_end_ms": 40,
+    "last_old_end_ms": 40,
+    "old_duration_ms": 40
+  }
+]

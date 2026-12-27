@@ -20,6 +20,7 @@ test('All HTML pages have one heading and the configured canonical URL',()=>{
     const card = html.match(/property="og:image" content="([^"]+)"/);
     assert(card && existsSync(join(root,new URL(card[1]).pathname)),p+' social preview');
     assert(!html.includes('<!--figure-->'));
+    assert(!html.includes('<!--replay-->'));
     assert(!html.includes('undefined</'));
   }
 });
@@ -61,6 +62,8 @@ test('The data table and all exported means match their observations',()=>{
 });
 test('The article examples are readable without executing client-side code',()=>{
  assert(get('notes/voice-interruptions/index.html').includes('400 ms'));
+  assert(get('notes/voice-interruptions/index.html').includes('A returns and ends at 140 ms.'));
+  assert.equal(get('packet-replay.csv').trim().split('\n').length,31);
  assert(get('notes/feedback-control/index.html').includes('8/8'));
  assert(get('notes/citation-test/index.html').includes('<summary>'));
  assert(get('notes/fp8-voxtral/index.html').includes('<table>'));

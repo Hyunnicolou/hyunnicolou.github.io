@@ -9,7 +9,7 @@ const segments = [['decision','Decision'],['queue','Queue'],['device','Device']]
   <div class="track" aria-hidden="true"><i class="decision"></i><i class="device"></i><i class="queue"></i></div>
   <div class="bar-label">Also clear the queue <output data-time="clear">160 ms</output></div>
   <div class="track" aria-hidden="true"><i class="decision"></i><i class="device"></i></div>
-  <div class="sliders">
+  <div class="sliders" hidden>
     <label>Decision delay <output data-value="decision">120 ms</output><input type="range" name="decision" min="40" max="320" step="20" value="120" aria-label="Decision delay in milliseconds"/></label>
     <label>Queued audio <output data-value="queue">240 ms</output><input type="range" name="queue" min="0" max="500" step="20" value="240" aria-label="Queued audio in milliseconds"/></label>
   </div>
@@ -20,6 +20,7 @@ document.querySelectorAll('[data-timing]').forEach(function(el){
  if(el.dataset.ready) return;
  el.dataset.ready='yes';
  const pick=(s)=>el.querySelector(s);
+ pick('.sliders').hidden=false;
  function updateTiming() {
    const d=Number(pick('[name=decision]').value);
    const q=Number(pick('[name=queue]').value);
