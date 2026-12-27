@@ -1,0 +1,194 @@
+{
+  "experiment": "read-the-targets-directly",
+  "words": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "no",
+    "yes",
+    "stop",
+    "go"
+  ],
+  "shift": 7,
+  "pytorch": "2.8.0",
+  "runs": [
+    {
+      "seed": 11,
+      "original": {
+        "copy": {
+          "correct": 8,
+          "predictions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "opposite": {
+          "correct": 8,
+          "predictions": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6
+          ]
+        }
+      },
+      "rolled": {
+        "copy": {
+          "correct": 0,
+          "predictions": [
+            2,
+            5,
+            3,
+            7,
+            0,
+            4,
+            7,
+            0
+          ]
+        },
+        "opposite": {
+          "correct": 1,
+          "predictions": [
+            4,
+            4,
+            4,
+            6,
+            1,
+            5,
+            7,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "original": {
+        "copy": {
+          "correct": 8,
+          "predictions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "opposite": {
+          "correct": 8,
+          "predictions": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6
+          ]
+        }
+      },
+      "rolled": {
+        "copy": {
+          "correct": 3,
+          "predictions": [
+            0,
+            3,
+            5,
+            3,
+            3,
+            5,
+            5,
+            4
+          ]
+        },
+        "opposite": {
+          "correct": 2,
+          "predictions": [
+            1,
+            2,
+            5,
+            2,
+            2,
+            5,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "original": {
+        "copy": {
+          "correct": 8,
+          "predictions": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "opposite": {
+          "correct": 8,
+          "predictions": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6
+          ]
+        }
+      },
+      "rolled": {
+        "copy": {
+          "correct": 0,
+          "predictions": [
+            5,
+            7,
+            5,
+            5,
+            2,
+            2,
+            2,
+            6
+          ]
+        },
+        "opposite": {
+          "correct": 0,
+          "predictions": [
+            5,
+            5,
+            4,
+            4,
+            3,
+            7,
+            3,
+            7
+          ]
+        }
+      }
+    }
+  ]
+}

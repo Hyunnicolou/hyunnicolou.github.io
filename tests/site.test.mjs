@@ -10,6 +10,14 @@ const loc = page => '/' + page.replace(/index\.html$/,'');
 const feed=get('rss.xml');
 const map=get('sitemap.xml');
 const articles=pages.filter(p=>p.startsWith('notes/'));
+test('Continued shell commands preserve their full text and stable highlighting',()=>{
+  const article=get('notes/sixteen-echo-taps/index.html');
+  const source=readFileSync('src/notes/sixteen-echo-taps.md','utf8');
+  const command=source.split('\n').find(s=>s.startsWith('python room_memory.py ') && s.endsWith(' \\'));
+  assert(command);
+  assert(article.includes('<span style="color:#6F42C1">'+command+'</span>'));
+  assert(article.includes('  AIR_wav_files.zip</span>'));
+});
 test('All HTML pages have one heading and the configured canonical URL',()=>{
   assert(pages.includes('index.html') && pages.includes('research/index.html') && pages.includes('about/index.html'));
   for(const p of pages) {
@@ -19,6 +27,8 @@ test('All HTML pages have one heading and the configured canonical URL',()=>{
     assert(html.includes('rel="canonical" href="'+host+loc(p)+'"'),p);
     const card = html.match(/property="og:image" content="([^"]+)"/);
     assert(card && existsSync(join(root,new URL(card[1]).pathname)),p+' social preview');
+    assert(!/<script\b[^>]*\bsrc\s*=/i.test(html),p+' unexpected script dependency');
+    assert(!html.includes('<!--training-->'));
     assert(!html.includes('<!--figure-->'));
     assert(!html.includes('<!--replay-->'));
     assert(!html.includes('undefined</'));

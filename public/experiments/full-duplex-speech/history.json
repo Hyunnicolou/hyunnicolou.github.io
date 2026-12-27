@@ -1,0 +1,16 @@
+{
+  "orders": 120,
+  "correct_boundaries": 120,
+  "other_session_ok": 120,
+  "incorrect_if_last_event_wins": 90,
+  "incorrect_if_last_player_position_wins": 60,
+  "rejects_if_progress_must_arrive_in_order": 0,
+  "extra_progress": {
+    "orders": 720,
+    "correct_boundaries": 720,
+    "other_session_ok": 720,
+    "incorrect_if_last_event_wins": 432,
+    "incorrect_if_last_player_position_wins": 240,
+    "rejects_if_progress_must_arrive_in_order": 120
+  }
+}

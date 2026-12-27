@@ -1,0 +1,51 @@
+{
+  "projected_lengths": [
+    3,
+    1
+  ],
+  "supervised_targets": 4,
+  "speech_rows_with_gradient": 4,
+  "speech_rows_if_hidden": 0,
+  "max_abs_logit_errors": {
+    "correct": {
+      "prefill": [
+        5.551115123125783e-16,
+        5.551115123125783e-16
+      ],
+      "after_one_token": [
+        4.440892098500626e-16,
+        0.0
+      ]
+    },
+    "physical_index": {
+      "prefill": [
+        5.551115123125783e-16,
+        2.342249447940392
+      ],
+      "after_one_token": [
+        4.440892098500626e-16,
+        2.960611557899464
+      ]
+    },
+    "count_marker_once": {
+      "prefill": [
+        5.551115123125783e-16,
+        5.551115123125783e-16
+      ],
+      "after_one_token": [
+        2.451731709511268,
+        0.0
+      ]
+    },
+    "attend_to_padding": {
+      "prefill": [
+        5.551115123125783e-16,
+        1.8210987037725541
+      ],
+      "after_one_token": [
+        4.440892098500626e-16,
+        0.7002255836172555
+      ]
+    }
+  }
+}

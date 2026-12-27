@@ -5,7 +5,6 @@ topic: "Speech"
 tags: ["full-duplex speech", "audio", "latency"]
 date: 2026-12-27
 draft: false
-featured: true
 order: 1
 cover: "/images/sound-wave.webp"
 dataFigure: "duplex"
@@ -66,5 +65,7 @@ The [Twilio Media Streams documentation](https://www.twilio.com/docs/voice/media
 There’s one more place to look for the cancelled answer. Suppose the assistant produced “Take a left on Pine Street,” but you heard only “Take a left.” If the next turn assumes you already heard the street name, a fast interruption has still left the conversation in a strange state.
 
 I’d compare three records for the same turn. What did the model generate? What did the player acknowledge? What reached the audio output? They can disagree. Recording that disagreement makes an interruption much easier to debug.
+
+In [Building a Full-Duplex Voice Assistant](/notes/full-duplex-speech/#deployment-ends-at-the-player), I test that last question by changing the order of five messages and checking the exact words that survive in history.
 
 [Run the timing and ordering checks](/examples/duplex_timing.py) or [repeat the signal experiment](/examples/packet_replay.py) with Python 3.9 or later. Both scripts use only the standard library. The signal experiment prints its observations without playing sound.

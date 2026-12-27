@@ -1,0 +1,33 @@
+{
+  "experiment": "balanced-batch-diagnostic",
+  "pytorch": "2.8.0",
+  "threads": 1,
+  "seed": 11,
+  "anchor_weight": 1.0,
+  "validation_selected_epoch": 16,
+  "clips_per_word": {
+    "down": 4,
+    "up": 4,
+    "left": 4,
+    "right": 4,
+    "no": 4,
+    "yes": 4,
+    "stop": 4,
+    "go": 4
+  },
+  "agreement": {
+    "clips": 32,
+    "prompts": 2,
+    "reuse_max_abs_logit_delta": 0.0,
+    "batch_max_abs_logit_delta": 2.384185791015625e-06,
+    "reused_correct_vs_recomputed": 64,
+    "batch_correct_vs_single": 64
+  },
+  "order_agreement": 64,
+  "label_correct": {
+    "copy": 29,
+    "opposite": 30,
+    "both": 29
+  },
+  "purpose": "Implementation agreement on a separate fit. Top-1 agreement is not accuracy."
+}

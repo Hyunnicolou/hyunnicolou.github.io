@@ -1,6 +1,8 @@
 ---
 import Journal from '../../layouts/Journal.astro';
 import Timing from '../../components/Timing.astro';
+import SpeechLab from '../../components/SpeechLab.astro';
+import TrainingProbe from '../../components/TrainingProbe.astro';
 import PacketReplay from '../../components/PacketReplay.astro';
 import Throughput from '../../components/Throughput.astro';
 import Control from '../../components/Control.astro';
@@ -18,6 +20,8 @@ const body=post.rendered?.html ?? '';
 if(!body) throw new Error('Missing Markdown content for '+post.id);
 const parts=body.split(/<!--\s*figure\s*-->|<div data-figure(?:="")?><\/div>/);
 if(figure && parts.length!==2)throw new Error('Unexpected figure marker in '+post.id+' '+parts.length);
+const intro=parts[0].split(/<!--\s*training\s*-->/);
+if(intro.length!==(figure==='speechlab'?2:1))throw new Error('Unexpected training panel in '+post.id);
 const followUp=parts[1]?.split(/<!--\s*replay\s*-->/) ?? [];
 if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Error('Unexpected replay in '+post.id);
 ---
@@ -29,8 +33,11 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       <div class="byline"><a href="/about/">{d.author}</a>{d.date && <time datetime={d.date.toISOString()}>{humanDate(d.date)}</time>}<span>{minutes(post)} min read</span></div>
     </header>
     <div class="prose">
-      <Fragment set:html={parts[0]} />
+      <Fragment set:html={intro[0]} />
+      {figure==='speechlab' && <TrainingProbe/>}
+      {intro[1] && <Fragment set:html={intro[1]}/>}
       {figure==='duplex' && <Timing />}
+      {figure==='speechlab' && <SpeechLab />}
       {figure==='voxtral' && <Throughput />}
       {figure==='control' && <Control />}
       {figure==='citations' && <CheckClaim />}

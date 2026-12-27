@@ -1,0 +1,101 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+type Run = {
+  anchor_weight: number;
+  seed: number;
+  epoch: number;
+  validation_copy_correct: number;
+  curve: {epoch:number;validation_copy_correct:number}[];
+  clean:{copy:number;opposite:number};
+};
+const data = (key:string) => JSON.parse(readFileSync(join(process.cwd(),'public','experiments','full-duplex-speech',key+'.json'),'utf8'));
+const study = data('results');
+const control = data('anchor-control');
+const valid = study.splits[1].clips;
+const held = study.splits[2].clips;
+const value = (n:number,total:number) => (100*n/total).toFixed(1)+'%';
+const fits: Run[] = study.runs;
+const groups: [string,Run[]][] = [
+  ['Copy', fits.filter(r=>r.anchor_weight===0)],
+  ['Aligned', fits.filter(r=>r.anchor_weight===1)],
+  ['Rolled', control.runs],
+];
+const x = (i:number) => 8 + (i-1)*12;
+const y = (n:number) => Number((86-80*n/valid).toFixed(3));
+const seeds = [11,29,47];
+const panes = seeds.map(seed=>groups.map(([name,runs])=>{
+  const row = runs.find(r=>r.seed===seed);
+  if(!row || row.curve.length!==18 ||
+    row.curve.some((p,i)=>p.epoch!==i+1 || !Number.isInteger(p.validation_copy_correct) ||
+    p.validation_copy_correct<0 || p.validation_copy_correct>valid))throw Error('Incomplete training run');
+  const n = Math.max(...row.curve.map(p=>p.validation_copy_correct));
+  const best = row.curve.find(p=>p.validation_copy_correct===n)!;
+  if(best.epoch!==row.epoch || n!==row.validation_copy_correct)throw Error('Unexpected checkpoint');
+  const points = row.curve.map(p=>x(p.epoch)+','+y(p.validation_copy_correct)).join(' ');
+  return {name,points,epoch:best.epoch,x:x(best.epoch),y:y(n),score:value(n,valid),
+    correct:n,copy:value(row.clean.copy,held),opposite:value(row.clean.opposite,held)};
+}));
+---
+<figure class="fit-view" data-fit-view>
+  <figcaption>What would you keep?</figcaption>
+  <p>Each line shows validation accuracy on <em>copy</em> over 18 epochs. I kept the earliest checkpoint with the highest score, marked by a dot. Then I tested both instructions on held-out speaker IDs.</p>
+  <fieldset>
+    <legend class="sr-only">Training seed</legend>
+    <span class="seed-label" aria-hidden="true">Seed</span>
+    {seeds.map((seed,i)=><Fragment>
+      <input class="sr-only" type="radio" name="fit-seed" id={'fit-'+seed} value={seed} checked={i===0} aria-controls={'fits-'+seed}/>
+      <label for={'fit-'+seed}>{seed}</label>
+    </Fragment>)}
+    {panes.map((rows,i)=>
+      <div id={'fits-'+seeds[i]} class="plot" data-fit-seed={seeds[i]}>
+        {rows.map(r=><section data-objective={r.name}>
+          <h4>{r.name}</h4>
+          <svg viewBox="0 0 220 96" role="img" aria-label={r.name+' validation copy accuracy. First maximum at epoch '+r.epoch+', '+r.correct+' of '+valid+'.'}>
+            <path d="M8 6H212M8 46H212M8 86H212" stroke="var(--rule)" fill="none"/>
+            <line x1={r.x} y1={r.y} x2={r.x} y2="86" stroke="var(--orange)" stroke-dasharray="3 3"/>
+            <polyline points={r.points} fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx={r.x} cy={r.y} r="5.3" fill="var(--orange)" stroke="var(--paper)" stroke-width="1.5"/>
+          </svg>
+          <div class="peak"><span>Epoch {r.epoch}</span><span>{r.score}</span></div>
+          <div class="pair">
+            <div><span>Copy</span><strong>{r.copy}</strong></div>
+            <div><span>Opposite</span><strong>{r.opposite}</strong></div>
+          </div>
+        </section>)}
+      </div>)}
+  </fieldset>
+  <small>Each chart runs from 0% to 100%. The two scores below each curve use the same {held.toLocaleString('en-US')} test clips. <a href="/experiments/full-duplex-speech/results.json">Original fits</a> · <a href="/experiments/full-duplex-speech/anchor-control.json">Rolled fits</a></small>
+</figure>
+<style>
+  .fit-view{font:15px/1.45 var(--sans);color:var(--ink);margin:30px 0;border-block:1px solid var(--rule);padding:22px 0 19px;font-variant-numeric:tabular-nums}
+  figcaption{font:400 clamp(25px,2.9vw,32px)/1.1 var(--display);letter-spacing:-.024em}
+  p{font:400 17px/1.48 var(--serif);margin:13px 0 17px;color:var(--text)}
+  fieldset{padding:0;margin:0;border:0;min-width:0}
+  .seed-label{margin-right:12px;font-size:14px;color:var(--muted)}
+  label{display:inline-flex;align-items:center;justify-content:center;margin-right:5px;height:36px;min-width:48px;border:1px solid var(--rule);border-radius:6px;cursor:pointer;line-height:1}
+  label:hover{border-color:var(--blue)}
+  input:checked+label{background:var(--blue);color:white;border-color:var(--blue)}
+  input:focus-visible+label{outline:2px solid var(--blue);outline-offset:3px}
+  .plot{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(11px,3vw,25px);margin:21px 0 16px}
+  #fit-11:checked~#fits-11,#fit-29:checked~#fits-29,#fit-47:checked~#fits-47{display:grid}
+  h4{font:500 17px/1.2 var(--sans);margin:0 0 8px}
+  svg{width:100%;height:auto;display:block;overflow:visible}
+  .peak,.pair>div{display:flex;align-items:baseline;justify-content:space-between}
+  .peak{color:var(--orange);font-size:14px}
+  .pair{margin-top:13px;padding-top:9px;border-top:1px solid var(--rule)}
+  .pair span,small{font-size:14px;color:var(--muted)}
+  .pair strong{font-weight:500;color:var(--ink);font-size:17px}
+  .pair div+div{margin-top:5px}
+  small{display:block;line-height:1.5}
+  @media(max-width:620px){
+    .plot{grid-template-columns:1fr;gap:15px;margin:17px 0}
+    section{border-top:1px solid var(--rule);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(10px,5vw,24px)}
+    h4{grid-column:1/-1;margin-bottom:5px;font-size:16px}
+    svg{align-self:center}
+    .peak{grid-column:1;grid-row:3;font-size:13px}
+    .pair{grid-column:2;grid-row:2/4;align-self:center;margin:0;border:0;padding:0}
+    .pair span{font-size:13px}.pair strong{font-size:15px}
+  }
+</style>

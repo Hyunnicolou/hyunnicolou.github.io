@@ -1,0 +1,63 @@
+{
+  "unit": "One 98-frame input and two instructions, one product-accumulation per dense coefficient.",
+  "excludes": [
+    "feature extraction",
+    "pooling",
+    "bias",
+    "normalization",
+    "activations",
+    "pointwise operations",
+    "memory movement",
+    "scheduling",
+    "wall time"
+  ],
+  "fixture": "Eight synthetic inputs with randomly initialized dense networks. No recognition claim.",
+  "paths": {
+    "repeat": {
+      "dense_macs": 12133120,
+      "parts": {
+        "convolution": 12078080,
+        "projection": 8192,
+        "recurrence": 46080,
+        "vocabulary": 768
+      },
+      "calls": {
+        "convolution": 8,
+        "projection": 2,
+        "recurrence": 4,
+        "vocabulary": 2
+      }
+    },
+    "share_vector": {
+      "dense_macs": 6089984,
+      "parts": {
+        "convolution": 6039040,
+        "projection": 4096,
+        "recurrence": 46080,
+        "vocabulary": 768
+      },
+      "calls": {
+        "convolution": 4,
+        "projection": 1,
+        "recurrence": 4,
+        "vocabulary": 2
+      }
+    },
+    "share_prefix": {
+      "dense_macs": 6078464,
+      "parts": {
+        "convolution": 6039040,
+        "projection": 4096,
+        "recurrence": 34560,
+        "vocabulary": 768
+      },
+      "calls": {
+        "convolution": 4,
+        "projection": 1,
+        "recurrence": 3,
+        "vocabulary": 2
+      }
+    }
+  },
+  "exact_logit_agreement": true
+}

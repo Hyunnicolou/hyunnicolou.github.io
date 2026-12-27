@@ -1,0 +1,240 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {compact?: boolean}
+const {compact=false}=Astro.props;
+const root = join(process.cwd(),'public','experiments','full-duplex-speech');
+const lab = JSON.parse(readFileSync(join(root,'results.json'),'utf8'));
+const data = JSON.parse(readFileSync(join(root,'envelopes.json'),'utf8'));
+const run = lab.runs.find((v:{seed:number,anchor_weight:number})=>v.seed===11 && v.anchor_weight===1);
+const far:string[] = lab.example_reference;
+const near:string[] = lab.example_user;
+const conditions = [
+  ['microphone','None'],
+  ['exact','Exact'],
+  ['gain_0.8','80% gain'],
+  ['late_10ms','10 ms late']
+];
+if (!run || far.join('/')!=='up/down' || near.join('/')!=='down/up') throw new Error('Unexpected illustrative trial');
+const initial = 'microphone';
+const count = run.roles[initial].different.pairs;
+const rows = conditions.flatMap(([name])=>far.map((word,i)=>{
+  const e=run.roles[name].different;
+  const trace:number[]=data.traces[word][name];
+  const prediction:string=run.roles[name].example[i];
+  if(!prediction || trace.length!==50 || trace.some(x=>!Number.isFinite(x)||x<0||x>1)) throw new Error('Missing measured condition');
+  return {name,word,prediction,answer:near[i],trace,correct:e.both,total:e.pairs};
+}));
+const first=rows[0];
+const label=(v:string)=>'“'+v+'”';
+const status=(r:typeof first)=>r.prediction===r.answer?'Match':'Miss';
+const pos=(value:number)=>Math.max(0.4, value * 70);
+---
+<figure class:list={['swap-lab',{compact}]} data-role-test data-results={JSON.stringify(rows)} aria-label="Playback reference experiment">
+  <figcaption>
+    <span>One mixture, two answers</span>
+    <small>Seed 11</small>
+  </figcaption>
+  <p class="lab-guide">The microphone hears “up” and “down” at the same time. One comes from the loudspeaker.</p>
+  <div class="lab-options" hidden>
+    <p class="experiment-instruction">Switch the playback word, then try an exact or delayed reference.</p>
+    <div class="pick">
+      <div class="axis">Playback</div>
+      <div role="group" aria-label="Loudspeaker word" class="choices">
+        {far.map((v,i)=><button type="button" data-far={v} aria-pressed={i===0?'true':'false'}>{label(v)}</button>)}
+      </div>
+    </div>
+    <div class="pick">
+      <div class="axis">Reference</div>
+      <div role="group" aria-label="Playback reference supplied to subtraction" class="choices">
+        {conditions.map(([k,v])=><button type="button" data-cond={k} aria-pressed={k===initial?'true':'false'}>{v}</button>)}
+      </div>
+    </div>
+  </div>
+  <div class="trace" aria-hidden="true">
+    <svg viewBox="0 0 500 76" width="500" height="76" preserveAspectRatio="none">
+      <path d="M0 73.5H500" stroke="var(--rule)" stroke-width="1"/>
+      {first.trace.map((x,i)=><rect x={i*10+2} y={73-pos(x)} width="6" rx="1.8" height={pos(x)} fill="currentColor"/>)}
+    </svg>
+    <div><span>Model input · RMS</span><span>1 second</span></div>
+  </div>
+  <div class="listen" hidden>
+    <button type="button" data-audition data-state="idle" aria-label="Listen to the model input">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="play" d="M3 1.4v13.2L14 8Z"/><path class="halt" d="M3 3h10v10H3z"/>
+      </svg><span>Listen to input</span>
+    </button>
+    <small role="status" data-audio-note>One second of speech</small>
+  </div>
+  <div aria-live="polite" aria-atomic="true" class="trial-output">
+    <div><span>Person</span><strong data-near>{label(first.answer)}</strong></div>
+    <div><span>Model</span><strong data-pred>{label(first.prediction)}</strong></div>
+    <div><span>Result</span><strong data-verdict>{status(first)}</strong></div>
+    <div class="trial-tally">Both roles correct in <span data-tally>{first.correct} of {count}</span> different-word pairs.</div>
+  </div>
+  <p class="fixed-example">In this example the speaker plays “up” and the model has no playback reference.</p>
+  {!compact && <p class="note">The bars show the root mean square amplitude of the classifier input in 20 ms windows on a shared scale. Predictions come from the first held-out pair in the seeded design. The count covers all different-word pairs for that setting.</p>}
+</figure>
+
+<script>
+  import { parseCommand,modelInput } from '../lib/listening.mjs';
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-role-test]')) {
+    type Trial = {name:string,word:string,prediction:string,answer:string,trace:number[],correct:number,total:number};
+    const rows:Trial[]=JSON.parse(lab.dataset.results!);
+    const buttons=lab.querySelectorAll<HTMLButtonElement>('[data-far],[data-cond]');
+    const cells=lab.querySelectorAll('rect');
+    const area=lab.querySelector<HTMLElement>('.lab-options')!;
+    const set=(selector:string,text:string)=>{lab.querySelector<HTMLElement>(selector)!.textContent=text};
+    let word=rows[0].word, name=rows[0].name;
+    const play=lab.querySelector<HTMLButtonElement>('[data-audition]')!;
+    const listening=lab.querySelector<HTMLElement>('.listen')!;
+    let context:AudioContext|undefined, source:AudioBufferSourceNode|undefined;
+    let commands:Promise<Float32Array[]>|undefined;
+    let epoch=0;
+    function ui(mode:'idle'|'loading'|'playing'|'error') {
+      const active=mode==='loading'||mode==='playing';
+      play.dataset.state=mode;
+      set('[data-audition] span',active?'Stop':'Listen to input');
+      play.setAttribute('aria-label',active?'Stop playback':'Listen to the model input');
+      set('[data-audio-note]',mode==='error'?'Audio unavailable. Try again.':
+        mode==='loading'?'Loading…':mode==='playing'?'Playing model input':'One second of speech');
+    }
+    function stop() {
+      epoch++;
+      if(source){
+        source.onended=null;
+        source.stop();
+        source.disconnect();
+        source=undefined;
+      }
+      ui('idle');
+    }
+    async function fetchClip(label:string) {
+      const res=await fetch('/experiments/full-duplex-speech/'+label+'.wav',{redirect:'error'});
+      if(!res.ok) throw Error('Unavailable example');
+      return parseCommand(await res.arrayBuffer());
+    }
+    if (typeof AudioContext==='function') {
+      listening.hidden=false;
+      play.addEventListener('click',async()=>{
+        if (play.dataset.state==='playing'||play.dataset.state==='loading') {stop();return;}
+        const request=++epoch;
+        ui('loading');
+        try {
+          context??=new AudioContext();
+          const resumed=context.resume();
+          commands??=Promise.all(['down','up'].map(fetchClip));
+          const [clips]=await Promise.all([commands,resumed]);
+          if(request!==epoch) return;
+          const b=context.createBuffer(1,16000,16000);
+          b.getChannelData(0).set(modelInput(clips[0],clips[1],word,name));
+          const node=context.createBufferSource();
+          node.buffer=b;
+          node.connect(context.destination);
+          node.onended=()=>{
+            node.disconnect();
+            if(request===epoch){source=undefined;ui('idle');}
+          };
+          node.start();
+          source=node;
+          ui('playing');
+        } catch {
+          commands=undefined;
+          if(request===epoch) ui('error');
+        }
+      });
+      window.addEventListener('pagehide',stop);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+      document.getElementById('try-button')?.addEventListener('click',stop);
+    }
+    function update() {
+      const v=rows.find(t=>t.name===name && t.word===word)!;
+      for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.far===word||b.dataset.cond===name));
+      cells.forEach((c,i)=>{
+        const n=Math.max(0.4,70*v.trace[i]);
+        c.setAttribute('height',String(n));
+        c.setAttribute('y',String(73-n));
+      });
+      set('[data-near]','“'+v.answer+'”');
+      set('[data-pred]','“'+v.prediction+'”');
+      set('[data-verdict]',v.answer===v.prediction?'Match':'Miss');
+      set('[data-tally]',v.correct+' of '+v.total);
+    }
+    for (const b of buttons) b.addEventListener('click',()=>{
+      stop();
+      if(b.dataset.far) word=b.dataset.far;
+      if(b.dataset.cond) name=b.dataset.cond;
+      update();
+    });
+    area.hidden=false;
+    lab.querySelector<HTMLElement>('.fixed-example')!.hidden=true;
+    update();
+  }
+</script>
+<style>
+  .swap-lab{font:15px/1.45 var(--sans);color:var(--ink);margin:30px 0;border-block:1px solid var(--rule);padding:23px 0 20px;font-variant-numeric:tabular-nums}
+  figcaption,.pick,.choices,.trace div{display:flex;align-items:center}
+  figcaption,.trace div{justify-content:space-between;gap:15px}
+  figcaption span{font:400 clamp(25px,2.9vw,32px)/1.08 var(--display);letter-spacing:-.024em}
+  figcaption small{font-size:13px;color:var(--muted);white-space:nowrap}
+  .lab-guide{font:400 17px/1.48 var(--serif);margin:13px 0 17px;color:var(--text)}
+  .experiment-instruction{font:14px/1.45 var(--sans);color:var(--muted);margin:0 0 14px}
+  .pick{gap:10px;flex-wrap:wrap}
+  .pick+.pick{margin-top:8px}
+  .choices{flex-wrap:wrap;gap:4px}
+  .axis{min-width:88px;color:var(--muted);font-size:14px}
+  button{border:1px solid var(--rule);background:var(--paper);border-radius:6px;min-height:36px;padding:5px 13px;color:var(--ink);font-size:14px;white-space:nowrap}
+  button:hover{border-color:var(--blue)}
+  button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+  .trace{padding:18px 0;color:var(--blue)}
+  .trace svg{display:block;width:100%;height:72px}
+  .trace div{font-size:13px;color:var(--muted);margin-top:4px}
+  .trial-output{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px 6px}
+  .trial-output>div>span{font-size:14px;color:var(--muted)}
+  .trial-output strong{display:block;margin-top:4px;font:400 30px/1.15 var(--display);letter-spacing:-.028em}
+  strong[data-pred]{color:var(--blue)}
+  .trial-tally{grid-column:1/-1;font-size:15px;padding-top:11px;border-top:1px solid var(--rule)}
+  .trial-tally span[data-tally]{font-size:inherit;color:var(--blue);font-weight:600}
+  .note,.fixed-example{font:14px/1.5 var(--sans);color:var(--muted);margin-top:14px}
+  .compact{background:var(--wash);border:0;margin:0;padding:24px 26px}
+  .compact .lab-guide{font-size:16px;margin:10px 0 14px}
+  .compact .experiment-instruction{font-size:13px;margin:-5px 0 10px}
+  .compact .trace{padding:10px 0 14px}
+  .compact .trace svg{height:54px}
+  .listen:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:-3px 0 18px}
+  .listen button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:144px;padding:6px 12px;border-color:var(--blue);color:var(--blue)}
+  .listen button:hover{background:var(--blue);color:var(--paper)}
+  .listen small{font:13px/1.42 var(--sans);color:var(--muted)}
+  .halt,[data-state=playing] .play,[data-state=loading] .play{display:none}
+  [data-state=playing] .halt,[data-state=loading] .halt{display:block}
+  .compact .listen{margin-bottom:13px}
+  @media(max-width:420px){.listen button{min-width:136px;padding:8px}.listen small{font-size:12px}}
+  .compact .trial-output strong{font-size:27px}
+  .compact .axis{min-width:76px}
+  .compact button{padding-inline:9px}
+  .compact figcaption span{font-size:28px}
+  @media(max-width:1060px) and (min-width:801px){
+    .compact{padding:18px}
+    .compact .pick{display:grid;gap:4px}
+    .compact button{font-size:13px;padding-inline:6px}
+  }
+  @media(max-width:560px){
+    .compact{padding:18px 15px}
+    .pick{gap:5px;display:grid}
+    .choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .choices button[data-far]{grid-column:span 2}
+    .choices button,.compact .choices button{font-size:13px;min-height:40px;padding:4px}
+    .compact figcaption span{font-size:24px}
+    .trial-output strong,.compact .trial-output strong{font-size:24px}
+    .lab-guide,.compact .lab-guide{font-size:16px}
+    .trial-tally{font-size:14px}
+    .trace svg{height:56px}
+  }
+  @media(max-width:415px){
+    .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .choices button[data-far]{grid-column:auto}
+    .trial-output strong,.compact .trial-output strong{font-size:22px}
+  }
+  @media print{.lab-options,.listen:not([hidden]){display:none}}
+</style>

@@ -2,9 +2,15 @@
 import Journal from '../layouts/Journal.astro';
 import links from '../data/links.json';
 import {visibleNotes} from '../lib/posts';
+import {records} from '../lib/experiments.mjs';
 const notes=await visibleNotes();
 const published=new Set(notes.map(n=>n.id));
-const reports=notes.filter(n=>n.data.tags.includes('public experiment'));
+const details=records();
+const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>{
+  const study=details.get(n.id);
+  if (!study) throw Error('Unlinked research report');
+  return {...n,study};
+});
 ---
 <Journal title="Research and engineering" active="Research" summary="Jiaqi Guo’s work in full-duplex speech, audio language model inference, computer vision and evaluation. Papers, code, and runnable examples.">
 <div class="folio">
@@ -12,25 +18,35 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment'));
     <div class="rubric">Selected work</div>
     <h1>Research and engineering</h1>
     <p>I work on the path from model training to the behavior a person actually experiences. In speech, a good example is the gap between the time a server cancels an answer and the moment a listener hears silence.</p>
-    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">Download my research profile (PDF)</a><a href={links.orcid}>ORCID ↗</a></div>
+    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">Download my research profile (PDF)</a>{reports.length>0 && <a href="#open-lab">Open lab ↓</a>}<a href={links.orcid}>ORCID ↗</a></div>
   </header>
   <section class="work">
     <aside>Speech systems</aside>
     <div><h2>Listening while speaking</h2>
     <p>I helped train and align speech language models, then led work on streaming inference and the serving layer for full-duplex voice interaction. I also built cascaded speech pipelines and worked on speech translation and synthesis.</p>
-    <p>For a voice system, I want to measure both how quickly a reply starts and how quickly it stops when someone takes the floor. I made a small timing model so you can vary the amount of queued audio independently of the time it takes to recognize the interruption.</p>
-    <p>I also built a packet replay test. It measures the last frame of an interrupted answer in a synthetic audio stream, even if that answer resumes after a gap.</p>
-    <div class="mini-actions">{published.has('voice-interruptions') && <a href="/notes/voice-interruptions/">Try the two demos</a>}<a href="/examples/packet_replay.py" download>Run the PCM test</a><a href="/packet-replay.csv" download>Simulated traces</a></div></div>
+    {published.has('full-duplex-speech') && <div class="speech-study">
+      <h3><a href="/notes/full-duplex-speech/">Building a Full-Duplex Voice Assistant</a></h3>
+      <p>I trained a small speech encoder, then swapped the person and the loudspeaker without changing a single microphone sample. On 392 pairs of different words, the model got both roles right 89.6% of the time with an exact playback reference. Delaying the reference by 10 ms dropped that average to 1.0% in this offline mixer.</p>
+      <div class="mini-actions"><a href="/notes/full-duplex-speech/#mixture">Try the role swap</a><a href="/examples/duplex_lab.py" download>Training code</a><a href="/experiments/full-duplex-speech/results.json">Results by seed</a></div>
+    </div>}
+    <p>For interruptions, I built a timing model and a packet replay test to measure the last frame of a cancelled answer, even if the audio resumes after a gap.</p>
+    <div class="mini-actions">{published.has('voice-interruptions') && <a href="/notes/voice-interruptions/">Test an interruption</a>}<a href="/examples/packet_replay.py" download>Run the PCM test</a><a href="/packet-replay.csv" download>Simulated traces</a></div></div>
   </section>
   {reports.length>0 && <section class="work" id="open-lab">
     <aside>Open lab</aside>
-    <div><h2>Experiments you can repeat</h2>
-      <p>I make the question and comparison explicit before I run a test. Each report below includes the protocol, a program you can run locally and a table of results. I keep failed controls and counterexamples in view.</p>
-      <p>I use language models to search for related work and critique the drafts. The measurements come from running the experiments. I check them with a second calculation before publication.</p>
+    <div><h2>Can an agent improve an experiment?</h2>
+      <p>I let a model suggest a change and predict what would happen. Then I compared its choice with a simpler rule. The first three studies follow one question from a timing error in a voice assistant to a failed attempt to fix it.</p>
+      <p>Models help find papers, propose experiments and review the writing. A local program controls what they can change and computes the scores. The reports include the protocols, code and results. The automated reviews can share a model family with the proposer and carry no claim of independent peer review.</p>
+      <div class="mini-actions"><a href="https://github.com/Hyunnicolou/hyunnicolou.github.io#check-the-results">Reproduce the results ↗</a><a href="/examples/check_results.py" download>Check the arithmetic</a></div>
       <ol class="report-list">
         {reports.slice().sort((a,b)=>a.data.order-b.data.order).map(n=><li>
           <a href={'/notes/'+n.id+'/'}>{n.data.title}</a>
-          <p>{n.data.description}</p>
+          <p>{n.study.summary}</p>
+          <div class="lab-files">
+            <a href={n.study.plan} aria-label={'Protocol for '+n.data.title}>Protocol</a>
+            <a href={n.study.code} aria-label={'Python code for '+n.data.title}>Python</a>
+            <a href={n.study.results} aria-label={'Data for '+n.data.title}>Results</a>
+          </div>
         </li>)}
       </ol>
     </div>

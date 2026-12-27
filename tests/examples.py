@@ -9,12 +9,56 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "public" / "examples"
 sys.path.insert(0, str(EXAMPLES))
 
+import check_results as audit
+import reproduce
 import packet_replay as replay
 from feedback_control import run
 from duplex_timing import timeline, Tail
 
 
 class ExampleTests(unittest.TestCase):
+    def test_published_arithmetic(self):
+        records = audit.audit()
+        self.assertEqual(set(records), {p.parent.name for p in (ROOT/"public/experiments").glob("*/results.json")})
+        self.assertIn("-35/960", records["refresh-policy-v1"])
+        self.assertIn("+448/6000", records["overlap-placement-v1"])
+        self.assertIn("0.0%", records["full-duplex-speech"])
+
+    def test_rolled_control_uses_same_seeds_and_checkpoints(self):
+        folder = ROOT/"public/experiments/full-duplex-speech"
+        data = json.loads((folder/"results.json").read_text())
+        for field, value in (("seed", 99), ("epoch", 0), ("max_abs_gram_error", 1)):
+            rotated = json.loads((folder/"anchor-control.json").read_text())
+            rotated["runs"][0][field] = value
+            with self.assertRaises(ValueError):
+                audit.transfer(data, rotated)
+        rotated = json.loads((folder/"anchor-control.json").read_text())
+        data["runs"][0]["clean"]["both"] = 0
+        with self.assertRaises(ValueError):
+            audit.transfer(data, rotated)
+
+    def test_flipped_paired_sign_cannot_pass(self):
+        x = json.loads((ROOT/"public/experiments/refresh-policy-v1/results.json").read_text())
+        x["primary"]["paired_gain"] *= -1
+        with self.assertRaises(ValueError):
+            audit.refresh(x)
+
+    def test_double_counted_speaker_cannot_pass(self):
+        x = json.loads((ROOT/"public/experiments/overlap-placement-v1/results.json").read_text())
+        x["selected"]["rotations"][0]["ordered"]["both"] += 1
+        with self.assertRaises(ValueError):
+            audit.overlap(x)
+
+    def test_reproduction_requires_matching_counts_and_fields(self):
+        expected = {"n": 1, "x": [1], "max_abs_error": 0.0}
+        reproduce.equal({**expected, "max_abs_error": 9e-11}, expected)
+        for change in ({"n": True}, {"n": 1.0}, {"x": []}, {"x": [0]},
+                       {"max_abs_error": 2e-10}, {"other": "unregistered"}):
+            with self.assertRaises(ValueError):
+                reproduce.equal({**expected, **change}, expected)
+        with self.assertRaises(ValueError):
+            reproduce.unique([("n", 1), ("n", 2)])
+
     def test_replay_source_and_export(self):
         observed = replay.sweep()
         self.assertEqual(observed, json.loads((ROOT / "src/data/packet-replay.json").read_text()))

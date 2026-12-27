@@ -1,0 +1,195 @@
+{
+  "words": [
+    "down",
+    "up",
+    "left",
+    "right",
+    "no",
+    "yes",
+    "stop",
+    "go"
+  ],
+  "splits": [
+    {
+      "split": "train",
+      "speakers": 1225,
+      "clips": 5585,
+      "classes": [
+        719,
+        681,
+        667,
+        727,
+        710,
+        702,
+        696,
+        683
+      ]
+    },
+    {
+      "split": "validation",
+      "speakers": 262,
+      "clips": 1247,
+      "classes": [
+        156,
+        171,
+        158,
+        138,
+        155,
+        165,
+        146,
+        158
+      ]
+    },
+    {
+      "split": "test",
+      "speakers": 263,
+      "clips": 1168,
+      "classes": [
+        125,
+        148,
+        175,
+        135,
+        135,
+        133,
+        158,
+        159
+      ]
+    }
+  ],
+  "repeated_pcm_groups": 27,
+  "cross_split_repeated_pcm_groups": 0,
+  "within_split_pcm": [
+    {
+      "split": "train",
+      "groups": 21,
+      "extra_copies": 21
+    },
+    {
+      "split": "validation",
+      "groups": 2,
+      "extra_copies": 2
+    },
+    {
+      "split": "test",
+      "groups": 4,
+      "extra_copies": 4
+    }
+  ],
+  "conflicting_label_groups": 0,
+  "multiple_speaker_id_groups": 0,
+  "roles": {
+    "different_word_residual": {
+      "lag_samples": 160,
+      "n": 784,
+      "playback_sum_squares": 67382955913283,
+      "late_error_sum_squares": 129622363714482,
+      "gain_error_fraction": [
+        1,
+        25
+      ],
+      "median_late_ratio": 1.9675169,
+      "late_above_no_reference": 748
+    },
+    "distinct_pcm_pairs": 896,
+    "unique_selected_pcm": 895,
+    "cells_user_by_playback": [
+      [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ]
+    ],
+    "distinct_clips": 896,
+    "distinct_speaker_ids": 260,
+    "max_pairs_per_speaker_id": 17,
+    "orientations": 896,
+    "orientations_different": 784,
+    "orientations_same": 112,
+    "microphone_only_upper_bound": 504,
+    "playback_word_only_max": 112,
+    "playback_word_only_max_different": 112,
+    "first_user": [
+      "down",
+      "up"
+    ],
+    "first_playback": [
+      "up",
+      "down"
+    ]
+  }
+}
