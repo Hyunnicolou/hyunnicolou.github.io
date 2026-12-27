@@ -6,5 +6,6 @@ export default defineConfig({
   outDir: './docs',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
+  markdown: { shikiConfig: { theme: 'github-light' } },
   devToolbar: { enabled: false }
 });
