@@ -1,0 +1,50 @@
+{
+  "id": "delay-recovery-v1",
+  "topic": "echo",
+  "slug": "calibrating-playback-delay",
+  "question": "Can a 200 ms calibration during synthetic double talk reduce echo energy in an unseen later window, compared with one fixed lag fitted on a disjoint cohort?",
+  "estimand": "Sum of fixed residual energy minus sum of per-trial residual energy, divided by summed untreated echo energy, over all 1740 held-out constant-delay trials. Positive values favor per-trial calibration. Loud trials contribute more. Report all wins, ties, losses, misses and raw totals.",
+  "primary": "Matched reference, constant path, held-out 500 to 800 ms. Freeze the design before inspecting waveforms. No tuning or cherry-picking. Report the paired contrast and a descriptive 95% percentile interval from 2000 resamples of 290 whole held-out speaker triples using PCG64 seed 7812, conditional on the pilot lag. A nonpositive lower endpoint leaves the direction unresolved or adverse.",
+  "comparisons": "Use all six equally weighted starting delays of 32, 80, 128, 176, 224, 272 samples. Repeat each held-out triple at each lag. Compare with no subtraction, pooled fixed lag and the oracle using the true reference and path. Swap adjacent delays after calibration for a jump of plus or minus 48 samples. For stepped drift move 0, 1, 2, 3 samples toward the adjacent delay over four equal score blocks. In the negative control, fit and subtract the independent third recording while keeping the matched echo in the mixture and its path constant. Report all four conditions without selecting a winner.",
+  "controls": "Independently check residual energies by the inner-product identity on every trial and compare every calibration score against direct time-domain subtraction on the first 12 held-out triples for both reference choices. The known-path matched oracle must recover the near-end signal exactly. Preserve the raw echo in the no-subtraction arm. Test silence, periodic ambiguity, a delayed impulse, a discontinuity and the calibration boundary.",
+  "unit": "Use only TensorFlow mini Speech Commands, eight classes, 8000 PCM16 clips at 16000 Hz and 1750 speaker proxies. Sort archive paths and speaker prefixes before _nohash_. PCG64 seed 39017 permutes the proxies and then draws one clip per selected proxy in that order, sampling uniform indices from sorted files. The first 870 proxies form 290 pilot triples, the next 870 form 290 evaluation triples, and 10 are reserved unused. Each consecutive triple supplies near speech, playback and unrelated reference, respectively. No choice depends on waveform properties. Pad to one second on the right. No level normalization, clipping, rejection by energy, or fitting on scored windows.",
+  "limits": "Offline digital addition with a single unit-gain integer delay. Signals can be quiet inside the windows. Triple bootstrap conditions on a single pilot cohort and one corpus. No room response, device, recognizer, perceptual measure, speech activity guarantee or real-world performance claim. The stepped trajectory is a constructed perturbation.",
+  "failure": "Hold on invalid inputs, any disagreement between independent calculations, zero aggregate denominator or failed signal controls. Retain negative results. A tie among optimal lags or no strict calibration improvement over the untreated microphone triggers fixed-lag fallback. Count and retain every fallback. For pooled ties use the smallest minimizing lag.",
+  "script": "delay_recovery.py",
+  "protocol": {
+    "dataset": "mini_speech_commands",
+    "hz": 16000,
+    "pilot_triples": 290,
+    "evaluation_triples": 290,
+    "unused_speakers": 10,
+    "pairing_seed": 39017,
+    "bootstrap_seed": 7812,
+    "bootstrap_repetitions": 2000,
+    "calibration_half_open": [
+      3200,
+      6400
+    ],
+    "evaluation_half_open": [
+      8000,
+      12800
+    ],
+    "true_delays_samples": [
+      32,
+      80,
+      128,
+      176,
+      224,
+      272
+    ],
+    "search_inclusive": [
+      0,
+      320
+    ],
+    "direct_check_triples": 12,
+    "mixture": "microphone[t] = near[t] + playback[t - true_delay[t]] in widened signed integers",
+    "fit": "Over 321 integer lags minimize the sum of squared calibration microphone samples after subtracting one unit-gain shifted reference. Fit the pooled fixed lag once by summing all 1740 pilot loss tables. Fit per trial on the 1740 held-out calibration windows. Both policies get 1740 x 321 x 3200 sample comparisons per reference type and one subtraction per scored sample. Fit separate matched and unrelated pilot baselines. No calibration update during evaluation.",
+    "target": "residual[t] = microphone[t] - shifted_reference[t] - near[t] in the evaluation period only. The objective uses the microphone alone. The near-end signal is available to the scorer.",
+    "secondary": "Also report exact-lag detections among all trials, active-signal counts, energy relative to untreated, paired outcomes and changes versus untreated. Report the independent-reference output separately. No inferential claims for secondary controls."
+  },
+  "clarification": "The original target description used the word alone imprecisely. Calibration requires the microphone and the candidate playback reference. It never uses the clean near-end waveform or scoring period. The fitted policy can use the pilot fallback and therefore also depends on the pilot search. Only each individual lag search has equal cost. The saved experiment plan preceded the initial computation. The model-assisted review is a review of the locked design and a subsequent reproduction, after that first run."
+}

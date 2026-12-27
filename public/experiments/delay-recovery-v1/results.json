@@ -1,0 +1,185 @@
+{
+  "study": "delay-recovery-v1",
+  "data": "mini_speech_commands",
+  "hz": 16000,
+  "speaker_proxies": 1750,
+  "unused_speakers": 10,
+  "pilot_triples": 290,
+  "evaluation_triples": 290,
+  "pairing_seed": 39017,
+  "true_delays_samples": [
+    32,
+    80,
+    128,
+    176,
+    224,
+    272
+  ],
+  "calibration_half_open": [
+    3200,
+    6400
+  ],
+  "evaluation_half_open": [
+    8000,
+    12800
+  ],
+  "search_inclusive": [
+    0,
+    320
+  ],
+  "trials_per_condition": 1740,
+  "resamples": 2000,
+  "resampling_seed": 7812,
+  "direct_checks": 144,
+  "oracle_checks": 6960,
+  "primary": {
+    "condition": "constant",
+    "normalized_saving": 1.31986319,
+    "triplet_interval": [
+      1.11065249,
+      1.47219782
+    ]
+  },
+  "conditions": [
+    {
+      "condition": "constant",
+      "trials": 1740,
+      "fixed_lag_samples": 272,
+      "both_nonzero_calibration": 1740,
+      "both_nonzero_evaluation": 1728,
+      "zero_echo_evaluation": 6,
+      "accepted": 1738,
+      "accepted_at_injected_start_lag": 1343,
+      "fallback": 2,
+      "ambiguous": 0,
+      "no_improvement": 2,
+      "untreated_energy": 75243239249946,
+      "fixed_energy": 122331460951448,
+      "fitted_energy": 23020679392540,
+      "oracle_energy": 0,
+      "fixed_ratio": 1.62581332,
+      "fitted_ratio": 0.30595014,
+      "normalized_saving": 1.31986319,
+      "fitted_vs_fixed": {
+        "lower": 1301,
+        "tie": 223,
+        "higher": 216
+      },
+      "fitted_vs_untreated": {
+        "lower": 1413,
+        "tie": 6,
+        "higher": 321
+      },
+      "fixed_vs_untreated": {
+        "lower": 383,
+        "tie": 6,
+        "higher": 1351
+      }
+    },
+    {
+      "condition": "jump",
+      "trials": 1740,
+      "fixed_lag_samples": 272,
+      "both_nonzero_calibration": 1740,
+      "both_nonzero_evaluation": 1728,
+      "zero_echo_evaluation": 6,
+      "accepted": 1738,
+      "accepted_at_injected_start_lag": 1343,
+      "fallback": 2,
+      "ambiguous": 0,
+      "no_improvement": 2,
+      "untreated_energy": 75243239249946,
+      "fixed_energy": 122331460951448,
+      "fitted_energy": 138522244455074,
+      "oracle_energy": 0,
+      "fixed_ratio": 1.62581332,
+      "fitted_ratio": 1.84099257,
+      "normalized_saving": -0.21517925,
+      "fitted_vs_fixed": {
+        "lower": 682,
+        "tie": 223,
+        "higher": 835
+      },
+      "fitted_vs_untreated": {
+        "lower": 144,
+        "tie": 6,
+        "higher": 1590
+      },
+      "fixed_vs_untreated": {
+        "lower": 383,
+        "tie": 6,
+        "higher": 1351
+      }
+    },
+    {
+      "condition": "stepped_drift",
+      "trials": 1740,
+      "fixed_lag_samples": 272,
+      "both_nonzero_calibration": 1740,
+      "both_nonzero_evaluation": 1728,
+      "zero_echo_evaluation": 6,
+      "accepted": 1738,
+      "accepted_at_injected_start_lag": 1343,
+      "fallback": 2,
+      "ambiguous": 0,
+      "no_improvement": 2,
+      "untreated_energy": 75243927022152,
+      "fixed_energy": 125714218047848,
+      "fitted_energy": 38598762172490,
+      "oracle_energy": 0,
+      "fixed_ratio": 1.67075567,
+      "fitted_ratio": 0.51298176,
+      "normalized_saving": 1.15777391,
+      "fitted_vs_fixed": {
+        "lower": 1299,
+        "tie": 223,
+        "higher": 218
+      },
+      "fitted_vs_untreated": {
+        "lower": 1338,
+        "tie": 6,
+        "higher": 396
+      },
+      "fixed_vs_untreated": {
+        "lower": 365,
+        "tie": 6,
+        "higher": 1369
+      }
+    },
+    {
+      "condition": "unrelated",
+      "trials": 1740,
+      "fixed_lag_samples": 281,
+      "both_nonzero_calibration": 1740,
+      "both_nonzero_evaluation": 1728,
+      "zero_echo_evaluation": 6,
+      "accepted": 646,
+      "accepted_at_injected_start_lag": 1,
+      "fallback": 1094,
+      "ambiguous": 0,
+      "no_improvement": 1094,
+      "untreated_energy": 75243239249946,
+      "fixed_energy": 140233753313848,
+      "fitted_energy": 140919830511617,
+      "oracle_energy": 0,
+      "fixed_ratio": 1.86373892,
+      "fitted_ratio": 1.87285704,
+      "normalized_saving": -0.00911812,
+      "fitted_vs_fixed": {
+        "lower": 344,
+        "tie": 1094,
+        "higher": 302
+      },
+      "fitted_vs_untreated": {
+        "lower": 34,
+        "tie": 6,
+        "higher": 1700
+      },
+      "fixed_vs_untreated": {
+        "lower": 34,
+        "tie": 6,
+        "higher": 1700
+      }
+    }
+  ]
+}
