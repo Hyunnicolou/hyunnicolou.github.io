@@ -1,0 +1,123 @@
+{
+  "id": "overlap-placement-v1",
+  "topic": "duplex",
+  "slug": "moving-the-same-noise",
+  "script": "overlap_placement.py",
+  "dependencies": [
+    "digit_probe.py",
+    "numpy==2.2.6"
+  ],
+  "question": "Does moving one fixed piece of interfering speech from early to late in a spoken digit change recognition even when its energy is identical? Can a development contrast selected in three rounds keep its sign on unused recordings?",
+  "source": {
+    "id": "arXiv:2612.40799v1",
+    "title": "Manushya-7B: Full-Duplex Spoken Dialogue in Hindi",
+    "authors": [
+      "Indrayudh Mandal",
+      "Vandan Raval",
+      "Mayank Singh"
+    ],
+    "published": "2026-12-24",
+    "role": "An overlap question inspired by a paper on conversational speech. This separate digit study does not measure dialogue, Hindi speech, word boundaries or the original system."
+  },
+  "data": {
+    "name": "Free Spoken Digit Dataset, Jakobovski and contributors",
+    "version": "v1.0.10",
+    "url": "https://github.com/Jakobovski/free-spoken-digit-dataset/tree/v1.0.10",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "structure": "6 public speaker IDs by 10 digits by 50 recordings, 8 kHz mono PCM. No exclusion of quiet, short or hard clips. Archive headers and durations checked before the plan. No model predictions available."
+  },
+  "unit": "A comparison pairs the same target and the same interfering waveform in two positions. Ten masker digits per target and many targets per talker are dependent. The six speaker rotations reuse speakers, training recordings and masker audio. Describe counts by target speaker and both confirmation blocks. No independent-trial p values.",
+  "estimand": "100 times early minus late accuracy, in percentage points, for the frozen four-bin probe on all 6000 final pairs. Positive means that the late placement was harder. Negative means that the early placement was harder. Include ties and all errors, even on digits misread without interference. Count early-only and late-only successes separately.",
+  "primary": "Use the largest absolute development accuracy gap among the three choices. Break ties in favor of the first. Freeze the chosen settings, development sign and original forecasts before any labels or features from the two confirmation blocks enter scoring. Report signed E minus L on the combined confirmation, both separate blocks and all six target-speaker rotations even if the direction changes.",
+  "comparisons": "Use a fixed 64 ms, +3 dB, outer-edge comparison on both confirmation blocks as a secondary reference. For each setting refit a second probe on only the 48 pooled statistics. Keep both positions and both models. Report clean accuracy, clean-correct discordances, speech intrusions, all gains, losses, ties, and sensitivity to discarding explicit time bins. Never choose the model by its result.",
+  "controls": "For each pair, require disjoint windows, identical added samples and energy, no clipping and no rounding back to PCM. Reconstruct placements through a second index calculation, check full perturbation energy to relative tolerance 1e-10. With no added signal recover the input. On identical fixed-length silent carriers insert each masker alone at constant power, with all ten target labels assigned identically. Accuracy must be 10% by balance at both positions. This is an accounting check. Also cross-check every prediction with independent ridge solvers.",
+  "split": "For target speaker i in alphabetic order the other talker is (i + 1) mod 6. Fit using all ten digits, recording indices 25 through 49 inclusive, from the remaining four speakers. No speaker is both training and evaluation within a fold. Use the same recording index for target and masker, all 100 ordered digit combinations per index per rotation, including ten matches. Development indices 5-9, 10-14 and 15-19 in order. Confirmation uses 0-4 (the dataset test indices), then 20-24. These folds deliberately depart from the dataset training split. Reuse no recording index across phases.",
+  "limits": "Six voices and short English digits. The masker is an energy-selected snippet, not a conversation or a real echo. The clean target defines length, placement and scaling. Matched interference energy does not match local audibility or total mixture power. There is no word alignment, listener, room, echo canceller or neural recognizer. A reversal can result from selection or finite data. No general skill or production claims.",
+  "failure": "Keep the study private on malformed data, duplicate train/evaluation waveforms within a rotation, inconsistent estimators, failed controls, missing candidates, missing recordings, disconnected references, failed feasibility or editorial veto. Never retry a valid choice or a review veto to improve the outcome. Only replay the initial frozen sequence. An unfavorable replication is a result.",
+  "protocol": {
+    "rate": 8000,
+    "duration_ms": [
+      32,
+      48,
+      64
+    ],
+    "sir_db": [
+      -3,
+      3,
+      9
+    ],
+    "inset": [
+      0,
+      1,
+      2
+    ],
+    "fixed": [
+      64,
+      3,
+      0
+    ],
+    "training": [
+      25,
+      49
+    ],
+    "explore": [
+      [
+        5,
+        9
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        15,
+        19
+      ]
+    ],
+    "confirm": [
+      [
+        0,
+        4
+      ],
+      [
+        20,
+        24
+      ]
+    ],
+    "design": "Use three successive development blocks. Each proposal is one of the 27 combinations excluding the fixed reference and any earlier choice. After the first move, change exactly one of the three values relative to the previous proposal. Forecast the sign as -1, 0 or 1. The proposer sees the grid, the original public question, the study objective and earlier aggregate development counts only. No model-authored text becomes public. A separate context critiques the plan. The highest absolute observed development gap wins, regardless of the forecast. No post hoc choice.",
+    "routing": [
+      "ds",
+      "editor",
+      "ds"
+    ],
+    "mixing": "For each interferer choose its contiguous span of maximum sum of squared PCM samples, earliest on ties. No fades, compression, added noise or loudness matching after mixing. Multiply that snippet so its total squared energy is the clean target energy times 10 raised to (-SIR/10). If n is the target length and m the span, start at floor(inset times (floor(n/2)-m)/2) samples for early and n-m minus that offset for late. Floating-point addition only. No crop extends past the target. Clean length is an oracle input.",
+    "fit": "8 kHz, 200-sample symmetric Hamming window every 80 samples, one right-padded final frame when needed, 256-point FFT, 24 mel bands from 80 to 3800 Hz, natural log power with floor 1e-12. Four chronological means plus a pooled mean and population standard deviation. Train-only standardization. One-hot targets. Minimize summed squared error plus squared Frobenius norm of all non-intercept coefficients (ridge weight 1). Direct linear solve and augmented least squares must agree to absolute and relative tolerance 1e-9, with identical classes. Lowest ID wins within 1e-10 of a maximum. No learned stopping rule or hyperparameter search.",
+    "report": "Describe all three proposals, chronological results and selected setting. Report effects on each confirmation block and by rotation, plus pooled estimates for the comparator and the pooled-only classifier. Report every candidate in the complete data. Paired effects are descriptive. All candidate comparisons share the same training rules and partitions. Public predictions of effects are model guesses, not preregistered author claims."
+  },
+  "choices": [
+    {
+      "setting": [
+        48,
+        3,
+        1
+      ],
+      "forecast": -1
+    },
+    {
+      "setting": [
+        48,
+        9,
+        1
+      ],
+      "forecast": -1
+    },
+    {
+      "setting": [
+        48,
+        9,
+        2
+      ],
+      "forecast": 1
+    }
+  ]
+}
