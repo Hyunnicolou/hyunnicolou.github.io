@@ -1,0 +1,85 @@
+{
+  "id": "room-memory-v1",
+  "topic": "echo",
+  "slug": "sixteen-echo-taps",
+  "script": "room_memory.py",
+  "question": "A playback path was calibrated before double talk. At a budget of 16 stored coefficients, can a sparse template distinguish a 3 ms delay step from a stable path better than the most energetic contiguous 16-sample segment?",
+  "source": {
+    "id": "arXiv:2611.33689v1",
+    "title": "Learning Temporal Stabilization for Double-Talk-Robust Delay Estimation in Acoustic Echo Cancellation",
+    "authors": [
+      "Lu Ma",
+      "Yongliang Wang",
+      "Zhewen Su"
+    ],
+    "published": "2026-11-25"
+  },
+  "unit": "A matched pair uses the same playback, near speech, room response and decision point. Stable and delayed echoes differ by 48 output samples. A win requires both decisions correct. Use 64 speech pairs in two development rooms and 128 new pairs in three other rooms. Cross each pair with three fixed responses per room. Speaker proxies are disjoint across all speech pairs. Speech Commands was used in earlier studies. The same voices recur over paths and the same path recurs over voices. Summarize by room and by speech pair. No independent-trial intervals.",
+  "estimand": "On all 1,152 matched tests, report the difference in the number solved by the locked sparse rule and the best-energy contiguous segment at 32 ms with near speech. Positive favors sparse. Score every case, including ties, regardless of sign. Give both discordant counts.",
+  "primary": "A proposer forecasts one sparse block length before looking at the two development rooms. Next, an independent context sees all development counts and recommends a width. The proposer can revise once after seeing the same counts and critique. Save its final block length and directional prediction before any test-room calculations. Never optimize a choice on confirmation outcomes. These are local protocol records, not external preregistration.",
+  "comparisons": "Report every width, including 16 contiguous samples, 16 individually strongest coefficients and the best development width over all five rules (longer width wins ties). Include the full 2,560-tap template as an unrestricted control. Test 8 and 64 ms windows and a 32 ms window with near speech removed as secondary conditions. Count the pairs for which a nonpositive projection of the true change on the predicted change makes a joint success impossible. No superiority claim about agents from a single proposal.",
+  "controls": "Cross-check full and reduced convolutions using a transform and direct time-domain calculation with exactly representable integer products. Verify tap selection by both block sums and cumulative sums. Compare explicit residual losses with the signed inner product decision on every case. Check complete paired cells, first and final choices, no change to development rows, group coverage, strongest-tap energy dominance, silent-near/full-template positive control, a flipped mechanism fixture, equal-score ties and wrong-path order. Preserve all choices.",
+  "protocol": {
+    "source": "RWTH Aachen Impulse Response Database v1.4, AIR_wav_files.zip nested in the official release. TensorFlow mini Speech Commands ZIP. No distribution of the recordings.",
+    "air": "https://www.iks.rwth-aachen.de/en/research-new/tools-downloads/databases/aachen-impulse-response-database/",
+    "archive": "https://storage.googleapis.com/download.tensorflow.org/data/mini_speech_commands.zip",
+    "development": [
+      "booth",
+      "office"
+    ],
+    "confirmation": [
+      "meeting",
+      "lecture",
+      "stairway"
+    ],
+    "paths": [
+      1,
+      2,
+      3
+    ],
+    "channels": "air_{room}_0_1_{path}.wav, inserting _90_logsweep before the stairway extension. Mono 48 kHz signed 24-bit. For each response apply a symmetric 97-point Hann-windowed sinc filter at 7200 Hz, compensate the filter delay, decimate by three starting at sample zero, and take the first 160 ms. Scale to 16384 absolute peak and round ties to even. No tap refitting.",
+    "speech": "Sort WAV paths and group by _nohash_ prefix. Sort proxy IDs and shuffle with Python Random(74319). Choose one random recording per selected ID after shuffling, using the same RNG. Alternate playback then near speaker in each pair. Development uses the first 64 pairs and confirmation the next 128. Right pad each to 1 s. Independently align the loudest 64 ms block of each recording among starts at 256,272,...,704 ms. Break ties at the earliest start. Use prehistory for convolution. This offline, future-aware sampling induces overlap. No claim of online onset detection.",
+    "seed": 74319,
+    "dev_pairs": 64,
+    "test_pairs": 128,
+    "delay": 48,
+    "rate": 16000,
+    "taps": 16,
+    "length": 2560,
+    "blocks": [
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "selection": "Greedily choose the eligible contiguous block of maximum squared coefficient energy, earlier start on ties. Disallow overlap with previous blocks. Repeat to 16 coefficients. Keep their original positions and signs. Width 1 maximizes retained energy. Only widths 8, 4, 2, 1 can be proposed.",
+    "microphone": "For each 64 ms excerpt, compare the exact room-filtered signal e(t) with e(t-48). Add identical dry near speech to each. Its 64 ms RMS equals twice that of the stable echo. For silence controls remove it. These are constructed double-talk mixtures with measured paths. No clipping.",
+    "decision": "At each horizon use the prefix of that excerpt. Subtract the stable and delayed predictions under the same reduced template. Prefer the delayed prediction only if it yields strictly lower total squared residual. Equality keeps the stable prediction. Label the paired result with one digit, stable correct contributes 1 and delayed correct contributes 2.",
+    "conditions": [
+      "near_32",
+      "quiet_32",
+      "near_8",
+      "near_64"
+    ]
+  },
+  "limits": "The room measurements are real. Voices, overlap and the step are assembled offline. Oracle calibration, fixed gain, known possible delay and evaluation origin, finite response, one direction of change, repeated utterances and few rooms. A coefficient budget omits indices, history, fetching and runtime. No claim about real-time cost, cancellation quality, natural double talk, word recognition, commercial systems or replication of the cited paper.",
+  "failure": "Stop on missing or changed evidence, malformed choices, a failed control, an incomplete pair, numerical disagreement, protocol drift or review veto. Archive all outcomes even when the forecast or winning development rule fails.",
+  "dependencies": [
+    "numpy==2.2.6"
+  ],
+  "choices": [
+    {
+      "block": 8,
+      "forecast": 1
+    },
+    {
+      "block": 2,
+      "forecast": 1
+    },
+    {
+      "block": 2,
+      "forecast": 1
+    }
+  ]
+}
