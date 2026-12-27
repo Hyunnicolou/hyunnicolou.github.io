@@ -1,0 +1,161 @@
+{
+  "id": "refresh-policy-v1",
+  "topic": "echo",
+  "slug": "detecting-playback-delay-jumps",
+  "question": "Can a second 100 ms window detect a playback-delay jump without undoing correct alignment on a stable path?",
+  "estimand": "Across 960 paired counterfactual trials, compare the candidate's exact paired success rate with that of unconditional re-estimation. Success requires an initially correct lag, keeping that lag in the stable branch, and changing to the exact new lag in the jump branch. Every initial error, missed change, false reset or wrong jump target fails the pair.",
+  "primary": "Report the candidate rate minus the unconditional rate on the same paired trials, regardless of sign. Compute the difference before rounding. The 95% percentile interval uses 2000 paired bootstrap draws of whole speaker triples. A lower endpoint above zero supports a positive contrast on these synthetic cases only. Retain zero, adverse and inconclusive results. No model changes the claim or the score.",
+  "comparisons": "Freeze the first estimate, always use the smallest minimizing lag in the second window, or accept a second-window lag under one selected gate. All three receive identical first and second loss tables. They score the same number of candidate lags on the same samples, subtract one unit-gain copy per scoring sample and never adapt after the second window. Timing and latency are not measured.",
+  "controls": "Stable, a 48-sample jump in either direction, and a stable path whose reference is unrelated only during second-window estimation. Score with real playback in every branch. Keep an untreated baseline and an independently reconstructed oracle. Check exact agreement between correlation and direct subtraction on the first four triples. Require the complete direct replication before release.",
+  "unit": "Use only the eight-class TensorFlow mini Speech Commands ZIP. Draw 480 disjoint near/playback/other speaker-proxy triples. Each triple contributes two directed lag transitions, with stable and jump branches evaluated as a pair and a separate mismatched-reference control. All 960 trials per condition remain in the denominator even when silent, ambiguous, undetected or initially wrong. There is no model fit on this cohort.",
+  "limits": "Exploratory reuse of the public speech corpus from prior studies. The new assignment and perturbation task can be outcome-blind, but voices may have appeared in earlier analyses. A digital delayed copy at unit gain is a narrow model of echo. Errors in the exact lag decision can differ from waveform damage. No inference about rooms, hardware, listening quality, real-time reliability or commercial deployments.",
+  "failure": "Fail closed on unregistered parameters, self-check disagreement, missing cohorts, corrupt input or undefined pooled energy. Record a failed run. A poor result, wrong lag or ambiguous fit is data, never grounds for rerolling the proposal. Do not select a second policy with these outcomes. A replay must use the same frozen policy and cohort. A new comparison needs a prospectively registered question and new independent evidence.",
+  "script": "refresh_policy.py",
+  "dependencies": [
+    "delay_recovery.py",
+    "numpy==2.2.6"
+  ],
+  "policy_schema": {
+    "type": "object",
+    "properties": {
+      "min_shift_samples": {
+        "type": "integer",
+        "enum": [
+          1,
+          4,
+          16,
+          32
+        ]
+      },
+      "min_gain_bps": {
+        "type": "integer",
+        "enum": [
+          0,
+          250,
+          1000,
+          2500
+        ]
+      }
+    },
+    "required": [
+      "min_shift_samples",
+      "min_gain_bps"
+    ],
+    "additionalProperties": false
+  },
+  "selection": "Before reading the study archive or scores, persist one valid policy from the 16 allowed combinations, its literature rationale, proposer identity and protocol version. Limit the proposing model to the question, policy semantics and public literature. Withhold assignment seeds, audio, speaker IDs, case assignments and outcomes. No supplied code, paths, regular expressions, alternative thresholds or seed changes. The executor must enforce the one-selection rule in its persistent study journal. A standalone reproduction is not an independent holdout.",
+  "protocol": {
+    "dataset": "mini_speech_commands",
+    "hz": 16000,
+    "speaker_proxies": 1750,
+    "triples": 480,
+    "unused_speakers": 310,
+    "pairing_seed": 59239,
+    "lag_seed": 81913,
+    "bootstrap_seed": 37597,
+    "bootstrap_repetitions": 2000,
+    "calibration_half_open": [
+      3200,
+      4800
+    ],
+    "switch_sample": 5600,
+    "decision_half_open": [
+      6400,
+      8000
+    ],
+    "evaluation_half_open": [
+      9600,
+      12800
+    ],
+    "search_inclusive": [
+      0,
+      320
+    ],
+    "low_lag_inclusive": [
+      24,
+      248
+    ],
+    "delta_samples": 48,
+    "direct_check_triples": 4,
+    "sampling": "Group the sorted 8000 recordings by filename prefix before _nohash_. Permute the 1750 sorted prefixes with PCG64 and the pairing seed. Select the first 1440 and independently draw one uniform file index for each in order, using that same generator. Consecutive triples supply near speech, actual playback and an unrelated reference. No selection by amplitude, word or activity. Right-pad each clip to one second with zeros. No gain normalization, clipping or waveform-based exclusion.",
+    "counterfactuals": "With a separate PCG64 generator draw one integer A uniformly from 24 through 248 per triple. Let B = A + 48. Each triple starts once at A and once at B. The jump branch swaps to the other lag after 350 ms. Stable and unrelated branches keep the starting lag. The unrelated branch substitutes the third speaker's reference in the second lag search only, including its left context. The actual echo is unchanged. Both directions reuse identical recordings, so never count them as independent speakers.",
+    "physics": "For each observed microphone sample t use s[t] + x[t - d[t]] with widened signed PCM16, clean near speech s and true playback x. In each fit scan lag 0 to 320 inclusive. Sum squared differences between the microphone and a shifted unit-gain reference. All fit samples and their reference contexts precede scoring. Only the scorer uses clean speech and injected lag labels for assessment.",
+    "initial": "Accept the unique lag minimizing first-window loss only when its loss is strictly smaller than the untreated microphone energy. Otherwise set the initial lag to zero. Count ambiguity and no strict improvement separately, checking the latter first. Zero is outside the range of injected delays, so every such failure counts against paired success.",
+    "policy": "The unconditional comparator always picks the smallest second-window minimizer, including ties. The candidate keeps the old lag unless all gates pass in this order. Require strict reduction versus untreated microphone energy, a unique minimizer, a different lag, an absolute shift of at least min_shift_samples, and 10000 times the decrease in second-window loss from old to proposed lag at least min_gain_bps times the old-lag loss. Record the first rejection reason or an accepted change.",
+    "secondary": "For each policy count changes, exact final lags, false resets on unchanged paths, changes correcting initial errors, harmful changes, missed jumps, changes to a wrong lag, pooled residual energy relative to untreated echo, and cases worse than no subtraction. Any lag change on a stable path is a false reset as a change detector, even if it corrects an old error. A jump with no change is a miss even if the original wrong fit accidentally matches the new lag. Score only in the final window. These secondary findings cannot redefine the primary outcome.",
+    "verification": "Use identical nonparametric scores for both implementations. Compare all six unique lag tables per triple by independent integer subtraction on the first four triples, and require all aggregate fields to agree on the separate direct replay. Check every residual against the norm identity. Reconstruct the oracle independently. The balanced swap preserves pooled untreated energy and unconditional error energy. Stable and unrelated controls must have identical frozen outputs."
+  },
+  "chosen_params": {
+    "min_shift_samples": 32,
+    "min_gain_bps": 1000
+  },
+  "predicted_sign": "positive",
+  "secondary_test": {
+    "id": "refresh-scale-v1",
+    "topic": "echo",
+    "slug": "playback-delay-scale-check",
+    "question": "Does the same frozen refresh gate have a hard minimum detectable shift under exact paired scoring?",
+    "estimand": "Descriptive counts at four specified jump sizes for one previously frozen refresh-policy-v1 gate and unconditional second-window re-estimation. Count both directions of all 100 speaker triples, retaining every ambiguity, missed change, false reset and wrong initial lag.",
+    "primary": "This prespecified stress check has no new primary endpoint. It cannot replace, rerank or reinterpret the parent study's primary contrast. No significance test and no selection of a preferred magnitude or gate.",
+    "comparisons": "Use magnitudes 1, 4, 16 and 48 samples. For each triple, draw one shared lower lag A. For each magnitude m, replay A to A+m and A+m to A. Each direction has both a stable branch and a jump branch. Keep the initial fit, calibration budget, second-window estimates, scoring windows, unit gain and exact success event from the parent protocol. No mismatched branch in this addendum.",
+    "controls": "Compare candidate and unconditional paired successes. The frozen policy cannot succeed on both branches. When m is strictly less than the gate's minimum shift, the candidate must have zero paired successes. Equality is eligible, with no implied success. The oracle and residual-energy identity must agree on every scoring window. Compare cost tables against direct subtraction for four triples. Require the full direct replay to match before release.",
+    "unit": "Recreate the original speaker-proxy permutation from the same sorted metadata and PCG64 seed. Discard the parent's first 1440 proxies, verify equality to the actual parent assignment and take the next 300 in that permutation. Form 100 consecutive triples. Use the first two roles as near speech and playback. The third position remains reserved because there is no unrelated-reference control. Only 200 proxies contribute waveforms. The final 10 proxies remain unassigned.",
+    "limits": "Exploratory, within-corpus stress diagnostic on proxies unused by the parent policy study. These recordings may have appeared in other work. This is neither independent validation nor a new primary comparison. Each group supplies correlated trials. Small-shift failures forced by the gate are mathematical consequences, not empirical discoveries. No language understanding, audibility or physical-device claim follows.",
+    "failure": "Hold on any change from the committed parent parameters, wrong cohort, overlap, undefined counts, numerical discrepancy or structural violation. Keep poor outcomes. Never refit, try a different policy or reassign a speaker to improve results. A repeated execution with the identical policy is numerical verification only.",
+    "script": "refresh_scale.py",
+    "dependencies": [
+      "refresh_policy.py",
+      "delay_recovery.py",
+      "numpy==2.2.6"
+    ],
+    "policy_source": "refresh-policy-v1",
+    "selection": "The parent journal must bind the exact two already-committed integers to this addendum. No proposer or model runs for this check. The local CLI accepts a frozen object solely to permit reproducibility. A valid object does not establish provenance. Verify policy identity before opening the archive.",
+    "protocol": {
+      "dataset": "mini_speech_commands",
+      "hz": 16000,
+      "speaker_permutation_seed": 59239,
+      "parent_proxies": 1440,
+      "remaining_proxies": 310,
+      "assigned_proxies": 300,
+      "active_proxies": 200,
+      "reserved_positions": 100,
+      "unassigned": 10,
+      "triples": 100,
+      "clip_seed": 84739,
+      "lag_seed": 61091,
+      "low_lag_inclusive": [
+        24,
+        248
+      ],
+      "magnitudes_samples": [
+        1,
+        4,
+        16,
+        48
+      ],
+      "directions_per_magnitude": 200,
+      "calibration_half_open": [
+        3200,
+        4800
+      ],
+      "switch_sample": 5600,
+      "decision_half_open": [
+        6400,
+        8000
+      ],
+      "evaluation_half_open": [
+        9600,
+        12800
+      ],
+      "search_inclusive": [
+        0,
+        320
+      ],
+      "direct_check_triples": 4,
+      "assignment": "Group sorted ZIP paths by prefix before _nohash_. For each of the 300 assigned proxies in permutation order, draw one index uniformly from that proxy's sorted file list using a fresh PCG64 generator with clip_seed. Reserve each third role without opening that recording. Draw 100 lower lags with an independent PCG64 generator with lag_seed. No outcome, activity or word filters.",
+      "timing": "Keep the initial and later fit windows disjoint. Freeze actions at 500 ms. Use the final 600 to 800 ms interval only for waveform scoring checks. Compare only stable and jump branches. The two estimators share identical calibration data and no test labels. Reuse the low-lag tables across magnitudes.",
+      "scoring": "One success requires a correct initial lag, keeping that exact lag on the stable branch and changing to the exact new lag on the jump branch. Count each direction once. For each magnitude retain the candidate-only, unconditional-only, both and neither cells. Separate positive and negative direction counts. The third role never enters any estimator.",
+      "boundary": "With a correct initial estimate, moving to the true new lag requires exactly m samples of change. For m less than min_shift_samples, even a perfect new fit is rejected. An incorrect initial estimate already fails the pair. Report all 200 directions as structurally impossible in that case, otherwise report zero forced failures. Do not claim the remaining failures were caused by a specific gate without a separate causal experiment."
+    }
+  }
+}
