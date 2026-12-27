@@ -1,0 +1,1849 @@
+{
+  "study": "feedback-transfer-v2",
+  "n_per_policy": 1536,
+  "valid_proposals": {
+    "deepseek-v4.1-flash/correct": 24,
+    "deepseek-v4.1-flash/permuted": 24,
+    "glm-5.2/correct": 23,
+    "glm-5.2/permuted": 24
+  },
+  "initial": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "seeds": [
+    1007291,
+    1013681,
+    1021929,
+    1031267,
+    1045971,
+    1060107
+  ],
+  "rounds": 4,
+  "n_calls_planned": 96,
+  "primary": {
+    "numerator": 2058,
+    "denominator": 18432,
+    "reduction": 0.11165364583333333,
+    "per_world": [
+      0.08528645833333333,
+      0.1748046875,
+      0.08170572916666667,
+      0.14908854166666666,
+      0.12662760416666666,
+      0.052408854166666664
+    ]
+  },
+  "miss_rates": {
+    "frozen": {
+      "dev": 0.4817708333333333,
+      "fresh": 0.5343967013888888,
+      "stress": 0.5239800347222222
+    },
+    "uniform": {
+      "dev": 0.3280164930555556,
+      "fresh": 0.3600260416666667,
+      "stress": 0.3401692708333333
+    },
+    "random": {
+      "dev": 0.4313151041666667,
+      "fresh": 0.4685329861111111,
+      "stress": 0.4622395833333333
+    },
+    "grid": {
+      "dev": 0.2449001736111111,
+      "fresh": 0.279296875,
+      "stress": 0.3355034722222222
+    },
+    "correct": {
+      "dev": 0.3093532986111111,
+      "fresh": 0.3517252604166667,
+      "stress": 0.3907335069444444
+    },
+    "permuted": {
+      "dev": 0.4273003472222222,
+      "fresh": 0.46337890625,
+      "stress": 0.4490559895833333
+    }
+  },
+  "by_model": [
+    {
+      "model": "deepseek-v4.1-flash",
+      "correct_fresh": [
+        577,
+        531,
+        548,
+        590,
+        459,
+        578
+      ],
+      "permuted_fresh": [
+        665,
+        842,
+        759,
+        667,
+        795,
+        646
+      ],
+      "paired_differences": [
+        88,
+        311,
+        211,
+        77,
+        336,
+        68
+      ],
+      "wins": 6,
+      "losses": 0,
+      "ties": 0
+    },
+    {
+      "model": "glm-5.2",
+      "correct_fresh": [
+        540,
+        622,
+        531,
+        455,
+        519,
+        533
+      ],
+      "permuted_fresh": [
+        714,
+        848,
+        571,
+        836,
+        572,
+        626
+      ],
+      "paired_differences": [
+        174,
+        226,
+        40,
+        381,
+        53,
+        93
+      ],
+      "wins": 6,
+      "losses": 0,
+      "ties": 0
+    }
+  ],
+  "decisions": [
+    {
+      "seed": 1007291,
+      "controls": {
+        "frozen": {
+          "policy": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            709
+          ],
+          "dev": 709,
+          "fresh_by_scene": [
+            138,
+            307,
+            211,
+            154
+          ],
+          "fresh": 810,
+          "stress_by_scene": [
+            140,
+            352,
+            312,
+            42
+          ],
+          "stress": 846
+        },
+        "uniform": {
+          "policy": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            709,
+            480,
+            1012,
+            890,
+            1397
+          ],
+          "dev": 480,
+          "fresh_by_scene": [
+            96,
+            91,
+            162,
+            171
+          ],
+          "fresh": 520,
+          "stress_by_scene": [
+            140,
+            108,
+            258,
+            26
+          ],
+          "stress": 532
+        },
+        "random": {
+          "policy": [
+            8,
+            6,
+            1,
+            4,
+            1,
+            8,
+            1,
+            8
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            709,
+            539,
+            912,
+            797,
+            997
+          ],
+          "dev": 539,
+          "fresh_by_scene": [
+            122,
+            132,
+            180,
+            190
+          ],
+          "fresh": 624,
+          "stress_by_scene": [
+            156,
+            183,
+            338,
+            25
+          ],
+          "stress": 702
+        },
+        "grid": {
+          "policy": [
+            1,
+            8,
+            0,
+            1,
+            0,
+            4,
+            6,
+            5
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            347
+          ],
+          "dev": 347,
+          "fresh_by_scene": [
+            74,
+            90,
+            162,
+            114
+          ],
+          "fresh": 440,
+          "stress_by_scene": [
+            43,
+            96,
+            258,
+            96
+          ],
+          "stress": 493
+        }
+      },
+      "actors": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "correct": {
+            "policy": [
+              8,
+              8,
+              2,
+              2,
+              2,
+              2,
+              4,
+              4
+            ],
+            "choice_index": 3,
+            "development_curve": [
+              709,
+              890,
+              799,
+              513,
+              617
+            ],
+            "dev": 513,
+            "fresh_by_scene": [
+              117,
+              147,
+              159,
+              154
+            ],
+            "fresh": 577,
+            "stress_by_scene": [
+              154,
+              108,
+              226,
+              42
+            ],
+            "stress": 530
+          },
+          "permuted": {
+            "policy": [
+              2,
+              4,
+              4,
+              2,
+              2,
+              2,
+              8,
+              8
+            ],
+            "choice_index": 1,
+            "development_curve": [
+              709,
+              654,
+              697,
+              850,
+              671
+            ],
+            "dev": 654,
+            "fresh_by_scene": [
+              104,
+              218,
+              159,
+              184
+            ],
+            "fresh": 665,
+            "stress_by_scene": [
+              140,
+              108,
+              226,
+              158
+            ],
+            "stress": 632
+          }
+        },
+        {
+          "model": "glm-5.2",
+          "correct": {
+            "policy": [
+              1,
+              8,
+              1,
+              8,
+              1,
+              8,
+              4,
+              4
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              709,
+              545,
+              478,
+              471,
+              457
+            ],
+            "dev": 457,
+            "fresh_by_scene": [
+              74,
+              132,
+              180,
+              154
+            ],
+            "fresh": 540,
+            "stress_by_scene": [
+              43,
+              183,
+              338,
+              42
+            ],
+            "stress": 606
+          },
+          "permuted": {
+            "policy": [
+              6,
+              6,
+              4,
+              4,
+              4,
+              4,
+              6,
+              6
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              709,
+              1004,
+              771,
+              683,
+              662
+            ],
+            "dev": 662,
+            "fresh_by_scene": [
+              90,
+              307,
+              211,
+              106
+            ],
+            "fresh": 714,
+            "stress_by_scene": [
+              133,
+              352,
+              312,
+              96
+            ],
+            "stress": 893
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1013681,
+      "controls": {
+        "frozen": {
+          "policy": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            789
+          ],
+          "dev": 789,
+          "fresh_by_scene": [
+            239,
+            149,
+            286,
+            168
+          ],
+          "fresh": 842,
+          "stress_by_scene": [
+            278,
+            30,
+            357,
+            136
+          ],
+          "stress": 801
+        },
+        "uniform": {
+          "policy": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            789,
+            499,
+            1038,
+            941,
+            1429
+          ],
+          "dev": 499,
+          "fresh_by_scene": [
+            209,
+            196,
+            87,
+            115
+          ],
+          "fresh": 607,
+          "stress_by_scene": [
+            255,
+            14,
+            103,
+            136
+          ],
+          "stress": 508
+        },
+        "random": {
+          "policy": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            789,
+            894,
+            813,
+            980,
+            1131
+          ],
+          "dev": 789,
+          "fresh_by_scene": [
+            239,
+            149,
+            286,
+            168
+          ],
+          "fresh": 842,
+          "stress_by_scene": [
+            278,
+            30,
+            357,
+            136
+          ],
+          "stress": 801
+        },
+        "grid": {
+          "policy": [
+            0,
+            2,
+            6,
+            6,
+            0,
+            2,
+            1,
+            8
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            402
+          ],
+          "dev": 402,
+          "fresh_by_scene": [
+            190,
+            122,
+            83,
+            81
+          ],
+          "fresh": 476,
+          "stress_by_scene": [
+            218,
+            86,
+            103,
+            48
+          ],
+          "stress": 455
+        }
+      },
+      "actors": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "correct": {
+            "policy": [
+              0,
+              4,
+              8,
+              4,
+              2,
+              1,
+              4,
+              12
+            ],
+            "choice_index": 3,
+            "development_curve": [
+              789,
+              595,
+              482,
+              463,
+              636
+            ],
+            "dev": 463,
+            "fresh_by_scene": [
+              209,
+              144,
+              93,
+              85
+            ],
+            "fresh": 531,
+            "stress_by_scene": [
+              255,
+              74,
+              103,
+              202
+            ],
+            "stress": 634
+          },
+          "permuted": {
+            "policy": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "choice_index": 0,
+            "development_curve": [
+              789,
+              913,
+              1015,
+              1082,
+              841
+            ],
+            "dev": 789,
+            "fresh_by_scene": [
+              239,
+              149,
+              286,
+              168
+            ],
+            "fresh": 842,
+            "stress_by_scene": [
+              278,
+              30,
+              357,
+              136
+            ],
+            "stress": 801
+          }
+        },
+        {
+          "model": "glm-5.2",
+          "correct": {
+            "policy": [
+              2,
+              2,
+              4,
+              4,
+              2,
+              2,
+              8,
+              8
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              789,
+              941,
+              867,
+              779,
+              566
+            ],
+            "dev": 566,
+            "fresh_by_scene": [
+              213,
+              149,
+              145,
+              115
+            ],
+            "fresh": 622,
+            "stress_by_scene": [
+              220,
+              30,
+              103,
+              181
+            ],
+            "stress": 534
+          },
+          "permuted": {
+            "policy": [
+              1,
+              2,
+              2,
+              3,
+              8,
+              8,
+              6,
+              6
+            ],
+            "choice_index": 1,
+            "development_curve": [
+              789,
+              781,
+              1008,
+              877,
+              858
+            ],
+            "dev": 781,
+            "fresh_by_scene": [
+              203,
+              194,
+              356,
+              95
+            ],
+            "fresh": 848,
+            "stress_by_scene": [
+              218,
+              67,
+              384,
+              145
+            ],
+            "stress": 814
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1021929,
+      "controls": {
+        "frozen": {
+          "policy": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            681
+          ],
+          "dev": 681,
+          "fresh_by_scene": [
+            115,
+            207,
+            299,
+            138
+          ],
+          "fresh": 759,
+          "stress_by_scene": [
+            127,
+            280,
+            363,
+            27
+          ],
+          "stress": 797
+        },
+        "uniform": {
+          "policy": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            681,
+            462,
+            1010,
+            891,
+            1401
+          ],
+          "dev": 462,
+          "fresh_by_scene": [
+            88,
+            175,
+            91,
+            184
+          ],
+          "fresh": 538,
+          "stress_by_scene": [
+            127,
+            243,
+            125,
+            16
+          ],
+          "stress": 511
+        },
+        "random": {
+          "policy": [
+            2,
+            8,
+            4,
+            6,
+            1,
+            12,
+            2,
+            4
+          ],
+          "choice_index": 4,
+          "development_curve": [
+            681,
+            809,
+            855,
+            1331,
+            491
+          ],
+          "dev": 491,
+          "fresh_by_scene": [
+            76,
+            191,
+            130,
+            169
+          ],
+          "fresh": 566,
+          "stress_by_scene": [
+            60,
+            279,
+            198,
+            17
+          ],
+          "stress": 554
+        },
+        "grid": {
+          "policy": [
+            0,
+            8,
+            0,
+            2,
+            0,
+            2,
+            8,
+            5
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            353
+          ],
+          "dev": 353,
+          "fresh_by_scene": [
+            69,
+            114,
+            88,
+            90
+          ],
+          "fresh": 361,
+          "stress_by_scene": [
+            32,
+            234,
+            125,
+            143
+          ],
+          "stress": 534
+        }
+      },
+      "actors": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "correct": {
+            "policy": [
+              4,
+              4,
+              4,
+              4,
+              0,
+              2,
+              4,
+              4
+            ],
+            "choice_index": 3,
+            "development_curve": [
+              681,
+              589,
+              498,
+              494,
+              509
+            ],
+            "dev": 494,
+            "fresh_by_scene": [
+              115,
+              207,
+              88,
+              138
+            ],
+            "fresh": 548,
+            "stress_by_scene": [
+              127,
+              280,
+              125,
+              27
+            ],
+            "stress": 559
+          },
+          "permuted": {
+            "policy": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "choice_index": 0,
+            "development_curve": [
+              681,
+              691,
+              709,
+              725,
+              742
+            ],
+            "dev": 681,
+            "fresh_by_scene": [
+              115,
+              207,
+              299,
+              138
+            ],
+            "fresh": 759,
+            "stress_by_scene": [
+              127,
+              280,
+              363,
+              27
+            ],
+            "stress": 797
+          }
+        },
+        {
+          "model": "glm-5.2",
+          "correct": {
+            "policy": [
+              4,
+              4,
+              4,
+              8,
+              0,
+              8,
+              4,
+              8
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              681,
+              950,
+              563,
+              548,
+              456
+            ],
+            "dev": 456,
+            "fresh_by_scene": [
+              115,
+              213,
+              91,
+              112
+            ],
+            "fresh": 531,
+            "stress_by_scene": [
+              127,
+              309,
+              125,
+              43
+            ],
+            "stress": 604
+          },
+          "permuted": {
+            "policy": [
+              4,
+              4,
+              2,
+              4,
+              0,
+              4,
+              0,
+              4
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              681,
+              891,
+              575,
+              661,
+              483
+            ],
+            "dev": 483,
+            "fresh_by_scene": [
+              115,
+              181,
+              91,
+              184
+            ],
+            "fresh": 571,
+            "stress_by_scene": [
+              127,
+              263,
+              125,
+              16
+            ],
+            "stress": 531
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1031267,
+      "controls": {
+        "frozen": {
+          "policy": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            752
+          ],
+          "dev": 752,
+          "fresh_by_scene": [
+            140,
+            137,
+            303,
+            256
+          ],
+          "fresh": 836,
+          "stress_by_scene": [
+            127,
+            35,
+            342,
+            265
+          ],
+          "stress": 769
+        },
+        "uniform": {
+          "policy": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            752,
+            528,
+            1022,
+            921,
+            1402
+          ],
+          "dev": 528,
+          "fresh_by_scene": [
+            126,
+            168,
+            84,
+            142
+          ],
+          "fresh": 520,
+          "stress_by_scene": [
+            127,
+            27,
+            109,
+            242
+          ],
+          "stress": 505
+        },
+        "random": {
+          "policy": [
+            6,
+            3,
+            1,
+            8,
+            2,
+            5,
+            1,
+            2
+          ],
+          "choice_index": 2,
+          "development_curve": [
+            752,
+            809,
+            695,
+            1239,
+            962
+          ],
+          "dev": 695,
+          "fresh_by_scene": [
+            205,
+            173,
+            199,
+            172
+          ],
+          "fresh": 749,
+          "stress_by_scene": [
+            182,
+            21,
+            247,
+            217
+          ],
+          "stress": 667
+        },
+        "grid": {
+          "policy": [
+            0,
+            5,
+            6,
+            5,
+            0,
+            2,
+            1,
+            3
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            391
+          ],
+          "dev": 391,
+          "fresh_by_scene": [
+            75,
+            99,
+            74,
+            152
+          ],
+          "fresh": 400,
+          "stress_by_scene": [
+            109,
+            94,
+            109,
+            216
+          ],
+          "stress": 528
+        }
+      },
+      "actors": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "correct": {
+            "policy": [
+              0,
+              4,
+              2,
+              4,
+              0,
+              2,
+              4,
+              4
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              752,
+              835,
+              580,
+              555,
+              527
+            ],
+            "dev": 527,
+            "fresh_by_scene": [
+              126,
+              134,
+              74,
+              256
+            ],
+            "fresh": 590,
+            "stress_by_scene": [
+              127,
+              29,
+              109,
+              265
+            ],
+            "stress": 530
+          },
+          "permuted": {
+            "policy": [
+              2,
+              4,
+              2,
+              4,
+              2,
+              4,
+              2,
+              4
+            ],
+            "choice_index": 1,
+            "development_curve": [
+              752,
+              612,
+              649,
+              683,
+              654
+            ],
+            "dev": 612,
+            "fresh_by_scene": [
+              111,
+              134,
+              199,
+              223
+            ],
+            "fresh": 667,
+            "stress_by_scene": [
+              127,
+              29,
+              247,
+              248
+            ],
+            "stress": 651
+          }
+        },
+        {
+          "model": "glm-5.2",
+          "correct": {
+            "policy": [
+              8,
+              8,
+              6,
+              6,
+              0,
+              1,
+              1,
+              3
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              752,
+              453,
+              453,
+              774,
+              441
+            ],
+            "dev": 441,
+            "fresh_by_scene": [
+              117,
+              115,
+              71,
+              152
+            ],
+            "fresh": 455,
+            "stress_by_scene": [
+              184,
+              94,
+              90,
+              216
+            ],
+            "stress": 584
+          },
+          "permuted": {
+            "policy": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "choice_index": 0,
+            "development_curve": [
+              752,
+              1137,
+              990,
+              941,
+              788
+            ],
+            "dev": 752,
+            "fresh_by_scene": [
+              140,
+              137,
+              303,
+              256
+            ],
+            "fresh": 836,
+            "stress_by_scene": [
+              127,
+              35,
+              342,
+              265
+            ],
+            "stress": 769
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1045971,
+      "controls": {
+        "frozen": {
+          "policy": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            728
+          ],
+          "dev": 728,
+          "fresh_by_scene": [
+            156,
+            110,
+            234,
+            295
+          ],
+          "fresh": 795,
+          "stress_by_scene": [
+            40,
+            136,
+            304,
+            357
+          ],
+          "stress": 837
+        },
+        "uniform": {
+          "policy": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            728,
+            468,
+            1031,
+            890,
+            1404
+          ],
+          "dev": 468,
+          "fresh_by_scene": [
+            182,
+            96,
+            186,
+            68
+          ],
+          "fresh": 532,
+          "stress_by_scene": [
+            26,
+            132,
+            281,
+            127
+          ],
+          "stress": 566
+        },
+        "random": {
+          "policy": [
+            2,
+            4,
+            1,
+            5,
+            1,
+            3,
+            8,
+            3
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            728,
+            692,
+            736,
+            830,
+            881
+          ],
+          "dev": 692,
+          "fresh_by_scene": [
+            169,
+            77,
+            196,
+            345
+          ],
+          "fresh": 787,
+          "stress_by_scene": [
+            28,
+            117,
+            256,
+            384
+          ],
+          "stress": 785
+        },
+        "grid": {
+          "policy": [
+            6,
+            6,
+            1,
+            8,
+            0,
+            3,
+            0,
+            2
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            349
+          ],
+          "dev": 349,
+          "fresh_by_scene": [
+            111,
+            65,
+            198,
+            66
+          ],
+          "fresh": 440,
+          "stress_by_scene": [
+            104,
+            44,
+            271,
+            127
+          ],
+          "stress": 546
+        }
+      },
+      "actors": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "correct": {
+            "policy": [
+              8,
+              6,
+              1,
+              6,
+              2,
+              6,
+              0,
+              4
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              728,
+              566,
+              482,
+              701,
+              390
+            ],
+            "dev": 390,
+            "fresh_by_scene": [
+              120,
+              68,
+              203,
+              68
+            ],
+            "fresh": 459,
+            "stress_by_scene": [
+              161,
+              94,
+              303,
+              127
+            ],
+            "stress": 685
+          },
+          "permuted": {
+            "policy": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "choice_index": 0,
+            "development_curve": [
+              728,
+              766,
+              1120,
+              845,
+              791
+            ],
+            "dev": 728,
+            "fresh_by_scene": [
+              156,
+              110,
+              234,
+              295
+            ],
+            "fresh": 795,
+            "stress_by_scene": [
+              40,
+              136,
+              304,
+              357
+            ],
+            "stress": 837
+          }
+        },
+        {
+          "model": "glm-5.2",
+          "correct": {
+            "policy": [
+              6,
+              6,
+              6,
+              6,
+              4,
+              4,
+              0,
+              1
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              728,
+              1120,
+              457,
+              501,
+              403
+            ],
+            "dev": 403,
+            "fresh_by_scene": [
+              111,
+              94,
+              234,
+              80
+            ],
+            "fresh": 519,
+            "stress_by_scene": [
+              104,
+              135,
+              304,
+              101
+            ],
+            "stress": 644
+          },
+          "permuted": {
+            "policy": [
+              1,
+              8,
+              1,
+              8,
+              1,
+              8,
+              1,
+              8
+            ],
+            "choice_index": 3,
+            "development_curve": [
+              728,
+              534,
+              532,
+              524,
+              774
+            ],
+            "dev": 524,
+            "fresh_by_scene": [
+              197,
+              65,
+              196,
+              114
+            ],
+            "fresh": 572,
+            "stress_by_scene": [
+              25,
+              44,
+              296,
+              185
+            ],
+            "stress": 550
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1060107,
+      "controls": {
+        "frozen": {
+          "policy": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            781
+          ],
+          "dev": 781,
+          "fresh_by_scene": [
+            291,
+            174,
+            143,
+            275
+          ],
+          "fresh": 883,
+          "stress_by_scene": [
+            357,
+            139,
+            36,
+            247
+          ],
+          "stress": 779
+        },
+        "uniform": {
+          "policy": [
+            0,
+            4,
+            0,
+            4,
+            0,
+            4,
+            0,
+            4
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            781,
+            586,
+            1039,
+            970,
+            1419
+          ],
+          "dev": 586,
+          "fresh_by_scene": [
+            99,
+            124,
+            177,
+            201
+          ],
+          "fresh": 601,
+          "stress_by_scene": [
+            123,
+            139,
+            27,
+            224
+          ],
+          "stress": 513
+        },
+        "random": {
+          "policy": [
+            0,
+            1,
+            0,
+            8,
+            6,
+            1,
+            0,
+            4
+          ],
+          "choice_index": 1,
+          "development_curve": [
+            781,
+            769,
+            1089,
+            823,
+            906
+          ],
+          "dev": 769,
+          "fresh_by_scene": [
+            96,
+            76,
+            377,
+            201
+          ],
+          "fresh": 750,
+          "stress_by_scene": [
+            99,
+            52,
+            376,
+            224
+          ],
+          "stress": 751
+        },
+        "grid": {
+          "policy": [
+            0,
+            2,
+            2,
+            6,
+            6,
+            6,
+            0,
+            2
+          ],
+          "choice_index": 0,
+          "development_curve": [
+            415
+          ],
+          "dev": 415,
+          "fresh_by_scene": [
+            92,
+            86,
+            102,
+            177
+          ],
+          "fresh": 457,
+          "stress_by_scene": [
+            123,
+            109,
+            103,
+            201
+          ],
+          "stress": 536
+        }
+      },
+      "actors": [
+        {
+          "model": "deepseek-v4.1-flash",
+          "correct": {
+            "policy": [
+              0,
+              4,
+              4,
+              8,
+              16,
+              4,
+              4,
+              2
+            ],
+            "choice_index": 3,
+            "development_curve": [
+              781,
+              921,
+              579,
+              507,
+              645
+            ],
+            "dev": 507,
+            "fresh_by_scene": [
+              99,
+              90,
+              141,
+              248
+            ],
+            "fresh": 578,
+            "stress_by_scene": [
+              123,
+              96,
+              157,
+              213
+            ],
+            "stress": 589
+          },
+          "permuted": {
+            "policy": [
+              1,
+              8,
+              1,
+              8,
+              1,
+              8,
+              2,
+              4
+            ],
+            "choice_index": 2,
+            "development_curve": [
+              781,
+              651,
+              612,
+              713,
+              679
+            ],
+            "dev": 612,
+            "fresh_by_scene": [
+              131,
+              79,
+              200,
+              236
+            ],
+            "fresh": 646,
+            "stress_by_scene": [
+              178,
+              55,
+              23,
+              246
+            ],
+            "stress": 502
+          }
+        },
+        {
+          "model": "glm-5.2",
+          "correct": {
+            "policy": [
+              0,
+              2,
+              8,
+              12,
+              4,
+              4,
+              0,
+              2
+            ],
+            "choice_index": 3,
+            "development_curve": [
+              781,
+              576,
+              637,
+              485,
+              510
+            ],
+            "dev": 485,
+            "fresh_by_scene": [
+              92,
+              121,
+              143,
+              177
+            ],
+            "fresh": 533,
+            "stress_by_scene": [
+              123,
+              343,
+              36,
+              201
+            ],
+            "stress": 703
+          },
+          "permuted": {
+            "policy": [
+              0,
+              12,
+              0,
+              4,
+              0,
+              12,
+              0,
+              4
+            ],
+            "choice_index": 4,
+            "development_curve": [
+              781,
+              645,
+              629,
+              832,
+              598
+            ],
+            "dev": 598,
+            "fresh_by_scene": [
+              97,
+              124,
+              204,
+              201
+            ],
+            "fresh": 626,
+            "stress_by_scene": [
+              123,
+              139,
+              14,
+              224
+            ],
+            "stress": 500
+          }
+        }
+      ]
+    }
+  ]
+}
