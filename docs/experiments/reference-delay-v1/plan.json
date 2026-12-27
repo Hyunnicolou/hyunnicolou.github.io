@@ -1,0 +1,14 @@
+{
+  "id": "reference-delay-v1",
+  "topic": "echo",
+  "slug": "playback-reference-delay",
+  "question": "When does subtracting a delayed playback reference add echo energy?",
+  "estimand": "Fraction of non-silent mini Speech Commands recordings whose full residual energy strictly exceeds the original unit-gain echo energy.",
+  "primary": "160 samples (10 ms) at unit gain. Describe the count whichever way it goes. No superiority test or selection of an optimal delay.",
+  "comparisons": "Use gains 1 and 0.5 and delays 0, 1, 2, 4, 8, 16, 32, 80, 160, 320 samples. Keep the tail with zero extension. Include all results and all ties.",
+  "controls": "At zero delay, energy ratios must be exactly 0 and 0.25. A delayed impulse must get worse. A periodic input can improve again. Compare every integer residual energy with a separate waveform calculation.",
+  "unit": "All 8000 public clips in the TensorFlow subset, excluding exact digital silence. No model fitting. Report both the clip proportion and an equal-speaker-proxy mean with 2000 cluster bootstrap resamples, seed 1709. Treat intervals as descriptive.",
+  "limits": "A direct digital path with known gain and no room, adaptation, noise, microphone or near-end talker. Cannot infer speech accuracy, user experience or real AEC performance.",
+  "failure": "Hold on missing data, divergent implementations, a failed control or reviewer veto.",
+  "script": "reference_delay.py"
+}
