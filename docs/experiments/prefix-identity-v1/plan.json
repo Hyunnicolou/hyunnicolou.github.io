@@ -1,0 +1,59 @@
+{
+  "id": "prefix-identity-v1",
+  "topic": "inference",
+  "slug": "same-tokens-different-speech",
+  "question": "With matching visible token IDs and compatible recurrent writers, can a changed set of continuous input vectors break numerical parity on a new suffix?",
+  "estimand": "Within-request change in the first-probe logit mismatch fraction after replacing only the donor's synthetic audio vectors. Subtract the matching-vector count from the changed-vector count and divide by all 192 requests. Restrict the primary comparison to same-class donor 1133 and receiver 1131.",
+  "primary": "Compare the logits after the first forced probe vector against an uncached run of 1131 on the original request. One mismatch means the maximum absolute error over 32 logits exceeds 1e-9. Report the signed difference in counts and fractions regardless of sign. A positive difference is an existence demonstration on this fixture. A zero does not establish equivalence on other inputs or models.",
+  "comparisons": "Use a crossed design with donor 1133 or 1113 and original or replacement audio slots. The donors differ only in pass three's source and retain the same pass IDs. Every suffix uses 1131. Report each of four forced positions and any mismatch across positions 2 to 4, top-1 changes and maximum errors. Compare donor and receiver terminal prefix logits separately. Never use donor logits to choose or score a probe.",
+  "controls": "Check a direct 1131 split against a cold 1131 run. For each original request exhaust all eleven a=0 two-source policies and all 55 unordered pairs. Ten pairs share a writer class. Fourteen other pairs have matching retained pass IDs but different classes. The remaining 31 have different pass IDs and receive no numerical comparison. Check within-class KV agreement and same-class matched-vector suffix parity. Treat cross-class differences and terminal-logit differences as observations.",
+  "unit": "Eight independent random parameter draws, each reused on 24 requests. Use eight requests each at two, four and six expanded slots per model. All four conditions and all probe positions are paired within each request. These 192 synthetic examples are a descriptive fixture, not independent speech or model observations.",
+  "limits": "An untrained NumPy float64 decoder and random continuous embeddings. No recorded voice, tokenizer, codec, serving engine, free generation, accuracy benchmark, latency or performance claim. Class equivalence assumes matching expanded inputs, positions, weights, mask and execution semantics. An incompatible class may coincide numerically in special cases.",
+  "failure": "Freeze one uint32 seed in the study journal before execution. Never retry another seed to obtain a mismatch. Hold on malformed inputs, nonfinite values, missing policies or requests, control failures, or disagreement between sequence and token implementations. Compare all discrete fields exactly and raw floating diagnostics at absolute tolerance 1e-10 with zero relative tolerance. Preserve adverse or null outcomes.",
+  "script": "prefix_identity.py",
+  "dependencies": [
+    "numpy==2.2.6"
+  ],
+  "source": {
+    "id": "arXiv:2612.41143v1",
+    "url": "https://arxiv.org/html/2612.41143v1",
+    "authors": [
+      "Mengqi Li",
+      "Xiao Li"
+    ],
+    "submitted": "2026-12-24",
+    "sections": [
+      "2.2",
+      "D.5"
+    ],
+    "role": "Read and write convention and structural class partition. The continuous-vector perturbation and the toy experiment are original."
+  },
+  "protocol": {
+    "models": 8,
+    "requests_per_model": 24,
+    "slot_counts": [
+      2,
+      4,
+      6
+    ],
+    "requests_per_slot_count_per_model": 8,
+    "passes": 4,
+    "layers": 2,
+    "width": 16,
+    "vocabulary": 32,
+    "positions": 14,
+    "probes": 4,
+    "dtype": "float64",
+    "mismatch_atol": 1e-09,
+    "replication_atol": 1e-10,
+    "receiver": "1131",
+    "same_class_donor": "1133",
+    "other_class_donor": "1113",
+    "routing": "Use exactly two sources with 1 <= s_r <= r, one source per pass across both layers. At pass r and layer l, attend to past positions from that layer in pass s_r and the current position using freshly projected KV. Retain layerwise KV only for passes 1 and j=max(s). The structural class is (j,s_j) in one-based indexing. Compare both retained slots over every prefix position, layer and channel.",
+    "model": "Use shared parameters across passes, two distinct layers and one attention head. For each layer, project Q,K,V from RMS-normalized h with epsilon 1e-6. Scale query-key dots by 1/sqrt(16), apply causal softmax and update h with 0.5 times the value mixture projected by O. Add 0.5 times tanh(RMS(h) W1) W2 with hidden width 32. Read out RMS(h) Wout after pass four. No dropout or bias.",
+    "fixture": "Use independent NumPy PCG64 streams initialized with SeedSequence([seed,model,stream,index]). Model and request indices start at zero. For stream 0 and index 0 draw standard normals in order for a 32x16 word table, 14x16 position table scaled by 0.25, then Q,K,V,O,W1,W2 for each layer and finally readout. Divide all projection matrices by the square root of their input width. For stream 1 with request index draw six uniform integer IDs in [4,32), then two independent standard normal slot matrices. Assign requests in consecutive blocks of eight per slot count.",
+    "input": "Visible prefix [1,t0,3,t1,2] uses 3 as the audio placeholder. Expand it to its slot vectors, then add absolute position vectors. Replacement changes only those continuous vectors and keeps their count fixed. Use t2,t3,t4,t5 at the same positions in every branch, independent of all predictions. Compare prefix-terminal readouts at the last prefix position and probe readouts at the four subsequent positions.",
+    "diagnostics": "Use the smallest index attaining the largest logit. For probe k count each request once per condition. The later summary counts each request once if any probe 2 through 4 differs. Keep the maximum absolute raw error over all relevant logits. Neither a logit discrepancy nor a top-1 flip measures accuracy. Independent kernels process a causal matrix by pass and a streaming history by position respectively. Both use the same fixture, stored slot convention and outcome aggregation."
+  },
+  "seed": 20261227
+}

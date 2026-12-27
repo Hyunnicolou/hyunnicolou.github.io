@@ -1,0 +1,242 @@
+{
+  "study": "prefix-identity-v1",
+  "seed": 20261227,
+  "models": 8,
+  "requests_per_model": 24,
+  "slot_counts": [
+    2,
+    4,
+    6
+  ],
+  "receiver": "1131",
+  "mismatch_atol": 1e-09,
+  "replication_atol": 1e-10,
+  "classes": {
+    "2:1": [
+      "1112",
+      "1121",
+      "1122"
+    ],
+    "2:2": [
+      "1211",
+      "1212",
+      "1221",
+      "1222"
+    ],
+    "3:1": [
+      "1113"
+    ],
+    "3:3": [
+      "1131",
+      "1133"
+    ],
+    "4:4": [
+      "1114"
+    ]
+  },
+  "n_requests": 192,
+  "structural": {
+    "within_class": {
+      "n": 1920,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    "across_class_same_slots": {
+      "n": 2688,
+      "mismatches": 2688,
+      "max_abs_error": 1.1124985937872447
+    },
+    "different_slots_pairs": 5952
+  },
+  "self_control": {
+    "n": 192,
+    "mismatches": 0,
+    "max_abs_error": 3.219646771412954e-15,
+    "top1_changes": 0
+  },
+  "primary": {
+    "n": 192,
+    "matched_mismatches": 0,
+    "changed_mismatches": 192,
+    "count_difference": 192,
+    "rate_difference": 1.0
+  },
+  "conditions": [
+    {
+      "condition": "same_class_same_vectors",
+      "donor": "1133",
+      "same_class": true,
+      "changed_vectors": false,
+      "terminal": {
+        "n": 192,
+        "mismatches": 192,
+        "max_abs_error": 0.7848479536810822,
+        "top1_changes": 39
+      },
+      "probes": [
+        {
+          "n": 192,
+          "mismatches": 0,
+          "max_abs_error": 3.219646771412954e-15,
+          "top1_changes": 0
+        },
+        {
+          "n": 192,
+          "mismatches": 0,
+          "max_abs_error": 2.4424906541753444e-15,
+          "top1_changes": 0
+        },
+        {
+          "n": 192,
+          "mismatches": 0,
+          "max_abs_error": 2.4424906541753444e-15,
+          "top1_changes": 0
+        },
+        {
+          "n": 192,
+          "mismatches": 0,
+          "max_abs_error": 1.9984014443252818e-15,
+          "top1_changes": 0
+        }
+      ],
+      "later": {
+        "n": 192,
+        "mismatches": 0,
+        "max_abs_error": 2.4424906541753444e-15,
+        "top1_changes": 0
+      }
+    },
+    {
+      "condition": "same_class_changed_vectors",
+      "donor": "1133",
+      "same_class": true,
+      "changed_vectors": true,
+      "terminal": {
+        "n": 192,
+        "mismatches": 192,
+        "max_abs_error": 3.9359816168310777,
+        "top1_changes": 119
+      },
+      "probes": [
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 4.279572050078023,
+          "top1_changes": 89
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 3.8390181147105915,
+          "top1_changes": 93
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 4.140590036430128,
+          "top1_changes": 77
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 3.931172287668835,
+          "top1_changes": 84
+        }
+      ],
+      "later": {
+        "n": 192,
+        "mismatches": 192,
+        "max_abs_error": 4.140590036430128,
+        "top1_changes": 150
+      }
+    },
+    {
+      "condition": "other_class_same_vectors",
+      "donor": "1113",
+      "same_class": false,
+      "changed_vectors": false,
+      "terminal": {
+        "n": 192,
+        "mismatches": 192,
+        "max_abs_error": 0.4920023427888742,
+        "top1_changes": 17
+      },
+      "probes": [
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 0.12863534468749166,
+          "top1_changes": 4
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 0.24363013558421276,
+          "top1_changes": 5
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 0.11602293877122316,
+          "top1_changes": 2
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 0.18538283727227323,
+          "top1_changes": 5
+        }
+      ],
+      "later": {
+        "n": 192,
+        "mismatches": 192,
+        "max_abs_error": 0.24363013558421276,
+        "top1_changes": 12
+      }
+    },
+    {
+      "condition": "other_class_changed_vectors",
+      "donor": "1113",
+      "same_class": false,
+      "changed_vectors": true,
+      "terminal": {
+        "n": 192,
+        "mismatches": 192,
+        "max_abs_error": 3.70281370016421,
+        "top1_changes": 119
+      },
+      "probes": [
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 4.291015591959942,
+          "top1_changes": 87
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 3.8841328159807045,
+          "top1_changes": 92
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 4.159689021568174,
+          "top1_changes": 77
+        },
+        {
+          "n": 192,
+          "mismatches": 192,
+          "max_abs_error": 3.9836026148768977,
+          "top1_changes": 84
+        }
+      ],
+      "later": {
+        "n": 192,
+        "mismatches": 192,
+        "max_abs_error": 4.159689021568174,
+        "top1_changes": 150
+      }
+    }
+  ]
+}
