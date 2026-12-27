@@ -18,9 +18,9 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <div class="rubric">Selected work</div>
     <h1>Research and engineering</h1>
     <p>I work on the path from model training to the behavior a person actually experiences. In speech, a good example is the gap between the time a server cancels an answer and the moment a listener hears silence.</p>
-    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">Download my research profile (PDF)</a>{reports.length>0 && <a href="#open-lab">Open lab ↓</a>}<a href={links.orcid}>ORCID ↗</a></div>
+    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">Research profile (PDF)</a><a href="#audio-inference">Audio inference</a><a href="#computer-vision">Vision</a><a href="#research-agents">Agents</a>{reports.length>0 && <a href="#open-lab">Open lab ↓</a>}<a href={links.orcid}>ORCID ↗</a></div>
   </header>
-  <section class="work">
+  <section class="work" id="speech">
     <aside>Speech systems</aside>
     <div><h2>Listening while speaking</h2>
     <p>I helped train and align speech language models, then led work on streaming inference and the serving layer for full-duplex voice interaction. I also built cascaded speech pipelines and worked on speech translation and synthesis.</p>
@@ -32,11 +32,32 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <p>For interruptions, I built a timing model and a packet replay test to measure the last frame of a cancelled answer, even if the audio resumes after a gap.</p>
     <div class="mini-actions">{published.has('voice-interruptions') && <a href="/notes/voice-interruptions/">Test an interruption</a>}<a href="/examples/packet_replay.py" download>Run the PCM test</a><a href="/packet-replay.csv" download>Simulated traces</a></div></div>
   </section>
+  <section class="work" id="audio-inference">
+    <aside>Public manuscript</aside>
+    <div><h2>FP8 KV Cache Quantization for Audio LLM Serving</h2>
+    <p class="credits">Guo Jiaqi, Sun Ying, Wu Yue and Guo Fengyi</p>
+    <p>As first author, I studied how storing the key-value cache at lower precision affects audio language models. We evaluated transcription quality across four models and measured cache capacity and request throughput separately for Voxtral.</p>
+    <p>The startup log showed twice as many token slots. In a separate short-audio benchmark, the extra capacity brought no throughput gain. The public data make it possible to check every reported mean in that sweep.</p>
+    <div class="mini-actions">{published.has('fp8-voxtral') && <a href="/notes/fp8-voxtral/">Read the analysis</a>}<a href={links.repo}>Manuscript and code ↗</a><a href={links.dataset}>Data ↗</a></div></div>
+  </section>
+  <section class="work" id="computer-vision">
+    <aside>Electronics, 2021</aside>
+    <div><h2>Two-Branch Attention Learning for Fine-Grained Class Incremental Learning</h2>
+    <p class="credits">Jiaqi Guo, Guanqiu Qi, Shuiqing Xie and Xiangyuan Li</p>
+    <p>I led the work on TBAL-Net, a classifier that combines a global view with attention to local regions. We studied what happens as new categories arrive in three fine-grained recognition datasets covering birds, aircraft and cars.</p>
+    <div class="mini-actions">{published.has('birds') && <a href="/notes/birds/">Research note</a>}<a href={links.doi}>Peer-reviewed paper ↗</a><a href={links.tb}>Code ↗</a></div></div>
+  </section>
+  <section class="work" id="research-agents">
+    <aside>Applied AI</aside><div><h2>Can a reader check the answer?</h2>
+    <p>I’ve built research agents that plan searches, retrieve and rerank passages, and produce reports with citations. I’ve also worked on OCR, structured extraction and document retrieval, where a number or date can lose its meaning when a table is split across pages.</p>
+    <p>A useful test is to change one condition in a source and check whether the answer changes with it. A second test asks whether a simpler procedure could explain an apparent gain.</p>
+    <div class="mini-actions">{published.has('citation-test') && <a href="/notes/citation-test/">Try the citation test</a>}{published.has('feedback-control') && <a href="/notes/feedback-control/">Compare two update rules</a>}</div></div>
+  </section>
   {reports.length>0 && <section class="work" id="open-lab">
     <aside>Open lab</aside>
     <div><h2>Can an agent improve an experiment?</h2>
-      <p>I let a model suggest a change and predict what would happen. Then I compared its choice with a simpler rule. The first three studies follow one question from a timing error in a voice assistant to a failed attempt to fix it.</p>
-      <p>Models help find papers, propose experiments and review the writing. A local program controls what they can change and computes the scores. The reports include the protocols, code and results. The automated reviews can share a model family with the proposer and carry no claim of independent peer review.</p>
+      <p>I let a model suggest a change and predict what would happen. Then I compared its choice with a simpler rule. In one series I traced a <a href="/notes/playback-reference-delay/">timing error</a> through <a href="/notes/calibrating-playback-delay/">calibration</a> to a <a href="/notes/detecting-playback-delay-jumps/">proposed fix that lost more cases than it saved</a>.</p>
+      <p>Models help find papers, propose experiments and review the writing. I set the limits on what models can change. The experiment code computes the scores. The reports include the protocols, code and results. A reviewer can share a model family with the proposer. These automated checks cannot substitute for independent peer review.</p>
       <div class="mini-actions"><a href="https://github.com/Hyunnicolou/hyunnicolou.github.io#check-the-results">Reproduce the results ↗</a><a href="/examples/check_results.py" download>Check the arithmetic</a></div>
       <ol class="report-list">
         {reports.slice().sort((a,b)=>a.data.order-b.data.order).map(n=><li>
@@ -51,27 +72,6 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
       </ol>
     </div>
   </section>}
-  <section class="work">
-    <aside>Public manuscript</aside>
-    <div><h2>FP8 KV Cache Quantization for Audio LLM Serving</h2>
-    <p class="credits">Guo Jiaqi, Sun Ying, Wu Yue and Guo Fengyi</p>
-    <p>As first author, I studied how storing the key-value cache at lower precision affects audio language models. We evaluated transcription quality across four models and measured cache capacity and request throughput separately for Voxtral.</p>
-    <p>The startup log showed twice as many token slots. In a separate short-audio benchmark, the extra capacity brought no throughput gain. The public data make it possible to check every reported mean in that sweep.</p>
-    <div class="mini-actions">{published.has('fp8-voxtral') && <a href="/notes/fp8-voxtral/">Read the analysis</a>}<a href={links.repo}>Manuscript and code ↗</a><a href={links.dataset}>Data ↗</a></div></div>
-  </section>
-  <section class="work">
-    <aside>Electronics, 2021</aside>
-    <div><h2>Two-Branch Attention Learning for Fine-Grained Class Incremental Learning</h2>
-    <p class="credits">Jiaqi Guo, Guanqiu Qi, Shuiqing Xie and Xiangyuan Li</p>
-    <p>I led the work on TBAL-Net, a classifier that combines a global view with attention to local regions. We studied what happens as new categories arrive in three fine-grained recognition datasets covering birds, aircraft and cars.</p>
-    <div class="mini-actions">{published.has('birds') && <a href="/notes/birds/">Research note</a>}<a href={links.doi}>Peer-reviewed paper ↗</a><a href={links.tb}>Code ↗</a></div></div>
-  </section>
-  <section class="work">
-    <aside>Applied AI</aside><div><h2>Can a reader check the answer?</h2>
-    <p>I’ve built research agents that plan searches, retrieve and rerank passages, and produce reports with citations. I’ve also worked on OCR, structured extraction and document retrieval, where a number or date can lose its meaning when a table is split across pages.</p>
-    <p>A useful test is to change one condition in a source and check whether the answer changes with it. A second test asks whether a simpler procedure could explain an apparent gain.</p>
-    <div class="mini-actions">{published.has('citation-test') && <a href="/notes/citation-test/">Try the citation test</a>}{published.has('feedback-control') && <a href="/notes/feedback-control/">Compare two update rules</a>}</div></div>
-  </section>
   <section class="work">
     <aside>Earlier work</aside><div><h2>From simulated driving to visual inspection</h2>
     <p>As a student, I led a team building a virtual lab for miniature autonomous vehicles and worked on vision-based behavioral cloning. My undergraduate thesis explored transfer learning for thermal face recognition. Since then I’ve also worked on visual defect detection, adapting vision-language models and running inference across different accelerator platforms.</p>

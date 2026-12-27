@@ -89,11 +89,22 @@ const pos=(value:number)=>Math.max(0.4, value * 70);
     let word=rows[0].word, name=rows[0].name;
     const play=lab.querySelector<HTMLButtonElement>('[data-audition]')!;
     const listening=lab.querySelector<HTMLElement>('.listen')!;
+    const cover=document.querySelector<HTMLButtonElement>('[data-cover-listen]');
+    let preview=false;
     let context:AudioContext|undefined, source:AudioBufferSourceNode|undefined;
     let commands:Promise<Float32Array[]>|undefined;
     let epoch=0;
     function ui(mode:'idle'|'loading'|'playing'|'error') {
       const active=mode==='loading'||mode==='playing';
+      if(cover) {
+        cover.dataset.state=preview ? mode : 'idle';
+        const title=preview && active ? (mode==='loading'?'Loading…':'Stop') :
+          preview && mode==='error' ? 'Retry audio' : 'Hear the mix';
+        cover.querySelector<HTMLElement>('[data-listen-label]')!.textContent=title;
+        cover.setAttribute('aria-label',preview && active ? 'Stop playback' :
+          preview && mode==='error' ? 'Audio unavailable. Try again' : 'Hear the two voices together, one second');
+      }
+      if(preview && mode!=='idle') return;
       play.dataset.state=mode;
       set('[data-audition] span',active?'Stop':'Listen to input');
       play.setAttribute('aria-label',active?'Stop playback':'Listen to the model input');
@@ -117,8 +128,11 @@ const pos=(value:number)=>Math.max(0.4, value * 70);
     }
     if (typeof AudioContext==='function') {
       listening.hidden=false;
-      play.addEventListener('click',async()=>{
-        if (play.dataset.state==='playing'||play.dataset.state==='loading') {stop();return;}
+      async function listen(asMix:boolean) {
+        const key=asMix ? cover : play;
+        if (key?.dataset.state==='playing'||key?.dataset.state==='loading') {stop();return;}
+        stop();
+        preview=asMix;
         const request=++epoch;
         ui('loading');
         try {
@@ -128,7 +142,7 @@ const pos=(value:number)=>Math.max(0.4, value * 70);
           const [clips]=await Promise.all([commands,resumed]);
           if(request!==epoch) return;
           const b=context.createBuffer(1,16000,16000);
-          b.getChannelData(0).set(modelInput(clips[0],clips[1],word,name));
+          b.getChannelData(0).set(modelInput(clips[0],clips[1],word,asMix?'microphone':name));
           const node=context.createBufferSource();
           node.buffer=b;
           node.connect(context.destination);
@@ -140,10 +154,14 @@ const pos=(value:number)=>Math.max(0.4, value * 70);
           source=node;
           ui('playing');
         } catch {
-          commands=undefined;
-          if(request===epoch) ui('error');
+          if(request===epoch){commands=undefined;ui('error');}
         }
-      });
+      }
+      play.addEventListener('click',()=>listen(false));
+      if(cover) {
+        cover.hidden=false;
+        cover.addEventListener('click',()=>listen(true));
+      }
       window.addEventListener('pagehide',stop);
       document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
       document.getElementById('try-button')?.addEventListener('click',stop);
