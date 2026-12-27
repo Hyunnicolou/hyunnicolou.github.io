@@ -1,0 +1,49 @@
+---
+import Journal from '../layouts/Journal.astro';
+import links from '../data/links.json';
+import {visibleNotes} from '../lib/posts';
+const published=new Set((await visibleNotes()).map(n=>n.id));
+---
+<Journal title="Research and engineering" active="Research" summary="Jiaqi Guo’s work in full-duplex speech, audio language model inference, computer vision and evaluation. Papers, code, and runnable examples.">
+<div class="folio">
+  <header class="folio-intro">
+    <div class="rubric">Selected work</div>
+    <h1>Research and engineering</h1>
+    <p>I work on the path from model training to the behavior a person actually experiences. In speech, a good example is the gap between the time a server cancels an answer and the moment a listener hears silence.</p>
+    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">Download my research profile (PDF)</a><a href={links.orcid}>ORCID ↗</a></div>
+  </header>
+  <section class="work">
+    <aside>Speech systems</aside>
+    <div><h2>Listening while speaking</h2>
+    <p>I helped train and align speech language models, then led work on streaming inference and the serving layer for full-duplex voice interaction. I also built cascaded speech pipelines and worked on speech translation and synthesis.</p>
+    <p>For a voice system, I want to measure both how quickly a reply starts and how quickly it stops when someone takes the floor. I made a small timing model so you can vary the amount of queued audio independently of the time it takes to recognize the interruption.</p>
+    <div class="mini-actions">{published.has('voice-interruptions') && <a href="/notes/voice-interruptions/">Try the illustration</a>}<a href="/examples/duplex_timing.py" download>Python example</a></div></div>
+  </section>
+  <section class="work">
+    <aside>Public manuscript</aside>
+    <div><h2>FP8 KV Cache Quantization for Audio LLM Serving</h2>
+    <p class="credits">Guo Jiaqi, Sun Ying, Wu Yue and Guo Fengyi</p>
+    <p>As first author, I studied how storing the key-value cache at lower precision affects audio language models. We evaluated transcription quality across four models and measured cache capacity and request throughput separately for Voxtral.</p>
+    <p>The startup log showed twice as many token slots. In a separate short-audio benchmark, the extra capacity brought no throughput gain. The public data make it possible to check every reported mean in that sweep.</p>
+    <div class="mini-actions">{published.has('fp8-voxtral') && <a href="/notes/fp8-voxtral/">Read the analysis</a>}<a href={links.repo}>Manuscript and code ↗</a><a href={links.dataset}>Data ↗</a></div></div>
+  </section>
+  <section class="work">
+    <aside>Electronics, 2021</aside>
+    <div><h2>Two-Branch Attention Learning for Fine-Grained Class Incremental Learning</h2>
+    <p class="credits">Jiaqi Guo, Guanqiu Qi, Shuiqing Xie and Xiangyuan Li</p>
+    <p>I led the work on TBAL-Net, a classifier that combines a global view with attention to local regions. We studied what happens as new categories arrive in three fine-grained recognition datasets covering birds, aircraft and cars.</p>
+    <div class="mini-actions">{published.has('birds') && <a href="/notes/birds/">Research note</a>}<a href={links.doi}>Peer-reviewed paper ↗</a><a href={links.tb}>Code ↗</a></div></div>
+  </section>
+  <section class="work">
+    <aside>Applied AI</aside><div><h2>Can a reader check the answer?</h2>
+    <p>I’ve built research agents that plan searches, retrieve and rerank passages, and produce reports with citations. I’ve also worked on OCR, structured extraction and document retrieval, where a number or date can lose its meaning when a table is split across pages.</p>
+    <p>A useful test is to change one condition in a source and check whether the answer changes with it. A second test asks whether a simpler procedure could explain an apparent gain.</p>
+    <div class="mini-actions">{published.has('citation-test') && <a href="/notes/citation-test/">Try the citation test</a>}{published.has('feedback-control') && <a href="/notes/feedback-control/">Compare two update rules</a>}</div></div>
+  </section>
+  <section class="work">
+    <aside>Earlier work</aside><div><h2>From simulated driving to visual inspection</h2>
+    <p>As a student, I led a team building a virtual lab for miniature autonomous vehicles and worked on vision-based behavioral cloning. My undergraduate thesis explored transfer learning for thermal face recognition. Since then I’ve also worked on visual defect detection, adapting vision-language models and running inference across different accelerator platforms.</p>
+    <div class="mini-actions"><a href="https://gitee.com/pisc/CarCode">Student team’s simulator code ↗</a><a href="/about/">More about me</a></div></div>
+  </section>
+</div>
+</Journal>

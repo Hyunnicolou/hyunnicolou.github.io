@@ -1,0 +1,29 @@
+---
+const rounds=[0,1,2];
+---
+<figure class="control-figure">
+  <div class="plot-title"><strong>Choose a hidden threshold</strong><output id="target-label">6</output></div>
+  <label class="target-slider">0<input type="range" min="0" max="8" step="1" value="6" id="target" aria-label="Hidden threshold"/>8</label>
+  <table aria-label="Correct predictions out of eight">
+    <thead><tr><th>Policy</th><th>Start</th><th>Update 1</th><th>Update 2</th></tr></thead>
+    <tbody>{['Feedback','Fixed'].map((label,p)=><tr><th>{label}</th>{rounds.map(i=><td data-score={p+'-'+i}>{(2*i+4)+'/8'}</td>)}</tr>)}</tbody>
+  </table>
+  <figcaption id="comparison" aria-live="polite">The two policies make identical predictions in every round.</figcaption>
+</figure>
+<script is:inline>
+ const slider=document.getElementById('target');
+ const displayControl=()=>{
+   const target=Number(slider.value);
+   document.getElementById('target-label').textContent=target;
+   let same=true, v=2;
+   for(let i=0;i<3;i++){
+     const fixed=2+2*i;
+     if(fixed!==v) same=false;
+     [v,fixed].forEach((n,p)=>{document.querySelector('[data-score="'+p+'-'+i+'"]').textContent=String(8-Math.abs(n-target))+'/8'});
+     v+=Math.max(-2,Math.min(2,target-v));
+   }
+   document.getElementById('comparison').textContent=same?'The two policies make identical predictions in every round.':'The policies disagree on at least one box. The scores count correct decisions out of eight.';
+ };
+ slider.addEventListener('input',displayControl);
+ displayControl();
+</script>

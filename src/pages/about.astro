@@ -1,0 +1,21 @@
+---
+import Journal from '../layouts/Journal.astro';
+import links from '../data/links.json';
+---
+<Journal title="About Jiaqi Guo" active="About" summary="Jiaqi Guo (Geo), an AI engineer who works on real-time speech, multimodal models and evidence-grounded research agents.">
+  <article class="reader about">
+    <header><div class="rubric">About the author</div><h1>Jiaqi Guo <em>(Geo)</em></h1></header>
+    <div class="prose">
+      <p class="standfirst">I’m an AI engineer. I build systems that can listen while they speak, and I study what happens when multimodal models meet real workloads.</p>
+      <p>I started out in computer vision. Could a model learn to recognize new species without losing the details that distinguish the ones it already knew? That led to my first-author <a href={links.doi}>paper on fine-grained class-incremental learning</a>.</p>
+      <p>With speech, I could hear what a slow model felt like. I worked on training data, speech-text alignment and supervised fine-tuning, then led streaming inference and deployment work for full-duplex voice interaction. I’ve adapted multimodal models to vLLM and worked with PyTorch, LoRA, DeepSpeed and GPU inference.</p>
+      <p>I also build tools for investigating documents. I’m particularly interested in whether a reader can follow an answer back to a passage that supports it, and what a system does when that passage is missing.</p>
+      <h2>Background</h2>
+      <p>I earned a Master of Information Technology with a focus on AI at UNSW Sydney and a bachelor’s degree in electronic information engineering at South-Central Minzu University.</p>
+      <p>My capstone team won the Outstanding Project Idea Award at Coding Fest 2024 for SpotFinder. I’ve also led teams working on multi-task time series and renewable energy forecasting.</p>
+      <h2>Get in touch</h2>
+      <p>If you work on speech interaction, inference or model evaluation, I’d love to hear about a measurement that changed how you built your system. You can find my public contact details on <a href={links.github}>GitHub</a>.</p>
+      <div class="mini-actions"><a href="/research/">Selected work</a><a href={links.orcid}>ORCID ↗</a><a href="/jiaqi-guo-research.pdf">One-page PDF</a></div>
+    </div>
+  </article>
+</Journal>

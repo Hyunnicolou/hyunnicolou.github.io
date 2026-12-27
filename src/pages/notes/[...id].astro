@@ -1,0 +1,41 @@
+---
+import Journal from '../../layouts/Journal.astro';
+import Timing from '../../components/Timing.astro';
+import Throughput from '../../components/Throughput.astro';
+import Control from '../../components/Control.astro';
+import CheckClaim from '../../components/CheckClaim.astro';
+import {visibleNotes,humanDate,minutes,notePath,type Note} from '../../lib/posts';
+export async function getStaticPaths(){
+  const notes=await visibleNotes();
+  return notes.map((post,i)=>({params:{id:post.id},props:{post,next:notes.length>1?notes[(i+1)%notes.length]:undefined}}))
+}
+interface Props {post: Note;next?: Note}
+const {post,next}=Astro.props;
+const d=post.data;
+const figure=d.dataFigure;
+const body=post.rendered?.html ?? '';
+if(!body) throw new Error('Missing Markdown content for '+post.id);
+const parts=body.split(/<!--\s*figure\s*-->|<div data-figure(?:="")?><\/div>/);
+if(figure && parts.length!==2)throw new Error('Unexpected figure marker in '+post.id+' '+parts.length);
+---
+<Journal title={d.title} summary={d.description} article date={d.date}>
+  <article class="reader">
+    <header>
+      <div class="rubric">{d.topic}</div>
+      <h1>{d.title}</h1>
+      <div class="byline"><a href="/about/">{d.author}</a>{d.date && <time datetime={d.date.toISOString()}>{humanDate(d.date)}</time>}<span>{minutes(post)} min read</span></div>
+    </header>
+    <div class="prose">
+      <Fragment set:html={parts[0]} />
+      {figure==='duplex' && <Timing />}
+      {figure==='voxtral' && <Throughput />}
+      {figure==='control' && <Control />}
+      {figure==='citations' && <CheckClaim />}
+      {parts[1] && <Fragment set:html={parts[1]}/>}
+    </div>
+    <div class="after">
+      {next && <div><span>Read next</span><h2><a href={notePath(next)}>{next.data.title}</a></h2></div>}
+      <a class="read" href="/">All writing</a>
+    </div>
+  </article>
+</Journal>

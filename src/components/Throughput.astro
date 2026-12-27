@@ -1,0 +1,26 @@
+---
+import data from '../data/voxtral.json';
+import link from '../data/links.json';
+const ns=data.concurrency;
+const x=(n:number)=>34+(n-1)*485/31;
+const y=(v:number)=>216-v*14;
+const series=['bf16','fp8'] as const;
+const point=(kind:typeof series[number],n:number)=>(data.voxtral[kind] as Record<string,{mean:number}>)[String(n)].mean;
+---
+<figure class="performance">
+  <div class="plot-title"><strong>Voxtral throughput</strong><div class="legend"><span><i class="decision"></i>BF16</span><span><i class="queue"></i>FP8</span></div></div>
+  <div class="unit">Requests per second</div>
+  <svg class="plot" viewBox="0 0 548 254" role="img" aria-label="Across five measured settings, BF16 has a higher mean request rate than FP8. The tabulated values follow this figure.">
+    {[0,4,8,12].map(t=><g><path d={'M34 '+y(t)+' H519'} stroke="var(--rule)" /><text x="23" y={y(t)+5} text-anchor="end">{t}</text></g>)}
+    {ns.map(n=><text x={x(n)} y="244" text-anchor="middle">{n}</text>)}
+    {series.map(kind=><g class={kind}>
+      <polyline fill="none" stroke="currentColor" stroke-width="2.5" points={ns.map(n=>x(n)+','+y(point(kind,n))).join(' ')} />
+      {ns.map(n=>kind==='bf16'
+        ?<circle cx={x(n)} cy={y(point(kind,n))} r="4" fill="currentColor" stroke="var(--paper)"/>
+        :<rect x={x(n)-4} y={y(point(kind,n))-4} width="8" height="8" fill="currentColor" stroke="var(--paper)"/>)}
+    </g>)}
+  </svg>
+  <div class="unit center">Concurrent requests</div>
+  <figcaption>Three runs per point. The scheduler could process up to four sequences at each step.</figcaption>
+  <div class="mini-actions"><a download href="/voxtral.csv">Download all 30 observations (CSV)</a><a href={link.dataset}>Original data ↗</a></div>
+</figure>

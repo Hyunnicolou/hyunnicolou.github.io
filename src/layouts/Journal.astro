@@ -1,0 +1,70 @@
+---
+import '../styles/journal.css';
+import { siteTitle, siteSummary } from '../lib/posts';
+import links from '../data/links.json';
+interface Props { title?:string; summary?:string; active?:string; article?:boolean; date?:Date; }
+const {title, summary=siteSummary, active='Writing', article=false, date}=Astro.props;
+const fullTitle=title?title+' | '+siteTitle:siteTitle+' | Jiaqi Guo';
+const isError=Astro.url.pathname==='/404/' || Astro.url.pathname==='/404.html';
+const address=new URL(isError?'/404.html':Astro.url.pathname,Astro.site);
+const cards = new Set(['voice-interruptions','birds','fp8-voxtral','feedback-control','citation-test']);
+const key=article?Astro.url.pathname.split('/').filter(Boolean).at(-1):'journal';
+const shareKey=key && cards.has(key) ? key : 'journal';
+const portrait = new URL('/share/'+shareKey+'.jpg', Astro.site);
+const pages = [['Writing','/'],['Research','/research/'],['About','/about/']];
+const person = {'@context':'https://schema.org','@type':'Person',name:'Jiaqi Guo',alternateName:'Geo',url:new URL('/about/',Astro.site).href,sameAs:[links.orcid,links.github],jobTitle:'AI engineer'};
+const structured=article?{'@context':'https://schema.org','@type':'BlogPosting',headline:title,description:summary,datePublished:date?.toISOString(),author:person,url:address.href,mainEntityOfPage:address.href}:active==='About'?person:{'@context':'https://schema.org','@type':'WebSite',name:siteTitle,url:Astro.site?.href,author:person};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={summary} />
+  <meta name="author" content="Jiaqi Guo" />
+  <meta name="theme-color" content="#fffefa" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href={address} />
+  {isError && <meta name="robots" content="noindex,follow" />}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title={siteTitle} href="/rss.xml" />
+  <meta property="og:type" content={article?'article':'website'} />
+  <meta property="og:title" content={title || siteTitle} />
+  <meta property="og:description" content={summary} />
+  <meta property="og:site_name" content={siteTitle} />
+  <meta property="og:image" content={portrait} />
+  <meta property="og:image:alt" content={(title||siteTitle)+' by Jiaqi Guo'} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content={address} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g,'\\u003c')} />
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+  <header class:list={['header',{'front':!title}]}>
+    <div class="topline">
+      <a href={title?'/':'/about/'} class="identity">
+        {title?<span class="small-name">{siteTitle}</span>:<><span>Jiaqi Guo</span><span class="profession">AI engineer</span></>}
+      </a>
+      <nav aria-label="Main">
+        {pages.map(([name,href])=><a href={href} aria-current={name===active?'page':undefined}>{name}</a>)}
+        <a href={links.github} class="github">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="/rss.xml" class="rss" aria-label="RSS feed" title="Subscribe via RSS">
+          <svg viewBox="0 0 18 18" aria-hidden="true" width="16" height="16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.5 2.5a13 13 0 0 1 13 13M2.5 8a7.5 7.5 0 0 1 7.5 7.5"/></g><circle cx="3.2" cy="14.8" fill="currentColor" r="1.6"/></svg><span>RSS</span>
+        </a>
+      </nav>
+    </div>
+    {!title && <h1 class="masthead"><a aria-label="Geo’s Research Notes, home" href="/">{siteTitle}</a></h1>}
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer>
+    <div class="foot-brand"><a href="/">{siteTitle}</a><span lang="zh-Hans">相空研究笔记</span></div>
+    <p>Written by <a href="/about/">Jiaqi Guo</a>. <a href="/jiaqi-guo-research.pdf">Research profile (PDF)</a></p>
+    <div class="foot-links"><a href={links.orcid}>ORCID</a><a href={links.github}>GitHub</a><a href="/rss.xml">RSS</a><a href="#top" aria-label="Back to top">Top ↑</a></div>
+  </footer>
+</div>
+</body>
+</html>

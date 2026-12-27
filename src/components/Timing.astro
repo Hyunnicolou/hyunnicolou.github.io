@@ -1,0 +1,39 @@
+---
+const { compact = false }=Astro.props;
+const segments = [['decision','Decision'],['queue','Queue'],['device','Device']];
+---
+<figure class:list={["timing", {compact}]} data-timing aria-label="Interactive interruption timing illustration">
+  <div class="timing-head"><strong>Time until silence</strong><span>Simulated</span></div>
+  <div class="legend">{segments.map(([key,label])=><span><i class={key}></i>{label}</span>)}</div>
+  <div class="bar-label">Cancel generation <output data-time="keep">400 ms</output></div>
+  <div class="track" aria-hidden="true"><i class="decision"></i><i class="device"></i><i class="queue"></i></div>
+  <div class="bar-label">Also clear the queue <output data-time="clear">160 ms</output></div>
+  <div class="track" aria-hidden="true"><i class="decision"></i><i class="device"></i></div>
+  <div class="sliders">
+    <label>Decision delay <output data-value="decision">120 ms</output><input type="range" name="decision" min="40" max="320" step="20" value="120" aria-label="Decision delay in milliseconds"/></label>
+    <label>Queued audio <output data-value="queue">240 ms</output><input type="range" name="queue" min="0" max="500" step="20" value="240" aria-label="Queued audio in milliseconds"/></label>
+  </div>
+  <figcaption>Device audio is fixed at 40 ms. <span data-saving aria-live="polite">Clearing saves 240 ms.</span></figcaption>
+</figure>
+<script is:inline>
+document.querySelectorAll('[data-timing]').forEach(function(el){
+ if(el.dataset.ready) return;
+ el.dataset.ready='yes';
+ const pick=(s)=>el.querySelector(s);
+ function updateTiming() {
+   const d=Number(pick('[name=decision]').value);
+   const q=Number(pick('[name=queue]').value);
+   const total=d+q+40;
+   el.style.setProperty('--delay',100*d/total+'%');
+   el.style.setProperty('--queued',100*q/total+'%');
+   el.style.setProperty('--device',4000/total+'%');
+   pick('[data-time=keep]').textContent=total+' ms';
+   pick('[data-time=clear]').textContent=(d+40)+' ms';
+   pick('[data-value=decision]').textContent=d+' ms';
+   pick('[data-value=queue]').textContent=q+' ms';
+   pick('[data-saving]').textContent=q?'Clearing saves '+q+' ms.':'The queue is already empty.';
+ }
+ el.addEventListener('input',updateTiming);
+ updateTiming();
+});
+</script>
