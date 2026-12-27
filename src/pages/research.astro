@@ -2,7 +2,9 @@
 import Journal from '../layouts/Journal.astro';
 import links from '../data/links.json';
 import {visibleNotes} from '../lib/posts';
-const published=new Set((await visibleNotes()).map(n=>n.id));
+const notes=await visibleNotes();
+const published=new Set(notes.map(n=>n.id));
+const reports=notes.filter(n=>n.data.tags.includes('public experiment'));
 ---
 <Journal title="Research and engineering" active="Research" summary="Jiaqi Guo’s work in full-duplex speech, audio language model inference, computer vision and evaluation. Papers, code, and runnable examples.">
 <div class="folio">
@@ -20,6 +22,19 @@ const published=new Set((await visibleNotes()).map(n=>n.id));
     <p>I also built a packet replay test. It measures the last frame of an interrupted answer in a synthetic audio stream, even if that answer resumes after a gap.</p>
     <div class="mini-actions">{published.has('voice-interruptions') && <a href="/notes/voice-interruptions/">Try the two demos</a>}<a href="/examples/packet_replay.py" download>Run the PCM test</a><a href="/packet-replay.csv" download>Simulated traces</a></div></div>
   </section>
+  {reports.length>0 && <section class="work" id="open-lab">
+    <aside>Open lab</aside>
+    <div><h2>Experiments you can repeat</h2>
+      <p>I make the question and comparison explicit before I run a test. Each report below includes the protocol, a program you can run locally and a table of results. I keep failed controls and counterexamples in view.</p>
+      <p>I use language models to search for related work and critique the drafts. The measurements come from running the experiments. I check them with a second calculation before publication.</p>
+      <ol class="report-list">
+        {reports.slice().sort((a,b)=>a.data.order-b.data.order).map(n=><li>
+          <a href={'/notes/'+n.id+'/'}>{n.data.title}</a>
+          <p>{n.data.description}</p>
+        </li>)}
+      </ol>
+    </div>
+  </section>}
   <section class="work">
     <aside>Public manuscript</aside>
     <div><h2>FP8 KV Cache Quantization for Audio LLM Serving</h2>
