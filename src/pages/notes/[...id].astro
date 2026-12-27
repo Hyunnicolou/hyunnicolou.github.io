@@ -2,6 +2,7 @@
 import Journal from '../../layouts/Journal.astro';
 import Timing from '../../components/Timing.astro';
 import SpeechLab from '../../components/SpeechLab.astro';
+import PairedEcho from '../../components/PairedEcho.astro';
 import TrainingProbe from '../../components/TrainingProbe.astro';
 import PacketReplay from '../../components/PacketReplay.astro';
 import Throughput from '../../components/Throughput.astro';
@@ -10,6 +11,12 @@ import CheckClaim from '../../components/CheckClaim.astro';
 import {visibleNotes,humanDate,minutes,notePath,type Note} from '../../lib/posts';
 export async function getStaticPaths(){
   const notes=await visibleNotes();
+  const echo=notes.find(n=>n.id==='same-energy-different-echo');
+  const main=notes.find(n=>n.id==='full-duplex-speech');
+  if(echo && main){
+    notes.splice(notes.indexOf(echo),1);
+    notes.splice(notes.indexOf(main)+1,0,echo);
+  }
   return notes.map((post,i)=>({params:{id:post.id},props:{post,next:notes.length>1?notes[(i+1)%notes.length]:undefined}}))
 }
 interface Props {post: Note;next?: Note}
@@ -38,6 +45,7 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       {intro[1] && <Fragment set:html={intro[1]}/>}
       {figure==='duplex' && <Timing />}
       {figure==='speechlab' && <SpeechLab />}
+      {figure==='pairedEcho' && post.id==='same-energy-different-echo' && <PairedEcho />}
       {figure==='voxtral' && <Throughput />}
       {figure==='control' && <Control />}
       {figure==='citations' && <CheckClaim />}

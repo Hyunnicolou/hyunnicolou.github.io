@@ -6,6 +6,7 @@ Only the Python standard library is required. This reads the JSON already in
 the repository. It does not verify the origin of measurements or rerun training.
 """
 from fractions import Fraction
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -178,6 +179,102 @@ def feedback(v):
     return f"Shuffled minus correct. {total:+d}/18432 deadline misses ({100*total/18432:+.2f} pp)."
 
 
+def speech_counts(blocks, sizes, rows):
+    """Compute exact rational rates directly from the correctness strings."""
+    need(len(blocks) == len(sizes) > 1 and all(type(n) is int and n > 0 for n in sizes), "Block sizes")
+    keys = ("clean", "mixture", "gain", "lag", "window", "raw_lag")
+    strict = {k: [] for k in keys}
+    single = {k: [] for k in keys}
+    changes = {k: [] for k in ("lag", "window")}
+    for block, size in zip(blocks, sizes):
+        need(set(block) == set(keys), "Missing intervention")
+        strings = {}
+        for name, series in block.items():
+            need(len(series) == 6 and all(type(s) is str and len(s) == size and set(s) <= set("xaby")
+                                          for s in series), "Word records")
+            need(name != "clean" or series[::2] == series[1::2], "Polarity affected clean control")
+            s = "".join(series[i] for i in rows)
+            need(name != "mixture" or "y" not in s, "Uniform mixture gave both answers")
+            strings[name] = s
+            strict[name].append(Fraction(s.count("y"), len(s)))
+            single[name].append(Fraction(sum(0 if c == "x" else 2 if c == "y" else 1 for c in s), 2*len(s)))
+        for name in changes:
+            win = loss = 0
+            for a, b in zip(strings[name], strings["gain"]):
+                win += a == "y" and b != "y"
+                loss += a != "y" and b == "y"
+            changes[name].append((win, loss, len(strings[name])))
+    rates = {k: (mean(strict[k]), mean(single[k])) for k in keys}
+    return rates, changes
+
+
+def matched(v):
+    s = v["scores"]
+    blocks, sizes = v["blocks"], v["corpus"]["block_sizes"]
+    need(len(sizes) == s["blocks"] == 35 and sum(sizes) == s["recording_pairs"] == 304, "Matched inventory")
+    rates, changes = speech_counts(blocks, sizes, range(6))
+    def compare(table, calculated):
+        need(table.keys() == calculated.keys(), "Missing rates")
+        for k, (both, one) in calculated.items():
+            close(both, table[k]["strict"])
+            close(one, table[k]["orientation"])
+    compare(s["conditions"], rates)
+    for name, rule in (("primary", "lag"), ("secondary", "window")):
+        p, pairs = s[name], changes[rule]
+        diff = [Fraction(a-b, n) for a, b, n in pairs]
+        close(mean(diff), p["difference"])
+        need(sum(v>0 for v in diff)==p["wins"] and sum(v<0 for v in diff)==p["losses"]
+             and diff.count(0)==p["ties"], "Cluster signs")
+        need(p["paired"] == dict(zip(("gains", "losses", "denominator"), map(sum, zip(*pairs)))), "Pooled counts")
+        need(len(p["per_block"]) == len(pairs), "Block count")
+        for row, (a, b, n), d in zip(p["per_block"], pairs, diff):
+            need(row["net"] == a-b and row["denominator"] == n, "Speaker totals")
+            close(d, row["difference"])
+            need(row["outcome"] == ("win" if d>0 else "loss" if d<0 else "tie"), "Block direction")
+        omitted = [(sum(diff)-x)/(len(diff)-1) for x in diff]
+        close(min(omitted), p["leave_one_out"][0])
+        close(max(omitted), p["leave_one_out"][1])
+    for field, keys in (("by_seed", ("11","29","47")), ("by_sign", ("positive","negative"))):
+        need(set(s[field]) == set(keys), "Subgroup keys")
+        for i, k in enumerate(keys):
+            sub = s[field][k]
+            rows = range(i*2, i*2+2) if field == "by_seed" else range(i, 6, 2)
+            subgroup, _ = speech_counts(blocks, sizes, rows)
+            compare(sub["conditions"], subgroup)
+            close(subgroup["lag"][0] - subgroup["gain"][0], sub["primary"])
+            close(subgroup["window"][0] - subgroup["gain"][0], sub["secondary"])
+    difference = rates["lag"][0] - rates["gain"][0]
+    return f"Scaled lag minus gain. {100*float(difference):+.2f} pp across 35 equally weighted speaker pairs."
+
+
+def check_record(public, data):
+    """Compare the later code and results to the separately published design record."""
+    source = public/"protocols/matched-residual-v1.json"
+    earlier = json.loads(source.read_text(encoding="utf-8"))
+    path = public/"experiments/matched-residual-v1/plan.json"
+    later = json.loads(path.read_text(encoding="utf-8"))
+    plan = {**earlier["protocol"], "forecasts": earlier["forecasts"]}
+    need(json.dumps(later, sort_keys=True) == json.dumps(plan, sort_keys=True), "Forecasts or plan changed")
+    need(earlier["selection_counts"] == data["corpus"], "Sample counts changed")
+    names = {"paired_audio.py", "paired_corpus.py", "paired_scores.py", "matched_speech.py",
+             "duplex_lab.py", "refit_speech.py"}
+    need(set(earlier["programs_sha256"]) == names, "Missing method")
+    for name in sorted(names):
+        method = public/"examples"/name
+        need(method.is_file() and not method.is_symlink(), "Missing program")
+        raw = method.read_bytes()
+        need(sha256(raw).hexdigest() == earlier["programs_sha256"][name], "Program changed after commitment")
+        if name == "matched_speech.py":
+            line = 'ASSIGNMENT = "' + earlier["sample"]["assignment"] + '"'
+            need(line in raw.decode("utf-8").splitlines(), "Assignment changed")
+    forecasts = earlier["forecasts"]["predictions"]
+    values = [row["lag_minus_gain_bp"] for row in forecasts["rows"]]
+    need(len(values)==3 and all(type(x) is int and abs(x)<=10000 for x in values), "Invalid estimates")
+    need(forecasts["median_bp"] == sorted(values)[1] and forecasts["null_bp"] == 0, "Forecast baseline")
+    observed = data["scores"]["primary"]["difference"]
+    return f"Absolute errors in pp. Median {abs(100*observed-forecasts['median_bp']/100):.2f}, zero {abs(100*observed):.2f}."
+
+
 def panel(v):
     d = []
     for b in v["cohorts"]:
@@ -188,7 +285,7 @@ def panel(v):
     return f"Proposal minus equal blend. {float(mean(d))*100:+.2f} pp."
 
 
-CHECKS = {"reference-delay-v1": delay, "delay-recovery-v1": recovery,
+CHECKS = {"matched-residual-v1": matched, "reference-delay-v1": delay, "delay-recovery-v1": recovery,
           "refresh-policy-v1": refresh, "prefix-identity-v1": prefix, "overlap-placement-v1": overlap,
           "full-duplex-speech": duplex, "feedback-transfer-v2": feedback, "room-memory-v1": room}
 
@@ -204,6 +301,8 @@ def audit(root=ROOT):
             need(v["study"] == key, "Study ID mismatch")
         check = panel if key.startswith("retrieval-panel-") else CHECKS[key]
         result[key] = check(v)
+        if key == "matched-residual-v1":
+            result[key] += " " + check_record(root.parent, v)
         if key == "full-duplex-speech":
             rolled = json.loads((file.parent/"anchor-control.json").read_text(encoding="utf-8"))
             result[key] += " " + transfer(v, rolled)

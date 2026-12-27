@@ -20,8 +20,24 @@ test('Open lab links every experiment to a plan, runnable program and results',(
       assert.deepEqual(readFileSync('docs'+link),readFileSync('public'+link));
     }
   }
+  if(items.has('same-energy-different-echo')){
+    const main=readFileSync('docs/notes/full-duplex-speech/index.html','utf8');
+    assert(main.split('class="after"').at(-1).includes('href="/notes/same-energy-different-echo/"'));
+  }
   assert(items.get('detecting-playback-delay-jumps').summary.includes('gained 10 cases and lost 45'));
   assert(items.get('moving-the-same-noise').summary.includes('4,131 versus 3,683'));
+});
+
+test('Matched speech summaries keep both rates in the declared order',()=>{
+  const text=(a,b,d)=>finding({study:'matched-residual-v1',scores:{
+    blocks:35,conditions:{lag:{strict:a},gain:{strict:b}},primary:{difference:d}
+  }});
+  assert.match(text(.2456,.22,.0256),/24\.56%.*delay.*22\.00%.*gain.*35 speaker/);
+  assert.match(text(.11,.25,-.14),/11\.00%.*25\.00%/);
+  assert.match(text(.99,.99,0),/99\.00%.*99\.00%/);
+  assert.throws(()=>text(.31,.26,-.05));
+  assert.throws(()=>text(.31,.26,NaN));
+  assert.throws(()=>text(.31,1.1,-.79));
 });
 
 test('The acoustic summary shows the trade-off',()=>{

@@ -34,6 +34,15 @@ export function finding(v) {
       const a=v.selected.scores.ordered;
       return 'With the same interference early or late, the classifier got '+count(a.early)+' versus '+count(a.late)+' digits right across '+count(a.n)+' matched trials using six voices.';
     }
+    case 'matched-residual-v1': {
+      const {blocks,conditions,primary}=v.scores;
+      const [a,b]=[conditions.lag.strict,conditions.gain.strict];
+      if(![a,b].every(x=>Number.isFinite(x)&&x>=0&&x<=1)||
+          !Number.isFinite(primary.difference)||Math.abs(a-b-primary.difference)>1.51e-8)
+        throw Error('Inconsistent paired speech rates');
+      const rate=x=>(100*x).toFixed(2)+'%';
+      return 'With equal residual energy, the reader got both words right '+rate(a)+' of the time for a scaled delay error and '+rate(b)+' for a gain error, weighting '+count(blocks)+' speaker pairs equally.';
+    }
     case 'room-memory-v1': {
       const p=v.primary;
       return 'On '+count(p.n)+' paired timing tests across three rooms, the selected layout solved '+count(p.selected)+' versus '+count(p.contiguous)+' for one continuous block. It gained '+count(p.gains)+' and lost '+count(p.losses)+'.';
@@ -67,6 +76,12 @@ export function records(root=join(process.cwd(),'public')) {
        !/^[a-z][a-z0-9-]+$/.test(plan.slug) || map.has(plan.slug) ||
        !/^[a-z][a-z0-9_]+\.py$/.test(plan.script) ||
        !existsSync(join(root,'examples',plan.script)))throw Error('Unmatched public study');
+    if(key==='matched-residual-v1'){
+      const dependencies=['paired_audio.py','paired_corpus.py','paired_scores.py','refit_speech.py'];
+      if(plan.shared!=='duplex_lab.py' || JSON.stringify(plan.dependencies)!==JSON.stringify(dependencies) ||
+         ![...dependencies,plan.shared].every(name=>existsSync(join(root,'examples',name))))
+        throw Error('Missing speech comparison program');
+    }
     const prefix='/experiments/'+key+'/';
     map.set(plan.slug,{summary:finding(data),code:'/examples/'+plan.script,plan:prefix+'plan.json',results:prefix+'results.json'});
   }

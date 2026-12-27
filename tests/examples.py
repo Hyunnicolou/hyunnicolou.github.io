@@ -37,6 +37,40 @@ class ExampleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit.transfer(data, rotated)
 
+    def test_speech_weights_each_speaker_pair_once(self):
+        def block(gain, lag):
+            return {k: [lag if k == "lag" else gain if k == "gain" else "x"*len(gain)] * 6
+                    for k in ("clean","mixture","gain","lag","window","raw_lag")}
+        blocks = [block("x","y"),block("yyy","aab")]
+        rates, changes = audit.speech_counts(blocks, [1,3], range(6))
+        self.assertEqual(rates["lag"], (0.5, 0.75))
+        self.assertEqual(rates["gain"], (0.5, 0.5))
+        self.assertEqual(changes["lag"], [(6,0,6),(0,18,18)])
+        for k, bad in (("lag","?"), ("clean","a"), ("mixture","y")):
+            invalid = block("x","y")
+            invalid[k][0] = bad
+            with self.assertRaises(ValueError):
+                audit.speech_counts([invalid,blocks[1]], [1,3], range(6))
+
+    def test_public_commitment_has_three_blind_predictions(self):
+        pre = json.loads((ROOT/"public/protocols/matched-residual-v1.json").read_text())
+        self.assertEqual(pre["forecasts"]["predictions"]["median_bp"],150)
+        self.assertEqual(len(pre["programs_sha256"]),6)
+        self.assertEqual(pre["selection_counts"]["n_blocks"],35)
+        self.assertTrue((ROOT/"docs/protocols/matched-residual-v1.json").read_bytes() ==
+                        (ROOT/"public/protocols/matched-residual-v1.json").read_bytes())
+
+    def test_fresh_speech_needs_every_input(self):
+        with self.assertRaises(ValueError):
+            reproduce.matched(test_commands=Path("test"))
+        path = ROOT/"public/experiments/matched-residual-v1/results.json"
+        if path.is_file():
+            for field in ("difference", "wins", "ties"):
+                value = json.loads(path.read_text())
+                value["scores"]["primary"][field] += 1
+                with self.assertRaises(ValueError):
+                    audit.matched(value)
+
     def test_flipped_paired_sign_cannot_pass(self):
         x = json.loads((ROOT/"public/experiments/refresh-policy-v1/results.json").read_text())
         x["primary"]["paired_gain"] *= -1

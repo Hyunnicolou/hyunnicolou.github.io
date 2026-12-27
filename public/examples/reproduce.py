@@ -5,6 +5,7 @@ programs. Give it only the original archives. Omit an archive to skip that
 group. The PyTorch training runs have their own environments and instructions.
 
     python -B public/examples/reproduce.py
+    python -B public/examples/reproduce.py --matched-only
     python -B public/examples/reproduce.py --speech mini_speech_commands.zip --digits fsdd-1.0.10.zip --air AIR_wav_files.zip
 """
 
@@ -64,8 +65,34 @@ def execute(name, *args):
     return json.loads(proc.stdout, object_pairs_hook=unique)
 
 
-def replay(speech=None, digits=None, air=None):
+def matched(speech=None, test_commands=None, fits=None):
+    """Score strings need only NumPy. Full CPU inference requires both archives and local refits."""
+    study = "matched-residual-v1"
+    path = TABLES / study / "results.json"
+    if not path.is_file():
+        raise ValueError("This edition has no matched residual results")
+    if (test_commands or fits) and not (speech and test_commands and fits):
+        raise ValueError("Supply --speech, --test-commands and --fits together")
+    status = execute("paired_scores", path)
+    equal(status, {"verified": True, "blocks": 35, "recording_pairs": 304})
+    print("Matched all paired scores and intervals from the saved word decisions.", flush=True)
+    if test_commands:
+        actual = execute("matched_speech", speech.resolve(), test_commands.resolve(),
+                         fits.resolve(), TABLES / "full-duplex-speech" / "results.json")
+        equal(actual, load(study), study)
+        print("Matched fresh CPU predictions and signal audits from saved refits.", flush=True)
+    else:
+        print("Skipped inference. Use --speech, --test-commands and --fits for a fresh pass.")
+    return study
+
+
+def replay(speech=None, digits=None, air=None, test_commands=None, fits=None, matched_only=False):
     completed = []
+    if matched_only or test_commands or fits or (TABLES / "matched-residual-v1").is_dir():
+        completed.append(matched(speech, test_commands, fits))
+    if matched_only:
+        return completed
+
 
     def compare(study, run):
         equal(run, load(study), study)
@@ -141,8 +168,16 @@ if __name__ == "__main__":
     parser.add_argument("--speech", type=Path)
     parser.add_argument("--digits", type=Path)
     parser.add_argument("--air", type=Path, help="Inner AIR v1.4 WAV archive")
+    parser.add_argument("--test-commands", type=Path, help="Official Speech Commands test archive v0.02")
+    parser.add_argument("--fits", type=Path, help="Local folder written by refit_speech.py")
+    parser.add_argument("--matched-only", action="store_true", help="Only verify the equal-energy comparison")
     options = parser.parse_args()
+    if (options.test_commands or options.fits) and not (options.speech and options.test_commands and options.fits):
+        parser.error("--speech, --test-commands and --fits must be supplied together for inference")
+    if options.matched_only and (options.digits or options.air or (options.speech and not options.fits)):
+        parser.error("--matched-only accepts either no archives or the matched inference inputs")
     if options.air and not options.speech:
         parser.error("--air requires --speech")
-    done = replay(options.speech, options.digits, options.air)
+    done = replay(options.speech, options.digits, options.air, options.test_commands, options.fits,
+                  options.matched_only)
     print("Study tables reproduced:", len(done))
