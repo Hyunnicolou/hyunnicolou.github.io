@@ -3,6 +3,7 @@ import Journal from '../layouts/Journal.astro';
 import Timing from '../components/Timing.astro';
 import SpeechLab from '../components/SpeechLab.astro';
 import {visibleNotes,notePath,minutes,type Note} from '../lib/posts';
+import {readingOrder} from '../lib/rsi';
 import {records} from '../lib/experiments.mjs';
 import links from '../data/links.json';
 import { readFileSync } from 'node:fs';
@@ -19,7 +20,8 @@ const studies=records();
 const essays=rest.filter(p=>!p.data.tags.includes('public experiment'));
 const topics=['All',...new Set([...essays,...rest].map(p=>p.data.topic))];
 const papers=['fp8-voxtral','birds'].flatMap(id=>essays.filter(p=>p.id===id));
-const writing=essays.filter(p=>!papers.includes(p));
+const series=readingOrder(notes);
+const writing=essays.filter(p=>!papers.includes(p)&&!series.some(s=>s.id===p.id));
 const reports=rest.filter(p=>p.data.tags.includes('public experiment')).map(p=>{
   const study=studies.get(p.id);
   if(!study) throw Error('Missing study data for '+p.id);
@@ -104,6 +106,20 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
         </article>
       })}
     </div>
+    <section class="rs-shelf" id="rsi" data-collection aria-labelledby="series-name">
+      <div class="section-head">
+        <h2 id="series-name"><a href="/rsi/">Recursive self-improvement</a></h2>
+        <a class="lab-guide-link" href="/rsi/">Series guide and data <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="entries rs-index">
+        {series.map(({note:p,number,label,finding})=>
+          <article data-topic={p.data.topic} data-index={keywords(p)+' '+label+' '+finding}>
+            <div class="meta"><span>{number}</span><span>{label}</span></div>
+            <h3><a href={notePath(p)}>{p.data.title}</a></h3>
+            <p>{finding}</p>
+          </article>)}
+      </div>
+    </section>
     <div class="entries writing" role="group" aria-label="Other research notes" data-collection>
       {writing.map(p=><article data-topic={p.data.topic} data-index={keywords(p)}>
         <div class="meta"><span>{p.data.topic}</span><span>{minutes(p)} min read</span></div>

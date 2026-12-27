@@ -1,0 +1,68 @@
+.rs-back{text-decoration:none}
+.rs-back:hover{text-decoration:underline}
+.rs-sources{margin:36px 0 0;display:flex;flex-wrap:wrap;gap:8px 21px;font:500 15px/1.5 var(--sans)}
+.rs-figure{margin:34px 0;padding:23px 0;border-block:1px solid var(--rule);font:15px/1.45 var(--sans);color:var(--text);font-variant-numeric:tabular-nums}
+.rs-figure fieldset{min-width:0;width:100%;margin:0;padding:0;border:0}
+.rs-figure legend{padding:0;font:500 18px/1.34 var(--sans);color:var(--ink)}
+.rs-options{position:relative;display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+.rs-figure label{font-size:14px;min-height:42px;border-radius:5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--rule);padding:8px 14px}
+.rs-options label{flex:1 0 auto}
+.rs-figure label:hover{border-color:var(--blue)}
+.rs-options input:checked+label{background:var(--blue);color:white;border-color:var(--blue)}
+.rs-options input:focus-visible+label{outline:2px solid var(--blue);outline-offset:3px}
+.rs-panels{flex:0 0 100%;min-width:0}
+.rs-panel{display:none}
+.rs-options input:nth-of-type(1):checked ~ .rs-panels #view-0,
+.rs-options input:nth-of-type(2):checked ~ .rs-panels #view-1,
+.rs-options input:nth-of-type(3):checked ~ .rs-panels #view-2,
+.rs-options input:nth-of-type(4):checked ~ .rs-panels #view-3,
+.rs-options input:nth-of-type(5):checked ~ .rs-panels #view-4,
+.rs-options input:nth-of-type(6):checked ~ .rs-panels #view-5{display:block}
+.rs-panel strong{color:var(--ink);font:400 clamp(25px,3.4vw,31px)/1.14 var(--display);letter-spacing:-.02em;display:block;margin:20px 0 18px;text-wrap:pretty}
+.rs-measures{display:grid;gap:11px}
+.rs-measure{display:grid;align-items:center;grid-template-columns:minmax(9em,1fr) minmax(25px,2.4fr) 4.5em;gap:13px}
+.rs-value{text-align:right;color:var(--ink);white-space:nowrap}
+.rs-track{position:relative;height:10px;background:#e9edf5;border-radius:2px}
+.rs-bar{background:var(--blue);position:absolute;height:100%;border-radius:2px}
+.rs-bar.negative{background:var(--orange)}
+.signed .rs-track:before{position:absolute;left:50%;width:1px;top:-4px;bottom:-4px;content:"";background:#6a748a}
+.rs-figure p{font:14px/1.54 var(--sans);color:var(--muted);margin:12px 0 0}
+.rs-panel p{margin-top:19px}
+.rs-bits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0 25px}
+.rs-bits label{flex-wrap:wrap;gap:4px 8px}
+.rs-bits label:has(:checked){background:var(--wash);border-color:#8fa2d7;color:var(--blue)}
+.rs-bits input{width:17px;height:17px;accent-color:var(--blue);margin:0;cursor:pointer}
+.rs-bits span{font-weight:500;font-size:16px}
+.rs-bits small{flex:0 0 100%;text-align:center;font-size:13px}
+.rs-bits small:after{content:"Keep"}
+.rs-bits :checked~small:after{content:"Switch"}
+.rs-balance{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:8px}
+.rs-balance b{display:block;white-space:nowrap;font-size:18px;font-weight:500;color:var(--blue)}
+.rs-balance span:nth-child(2) b{color:#a53a1c}
+.rs-figure details{margin-top:18px}
+.rs-figure summary{color:var(--blue);font-weight:500;cursor:pointer}
+.rs-figure details table{margin-bottom:0}
+@supports not selector(:has(*)){.rs-rule{display:none}}
+@media(max-width:560px){
+  .rs-figure{font-size:13px;margin-block:28px}
+  .rs-options label{padding:8px 7px;font-size:13px}
+  .rs-options[data-options="3"] label{flex:1 1 0;min-width:0;text-align:center;text-wrap:balance}
+  .rs-measure{grid-template-columns:8.35em minmax(22px,1fr) 4.1em;gap:7px}
+  .rs-figure legend{font-size:17px}
+  .rs-bits{gap:5px}
+  .rs-bits label{padding:9px 1px;gap:4px}
+  .rs-balance b{font-size:15px}
+  .rs-figure details table{font-size:13px}
+  .rs-figure details table :is(td,th){padding:8px 3px}
+}
+@media(max-width:360px){
+  .rs-options label{padding-inline:4px}
+  .rs-options[data-options="3"] label{font-size:12px}
+  .rs-figure details table{font-size:12px}
+}
+@media print{
+  .rs-figure,.rs-panel{break-inside:avoid;print-color-adjust:exact}
+  .rs-figure details{display:none}
+  .rs-options input:not(:checked)+label{display:none}
+  .rs-figure{padding:12px 0}
+}

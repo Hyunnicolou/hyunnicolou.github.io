@@ -37,6 +37,8 @@ nav a{display:inline-flex;align-items:center;gap:4px;min-height:38px;white-space
 nav a[aria-current]{color:var(--blue)}
 .rss{gap:6px}
 .front{border-bottom:1px solid var(--rule)}
+@media(min-width:661px) and (max-width:740px){.header:not(.front) nav{gap:12px}.small-name{font-size:29px}}
+@media(max-width:420px){.header:not(.front) nav{gap:7px;font-size:13px}.header:not(.front) .github span{display:none}}
 .masthead{font-size:clamp(64px,7.45vw,97px);color:var(--blue);text-align:center;letter-spacing:-.045em;line-height:1;margin:18px 0 26px}
 .lead{display:grid;grid-template-columns:1.23fr 1fr;gap:5%;align-items:center;padding:35px 0 41px}
 .feature-media{min-width:0}

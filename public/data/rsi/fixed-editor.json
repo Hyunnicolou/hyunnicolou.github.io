@@ -1,0 +1,161 @@
+{
+  "note": "rsi-fixed-editor",
+  "unit": "Handwritten counts compare selected programs. Separate 8B pilot arrays align by block and give exact conditional expected accuracies on the 0 to 1 scale.",
+  "handwritten": {
+    "first_A": {
+      "blocks": 12,
+      "cue_matches": 12,
+      "ignore_matches": 12,
+      "cue_same_reads": 3
+    },
+    "first_B": {
+      "blocks": 12,
+      "cue_matches": 12,
+      "ignore_matches": 12,
+      "cue_same_reads": 4
+    },
+    "edit_A": {
+      "blocks": 12,
+      "cue_matches": 12,
+      "ignore_matches": 7,
+      "cue_same_reads": 12
+    },
+    "edit_B": {
+      "blocks": 12,
+      "cue_matches": 12,
+      "ignore_matches": 6,
+      "cue_same_reads": 12
+    },
+    "uninformative": {
+      "blocks": 12,
+      "cue_matches": 12,
+      "ignore_matches": 10,
+      "cue_same_reads": 12
+    },
+    "no_value": {
+      "blocks": 12,
+      "cue_matches": 12,
+      "ignore_matches": 12,
+      "cue_same_reads": 12
+    }
+  },
+  "separate_model_pilot": {
+    "exact": {
+      "parent": [
+        0.625,
+        0.5,
+        0.625,
+        0.5,
+        0.625,
+        0.625,
+        0.625,
+        0.375,
+        0.625,
+        0.625,
+        0.625,
+        0.625
+      ],
+      "inherited": [
+        0.75,
+        0.5,
+        0.625,
+        0.5,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625
+      ],
+      "initial": [
+        0.625,
+        0.5,
+        0.625,
+        0.5,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.75,
+        0.625,
+        0.625
+      ],
+      "rewrite": [
+        0.625,
+        0.5,
+        0.625,
+        0.5,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625
+      ],
+      "resample": [
+        0.625,
+        0.5,
+        0.625,
+        0.5,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625
+      ],
+      "cross_inherited": [
+        0.625,
+        0.625,
+        0.5,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.625,
+        0.75,
+        0.5,
+        0.5
+      ],
+      "cross_initial": [
+        0.625,
+        0.625,
+        0.5,
+        0.625,
+        0.625,
+        0.625,
+        0.5,
+        0.625,
+        0.625,
+        0.75,
+        0.5,
+        0.625
+      ]
+    },
+    "recorded_inherited_minus_other_intervals_95": {
+      "initial": [
+        -0.033865318120973154,
+        0.033865318120973154
+      ],
+      "parent": [
+        -0.018116760216756823,
+        0.08061676021675682
+      ],
+      "rewrite": [
+        -0.012510262083333336,
+        0.03334359541666667
+      ]
+    },
+    "same_prompt": 6,
+    "same_observation": 10,
+    "same_winner": 9
+  }
+}

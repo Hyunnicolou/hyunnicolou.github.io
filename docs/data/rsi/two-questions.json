@@ -1,0 +1,110 @@
+{
+  "note": "rsi-two-questions",
+  "unit": "64 shared simulated groups per condition. Wins and losses favor or disfavor router-last. Recorded intervals are in percentage points.",
+  "groups": 64,
+  "conditions": {
+    "router_first": {
+      "router_first": 41,
+      "correct": 59,
+      "truncated": 0,
+      "paired_flip_tests": 41,
+      "both_routes_correct": 41
+    },
+    "router_last": {
+      "router_first": 24,
+      "correct": 52,
+      "truncated": 0,
+      "paired_flip_tests": 24,
+      "both_routes_correct": 24
+    },
+    "renamed": {
+      "router_first": 30,
+      "correct": 56,
+      "truncated": 0,
+      "paired_flip_tests": 30,
+      "both_routes_correct": 29
+    },
+    "commit": {
+      "router_first": 44,
+      "correct": 47,
+      "truncated": 1,
+      "paired_flip_tests": 0,
+      "both_routes_correct": 0
+    },
+    "fixed": {
+      "router_first": 64,
+      "correct": 43,
+      "truncated": 3,
+      "paired_flip_tests": 0,
+      "both_routes_correct": 0
+    },
+    "immediate": {
+      "router_first": 0,
+      "correct": 50,
+      "truncated": 15,
+      "paired_flip_tests": 0,
+      "both_routes_correct": 0
+    }
+  },
+  "paired_with_router_last": {
+    "router_first": {
+      "wins": 4,
+      "losses": 11,
+      "both_right": 48,
+      "both_wrong": 1,
+      "neither_truncated": 64,
+      "last_clean_hits": 52,
+      "other_clean_hits": 59
+    },
+    "renamed": {
+      "wins": 8,
+      "losses": 12,
+      "both_right": 44,
+      "both_wrong": 0,
+      "neither_truncated": 64,
+      "last_clean_hits": 52,
+      "other_clean_hits": 56
+    },
+    "commit": {
+      "wins": 9,
+      "losses": 4,
+      "both_right": 43,
+      "both_wrong": 8,
+      "neither_truncated": 63,
+      "last_clean_hits": 51,
+      "other_clean_hits": 46
+    },
+    "fixed": {
+      "wins": 13,
+      "losses": 4,
+      "both_right": 39,
+      "both_wrong": 8,
+      "neither_truncated": 61,
+      "last_clean_hits": 50,
+      "other_clean_hits": 41
+    },
+    "immediate": {
+      "wins": 10,
+      "losses": 8,
+      "both_right": 42,
+      "both_wrong": 4,
+      "neither_truncated": 49,
+      "last_clean_hits": 38,
+      "other_clean_hits": 38
+    }
+  },
+  "recorded_intervals_95_pp": {
+    "commit": [
+      -3.12,
+      18.75
+    ],
+    "fixed": [
+      1.56,
+      25.0
+    ],
+    "immediate": [
+      -9.38,
+      15.62
+    ]
+  }
+}

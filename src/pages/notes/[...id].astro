@@ -6,6 +6,8 @@ import PairedEcho from '../../components/PairedEcho.astro';
 import TrainingProbe from '../../components/TrainingProbe.astro';
 import PacketReplay from '../../components/PacketReplay.astro';
 import Throughput from '../../components/Throughput.astro';
+import RsiFigure from '../../components/RsiFigure.astro';
+import {parts as series} from '../../lib/rsi';
 import Control from '../../components/Control.astro';
 import CheckClaim from '../../components/CheckClaim.astro';
 import {visibleNotes,humanDate,minutes,notePath,type Note} from '../../lib/posts';
@@ -23,6 +25,7 @@ interface Props {post: Note;next?: Note}
 const {post,next}=Astro.props;
 const d=post.data;
 const figure=d.dataFigure;
+const chapter=series.find(p=>p.id===post.id);
 const body=post.rendered?.html ?? '';
 if(!body) throw new Error('Missing Markdown content for '+post.id);
 const parts=body.split(/<!--\s*figure\s*-->|<div data-figure(?:="")?><\/div>/);
@@ -32,10 +35,10 @@ if(intro.length!==(figure==='speechlab'?2:1))throw new Error('Unexpected trainin
 const followUp=parts[1]?.split(/<!--\s*replay\s*-->/) ?? [];
 if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Error('Unexpected replay in '+post.id);
 ---
-<Journal title={d.title} summary={d.description} article date={d.date}>
+<Journal title={d.title} active={chapter?"RSI":"Writing"} summary={d.description} article date={d.date}>
   <article class="reader">
     <header>
-      <div class="rubric">{d.topic}</div>
+      <div class="rubric">{chapter ? <a class="rs-back" href="/rsi/">RSI · {chapter.number} / {String(series.length).padStart(2,'0')} · {chapter.label}</a> : d.topic}</div>
       <h1>{d.title}</h1>
       <div class="byline"><a href="/about/">{d.author}</a>{d.date && <time datetime={d.date.toISOString()}>{humanDate(d.date)}</time>}<span>{minutes(post)} min read</span></div>
     </header>
@@ -47,12 +50,18 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       {figure==='speechlab' && <SpeechLab />}
       {figure==='pairedEcho' && post.id==='same-energy-different-echo' && <PairedEcho />}
       {figure==='voxtral' && <Throughput />}
+      {figure==='rsi' && <RsiFigure id={post.id}/>}
       {figure==='control' && <Control />}
       {figure==='citations' && <CheckClaim />}
       {followUp[0] && <Fragment set:html={followUp[0]}/>}
       {followUp.length===2 && <PacketReplay/>}
       {followUp[1] && <Fragment set:html={followUp[1]}/>}
     </div>
+    {chapter && <div class="rs-sources">
+      <a href={chapter.url}>Results (JSON)</a>
+      <a href="/rsi/#evidence">Check the numbers</a>
+      <a href="/rsi/#notes">All six notes</a>
+    </div>}
     <div class="after">
       {next && <div><span>Read next</span><h2><a href={notePath(next)}>{next.data.title}</a></h2></div>}
       <a class="read" href="/">All writing</a>

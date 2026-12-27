@@ -1,0 +1,74 @@
+---
+import Journal from '../layouts/Journal.astro';
+import {visibleNotes,notePath,minutes} from '../lib/posts';
+import {readingOrder,readTable,mean,delta} from '../lib/rsi';
+import '../styles/rsi.css';
+
+const series=readingOrder(await visibleNotes());
+const suites=readTable(series[0].id).suites;
+const difference=(which:string)=>mean(suites.map((s:{means:Record<string,number>})=>s.means.updated-s.means[which]));
+const comparisons=[['base','Untuned model'],['static','Original teacher’s student']].map(([k,name])=>({name,gap:difference(k)}));
+---
+<Journal title="Recursive self-improvement" active="RSI" summary="Six experiments by Jiaqi Guo on recursive self-improvement, from training a 4B teacher to an 8B editor that broke more answers than it fixed. Results and offline checks.">
+  <article class="rs-guide">
+    <header class="rs-opening">
+      <div>
+        <div class="rubric">Research series · Jiaqi Guo</div>
+        <h1>Recursive <span>self-improvement</span></h1>
+        <p>I trained a model to write visual puzzles. Its student outscored the base model. Would the original teacher have done just as well?</p>
+        <div class="mini-actions">
+          <a href="#notes">Six studies ↓</a><a href="/rsi-research-brief.pdf">Three-page brief (PDF)</a><a href="#evidence">Data and checks ↓</a>
+        </div>
+      </div>
+      <figure aria-labelledby="rs-baseline">
+        <figcaption id="rs-baseline">The same student, two comparisons</figcaption>
+        {comparisons.map(({name,gap})=><div>
+          <span>vs. {name.toLowerCase()}</span><strong>{delta(gap)} pp</strong>
+        </div>)}
+        <p>Mean score difference across eight benchmarks, in percentage points. The student trained on puzzles from the updated teacher.</p>
+        <a href="/notes/rsi-teacher/">Read the training note →</a>
+      </figure>
+    </header>
+    <section class="rs-intro">
+      <h2>What would count?</h2>
+      <div>
+        <p>For me, the interesting claim in recursive self-improvement (RSI) is that a system gets better at making its next improvement. A teacher can produce more examples, an agent can pick a useful question, and a classifier can recall the right rule without ever changing how it learns.</p>
+        <p>I tried to separate those effects in six studies. In one, a fixed rule reached the best possible score. In another, an editor lost to the simplest policy I could think of, keeping every old answer. None established a repeatable advantage for a self-modifying learner.</p>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="rs-notes-title">
+      <h2 id="rs-notes-title">Research notes</h2>
+      <ol>
+        {series.map(({note,number,label,url})=><li>
+          <span class="rs-number" aria-hidden="true">{number}</span>
+          <div>
+            <div class="rs-type">{label} <span>·</span> {minutes(note)} min read</div>
+            <h3><a href={notePath(note)}>{note.data.title}</a></h3>
+            <p>{note.data.description}</p>
+          </div>
+          <a class="rs-file" href={url} aria-label={'Data for '+note.data.title}>Data ↗</a>
+        </li>)}
+      </ol>
+    </section>
+    <section id="evidence" class="rs-intro">
+      <h2>Check the numbers</h2>
+      <div>
+        <p>These are retrospective notes on pilot runs and controls, written with AI assistance. I used AI tools for programming, review and drafting. The figures show saved observations and calculations from those observations. Each article identifies the model or program under test.</p>
+        <div class="mini-actions">
+          <a href="/data/rsi.json" download="rsi.json">All six tables (JSON) ↓</a>
+          <a href="/data/rsi/check.py" download="check.py">Python checker ↓</a>
+        </div>
+        <p>Save both files in one folder. From that folder, run the command below with Python 3.10 or later. It needs no packages or network access.</p>
+        <pre><code>python3 -B check.py rsi.json</code></pre>
+        <p>The script checks paired counts, weighted means, rule rankings and the cost of incorrect edits. It cannot rerun training, audit individual prompts or reconstruct the original confidence intervals from aggregates. I’ve left raw logs, model completions and evaluation items out of this release.</p>
+      </div>
+    </section>
+    <section class="rs-intro">
+      <h2>Two related tests</h2>
+      <div>
+        <p>In <a href="/notes/feedback-control/">a puzzle with eight boxes</a>, two programs follow the same learning curve. You can change the feedback and see which program reads it.</p>
+        <p>In <a href="/notes/does-correct-feedback-help/">a queueing simulation</a>, correctly labeled failures helped agents choose a policy. Four preset guesses still beat them after the traffic changed.</p>
+      </div>
+    </section>
+  </article>
+</Journal>

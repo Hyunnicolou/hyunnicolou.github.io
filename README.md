@@ -17,6 +17,19 @@ npm run dev
 
 Articles live in `src/notes/`. A note needs a title, description, topic, ISO date and `draft: false` for publication. A single featured article leads the home page. Draft filtering controls the generated pages only. Every file committed to this repository is public.
 
+## Recursive self-improvement
+
+The [six research notes](https://hyunnicolou.github.io/rsi/) include pilot comparisons that lost to a simpler method. The [three-page brief](https://hyunnicolou.github.io/rsi-research-brief.pdf) links to the notes and the evidence tables. These are retrospective analyses. The [aggregate data](public/data/rsi/) omit unpublished test materials, model transcripts and raw logs.
+
+To check the arithmetic offline, use Python 3.10 or later. The first command reads the six separate files. The second reads the combined [download](https://hyunnicolou.github.io/data/rsi.json) produced by the site build.
+
+```sh
+python3 -B public/data/rsi/check.py
+python3 -B public/data/rsi/check.py docs/data/rsi.json
+```
+
+The checks cover paired score differences, the finite policy rankings and project-balanced changes. They do not train a model or regenerate the original intervals. The interactive controls display archived measurements and work without JavaScript. The digit study uses the UCI [Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) dataset by E. Alpaydin and C. Kaynak, 1998, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with synthetic label mappings. No images are included.
+
 ## A prospective test of echo shape
 
 I recorded the [design and three forecasts](public/protocols/matched-residual-v1.json) before scoring the new mixtures. The [earlier speech experiment](https://hyunnicolou.github.io/notes/full-duplex-speech/) compared two errors with very different energies. This test holds residual energy fixed and gives each of 35 speaker pairs equal weight. The sample inventory and earlier results were known at design time. Training on the earlier data had started. The public record includes the ordered sample commitment and the SHA-256 values of the scoring programs. It contains no recordings or speaker IDs.

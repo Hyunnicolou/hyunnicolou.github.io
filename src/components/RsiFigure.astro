@@ -1,0 +1,78 @@
+---
+import {readTable,delta,pct} from '../lib/rsi';
+import {chartFor} from '../lib/rsi-figures';
+import '../styles/rsi-figures.css';
+interface Props {id:string}
+const {id}=Astro.props;
+const data=readTable(id);
+type Policy=[string,number,number,number];
+const rules:Policy[]|undefined=data.rankings?.mean;
+const chart=rules?null:chartFor(data);
+const labels=['00','01','10','11'];
+// Map the four checkboxes to the 16 rows already present in the public table.
+const css=rules?.map(([pattern])=>{
+  if(!/^[01]{4}$/.test(pattern))throw Error('Bad switch policy');
+  const states=pattern.split('').map((v,i)=>':has(#pick-'+labels[i]+(v==='1'?':checked':':not(:checked)')+')').join('');
+  return '.rs-rule'+states+' #rule-'+pattern+'{display:block}';
+}).join('\n');
+---
+<figure class="rs-figure" data-rsi={id}>
+  {chart && <fieldset>
+    <legend>{chart.legend}</legend>
+    <div class="rs-options" data-options={chart.panels.length}>
+      {chart.panels.map(({name},i)=><Fragment>
+        <input class="sr-only" type="radio" id={'choice-'+i} name="rsi-view" checked={i===chart.start} aria-controls={'view-'+i}/>
+        <label for={'choice-'+i}>{name}</label>
+      </Fragment>)}
+      <div class="rs-panels" aria-live="polite" aria-atomic="true">
+        {chart.panels.map((p,i)=><div class="rs-panel" id={'view-'+i}>
+          <strong>{p.headline}</strong>
+          <div class:list={['rs-measures',{signed:chart.diverging}]}>
+            {p.rows.map(({label,value,display})=>{
+              const width=Math.abs(value)/chart.limit*(chart.diverging?50:100);
+              if(!Number.isFinite(width)||width>100 || (chart.diverging&&width>50))throw Error('Bar outside chart');
+              const left=chart.diverging?(value<0?50-width:50):0;
+              return <div class="rs-measure">
+                <span>{label}</span>
+                <span class="rs-track" aria-hidden="true"><i class:list={['rs-bar',{negative:value<0}]} style={{width:width+'%',left:left+'%'}}/></span>
+                <span class="rs-value">{display}</span>
+              </div>
+            })}
+          </div>
+          <p>{p.caption}</p>
+        </div>)}
+      </div>
+    </div>
+  </fieldset>}
+  {rules && <Fragment>
+    <style is:inline set:html={css}/>
+    <fieldset class="rs-rule">
+      <legend>When would you switch versions?</legend>
+      <p>Each box is one pair of observations. Check a box to switch on that pair. Leave it empty to keep the old version.</p>
+      <div class="rs-bits">
+        {labels.map((bits,i)=><label>
+          <input type="checkbox" id={'pick-'+bits} checked={i!==0} aria-label={'Switch after '+bits}/>
+          <span>{bits}</span><small aria-hidden="true"></small>
+        </label>)}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {rules.map(([bits,acc,corrected,broken],i)=><div class="rs-panel" id={'rule-'+bits}>
+          <strong>{pct(acc)} accuracy · Rank {i+1} of 16</strong>
+          <div class="rs-balance">
+            <span><b>{pct(corrected)}</b> corrected</span><span><b>{pct(broken)}</b> broken</span>
+            <span><b>{delta(corrected-broken)} pp</b> net change</span>
+          </div>
+          <p>Changes are relative to always using the old version. Each of the three pilot projects has equal weight.</p>
+        </div>)}
+      </div>
+    </fieldset>
+    <details>
+      <summary>Compare all 16 rules</summary>
+      <p>Read the switches from left to right for 00, 01, 10, 11. A 1 selects the new version.</p>
+      <table>
+        <thead><tr><th>Rule</th><th>Accuracy</th><th>Corrected</th><th>Broken</th></tr></thead>
+        <tbody>{rules.map(([bits,acc,c,b])=><tr><td>{bits}</td><td>{pct(acc)}</td><td>{pct(c)}</td><td>{pct(b)}</td></tr>)}</tbody>
+      </table>
+    </details>
+  </Fragment>}
+</figure>

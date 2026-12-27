@@ -18,7 +18,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <div class="rubric">Selected work</div>
     <h1>Research and engineering</h1>
     <p>I work on the path from model training to the behavior a person actually experiences. In speech, a good example is the gap between the time a server cancels an answer and the moment a listener hears silence.</p>
-    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">Research profile (PDF)</a><a href="#audio-inference">Audio inference</a><a href="#computer-vision">Vision</a><a href="#research-agents">Agents</a>{reports.length>0 && <a href="#open-lab">Open lab ↓</a>}<a href={links.orcid}>ORCID ↗</a></div>
+    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">Research profile (PDF)</a><a href="#audio-inference">Audio inference</a><a href="#computer-vision">Vision</a><a href="#research-agents">Agents</a><a href="#rsi">RSI</a>{reports.length>0 && <a href="#open-lab">Open lab ↓</a>}<a href={links.orcid}>ORCID ↗</a></div>
   </header>
   <section class="work" id="speech">
     <aside>Speech systems</aside>
@@ -52,6 +52,13 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <p>I’ve built research agents that plan searches, retrieve and rerank passages, and produce reports with citations. I’ve also worked on OCR, structured extraction and document retrieval, where a number or date can lose its meaning when a table is split across pages.</p>
     <p>A useful test is to change one condition in a source and check whether the answer changes with it. A second test asks whether a simpler procedure could explain an apparent gain.</p>
     <div class="mini-actions">{published.has('citation-test') && <a href="/notes/citation-test/">Try the citation test</a>}{published.has('feedback-control') && <a href="/notes/feedback-control/">Compare two update rules</a>}</div></div>
+  </section>
+  <section class="work" id="rsi">
+    <aside>Recursive self-improvement</aside>
+    <div><h2><a href="/rsi/">What improved between generations?</a></h2>
+      <p>I trained a 4B model to write visual puzzles, tested how a frozen 8B model chose questions, and built controls for memory and program inheritance. In one sandbox a fixed editor reproduced all 72 selected programs. In a separate transfer pilot, keeping the old predictions beat the model’s corrections on all three projects.</p>
+      <div class="mini-actions"><a href="/rsi/">Six research notes</a><a href="/notes/rsi-teacher/">Training results</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/rsi/#evidence">Data and checks</a></div>
+    </div>
   </section>
   {reports.length>0 && <section class="work" id="open-lab">
     <aside>Open lab</aside>
