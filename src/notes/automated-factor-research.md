@@ -21,7 +21,7 @@ That required decisions at three different levels. Which signal should I investi
 
 I gave the language model the role of research planner. It reads a bounded summary of prior development experiments. It can propose a hypothesis, describe the direction of the expected effect and point to a previous result that motivates the test.
 
-Before I let a proposal enter the queue, it has to pass a set of checks. The system checks that the evidence it cites exists, that the proposed calculation is meaningful for its inputs and that the experiment fits the available budget. The model can revise its explanation. The evaluation rules and access to fresh data stay under separate control.
+Before a proposal enters the queue, the system checks that the cited evidence exists, that the calculation makes sense for its inputs and that the requested number of candidates is within bounds. The model can revise its explanation. The evaluation rules and access to fresh data stay under separate control.
 
 Consider a hypothetical proposal to reduce portfolio risk. If the new portfolio loses less, the reason might simply be that it invested less. I want that competing explanation on the experiment record while I can still design a comparison around it.
 
@@ -55,17 +55,23 @@ The controller itself needs a baseline. If I change how the lab selects experime
 
 ## Where the three loops meet
 
-Every admitted plan becomes a graph of dependent tasks. A model call, a numerical evaluation and a portfolio replay draw on different resources. Workers can evaluate unrelated candidates concurrently. A portfolio comparison waits for its inputs. When unfinished work accumulates, the controller can delay new proposals.
+I turn each admitted plan into a graph of tasks. A model call, a batch of numerical evaluations and an account replay draw on different resources. If unfinished work accumulates, the controller can slow the intake of new proposals. Separately, I record how much work each experiment costs. I can run the scheduler with accounting alone or have it enforce rolling limits.
 
-The research record connects each result to the question that caused the work, so I can follow a claim backward through the comparison and the original proposal.
+The question that determines what can run in parallel is **which tasks share state?**
 
-When I review the record, I separate failed attempts from failed hypotheses. A broken input means the question is still open. A completed comparison that goes against the prediction gives the planner a reason to change direction.
+Independent workers can score different candidates against the same read-only data. Once their inputs are ready, the reference account and the proposed alternative can run side by side. The comparison has to wait for both.
+
+Within one account, imagine a sale that cannot go through on Monday. On Tuesday the account still owns the position and the cash from the sale is unavailable. Splitting the replay into independent days would let Tuesday spend money the account never received. I parallelize across independent accounts and preserve the sequence of decisions inside each one.
+
+The research record connects the result to the original question. If a worker fails before one account finishes, the question stays open. If both accounts finish and the comparison contradicts the prediction, the planner has a reason to change direction.
+
+## When is a new task old work?
 
 This is where I made a design mistake. I had been checking for duplicate plans. Two plans could contain different secondary ideas while asking for exactly the same primary portfolio comparison.
 
 In one bounded review, I counted **40 completed tasks and 38 distinct comparisons**. Looking only inside that batch, I would have counted two repeat occurrences. When I followed each task back to the full history, **11 of the 40** pointed to earlier results outside the batch. Both repeated comparisons were among those eleven tasks. The two counts answer different questions.
 
-I moved the check ahead of the queue. The system compares the decision being tested under a particular reference, dataset and evaluation protocol. A changed reference can justify another run. A rewritten rationale cannot. The planner can see the earlier comparison and decide whether a secondary idea deserves a separate experiment. A deliberate rerun remains possible. This distinction matters when I ask how much new evidence the lab is producing.
+I moved the check ahead of the queue. The system compares the decision being tested under a particular reference, dataset and evaluation protocol. A match is useful only if the original account records are still available. A changed reference or a missing result can justify another run. A rewritten rationale cannot. The planner can see the earlier comparison and decide whether a secondary idea deserves a separate experiment. A deliberate rerun remains possible. This distinction matters when I ask how much new evidence the lab is producing.
 
 ## What survives an interruption
 
@@ -85,4 +91,4 @@ The system automates research through historical simulation and review. I kept s
 
 ---
 
-I have omitted the implementation, signal definitions, search settings and portfolio rules. The risk example is illustrative. The task counts come from two engineering reviews of my system. I used AI assistance to organize this design report. [Download the design brief (PDF)](/factor-research-design.pdf) or [see my other research systems](/research/).
+I have omitted the implementation, signal definitions, search settings and portfolio rules. The risk example is illustrative. The task counts come from two engineering reviews of my system. The blocked sale illustrates a dependency in the simulator. I used AI assistance to organize this design report. [Download the design brief (PDF)](/factor-research-design.pdf) or [see my other research systems](/research/).
