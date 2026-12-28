@@ -284,3 +284,23 @@ input[type=range]{width:100%;min-width:0;margin:0;height:33px;accent-color:var(-
   figure,table,.work,.entries article{break-inside:avoid}h1,h2,h3{break-after:avoid}
   body{print-color-adjust:exact}
 }
+
+@media(min-width:801px) and (max-width:890px){
+  .header:not(.front) nav{gap:13px}
+  .header:not(.front) .rss span{display:none}
+}
+@media(min-width:661px) and (max-width:758px){
+  .header:not(.front) .topline{gap:12px}
+  .header:not(.front) nav{gap:10px;font-size:13px}
+  .header:not(.front) .small-name{font-size:26px}
+}
+@media(max-width:470px){
+  .header:not(.front) nav{gap:6px;font-size:13px}
+  .header:not(.front) .github span{display:none}
+}
+@media(max-width:375px){
+  .header:not(.front) nav{gap:4px;font-size:12px}
+}
+@media(max-width:345px){
+  .header:not(.front) .github{display:none}
+}

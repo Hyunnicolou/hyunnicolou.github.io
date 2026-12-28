@@ -1,0 +1,702 @@
+{
+  "edition": "duplex-notes-1",
+  "site": "https://hyunnicolou.github.io",
+  "scope": "Reanalysis of published examples. Illustrative values are invented for arithmetic. No production measurements.",
+  "loss": {
+    "sources": [
+      "/experiments/full-duplex-speech/slots.json"
+    ],
+    "gradient": {
+      "projected_lengths": [
+        3,
+        1
+      ],
+      "supervised_targets": 4,
+      "speech_rows_with_gradient": 4,
+      "speech_rows_if_hidden": 0
+    },
+    "illustration": {
+      "targets": [
+        1,
+        9
+      ],
+      "meanLoss": [
+        1.8,
+        0.2
+      ],
+      "unit": "nats per target"
+    }
+  },
+  "selection": {
+    "sources": [
+      "/experiments/full-duplex-speech/results.json",
+      "/experiments/full-duplex-speech/anchor-control.json"
+    ],
+    "splits": [
+      {
+        "split": "train",
+        "clips": 5585,
+        "speakers": 1225
+      },
+      {
+        "split": "validation",
+        "clips": 1247,
+        "speakers": 262
+      },
+      {
+        "split": "test",
+        "clips": 1168,
+        "speakers": 263
+      }
+    ],
+    "runs": [
+      {
+        "seed": 11,
+        "fits": [
+          {
+            "method": "copy",
+            "scores": [
+              777,
+              936,
+              954,
+              1007,
+              1075,
+              1031,
+              1108,
+              1124,
+              1112,
+              1134,
+              1132,
+              1139,
+              1148,
+              1144,
+              1154,
+              1154,
+              1155,
+              1151
+            ],
+            "epoch": 17,
+            "validation": 1155,
+            "copy": 1109,
+            "opposite": 1111,
+            "both": 1098
+          },
+          {
+            "method": "aligned",
+            "scores": [
+              829,
+              915,
+              1007,
+              1022,
+              1092,
+              1077,
+              1084,
+              1064,
+              1099,
+              1060,
+              1133,
+              1135,
+              1153,
+              1152,
+              1158,
+              1161,
+              1160,
+              1164
+            ],
+            "epoch": 18,
+            "validation": 1164,
+            "copy": 1106,
+            "opposite": 1106,
+            "both": 1099
+          },
+          {
+            "method": "rolled",
+            "scores": [
+              834,
+              899,
+              1027,
+              1051,
+              1090,
+              1017,
+              1109,
+              1127,
+              1113,
+              1127,
+              1140,
+              1158,
+              1154,
+              1168,
+              1166,
+              1166,
+              1167,
+              1168
+            ],
+            "epoch": 14,
+            "validation": 1168,
+            "copy": 1107,
+            "opposite": 1047,
+            "both": 1035
+          }
+        ],
+        "pick": "rolled",
+        "deltaVsCopy": -64
+      },
+      {
+        "seed": 29,
+        "fits": [
+          {
+            "method": "copy",
+            "scores": [
+              674,
+              995,
+              987,
+              1044,
+              1040,
+              1012,
+              1098,
+              1107,
+              1100,
+              1118,
+              1118,
+              1151,
+              1161,
+              1159,
+              1160,
+              1161,
+              1166,
+              1159
+            ],
+            "epoch": 17,
+            "validation": 1166,
+            "copy": 1105,
+            "opposite": 1100,
+            "both": 1091
+          },
+          {
+            "method": "aligned",
+            "scores": [
+              687,
+              862,
+              903,
+              1048,
+              1009,
+              1062,
+              1104,
+              1082,
+              1118,
+              1134,
+              1131,
+              1151,
+              1148,
+              1159,
+              1165,
+              1161,
+              1169,
+              1164
+            ],
+            "epoch": 17,
+            "validation": 1169,
+            "copy": 1103,
+            "opposite": 1099,
+            "both": 1094
+          },
+          {
+            "method": "rolled",
+            "scores": [
+              740,
+              829,
+              945,
+              1033,
+              1006,
+              1079,
+              1099,
+              1120,
+              1114,
+              1143,
+              1127,
+              1152,
+              1151,
+              1161,
+              1156,
+              1162,
+              1165,
+              1156
+            ],
+            "epoch": 17,
+            "validation": 1165,
+            "copy": 1113,
+            "opposite": 1097,
+            "both": 1091
+          }
+        ],
+        "pick": "aligned",
+        "deltaVsCopy": -1
+      },
+      {
+        "seed": 47,
+        "fits": [
+          {
+            "method": "copy",
+            "scores": [
+              695,
+              822,
+              915,
+              1069,
+              999,
+              1093,
+              1088,
+              1111,
+              1135,
+              1138,
+              1128,
+              1136,
+              1137,
+              1155,
+              1155,
+              1162,
+              1158,
+              1161
+            ],
+            "epoch": 16,
+            "validation": 1162,
+            "copy": 1109,
+            "opposite": 1104,
+            "both": 1100
+          },
+          {
+            "method": "aligned",
+            "scores": [
+              787,
+              901,
+              855,
+              1035,
+              975,
+              1120,
+              1117,
+              1091,
+              1134,
+              1129,
+              1126,
+              1134,
+              1142,
+              1153,
+              1147,
+              1155,
+              1158,
+              1160
+            ],
+            "epoch": 18,
+            "validation": 1160,
+            "copy": 1100,
+            "opposite": 1103,
+            "both": 1097
+          },
+          {
+            "method": "rolled",
+            "scores": [
+              822,
+              963,
+              991,
+              1030,
+              1054,
+              1110,
+              1113,
+              1117,
+              1154,
+              1128,
+              1144,
+              1152,
+              1163,
+              1164,
+              1159,
+              1164,
+              1165,
+              1170
+            ],
+            "epoch": 18,
+            "validation": 1170,
+            "copy": 1110,
+            "opposite": 1099,
+            "both": 1090
+          }
+        ],
+        "pick": "rolled",
+        "deltaVsCopy": -5
+      }
+    ]
+  },
+  "port": {
+    "sources": [
+      "/experiments/full-duplex-speech/slots.json",
+      "/experiments/full-duplex-speech/batch-audit.json"
+    ],
+    "errors": {
+      "correct": {
+        "prefill": [
+          5.551115123125783e-16,
+          5.551115123125783e-16
+        ],
+        "after_one_token": [
+          4.440892098500626e-16,
+          0
+        ]
+      },
+      "physical_index": {
+        "prefill": [
+          5.551115123125783e-16,
+          2.342249447940392
+        ],
+        "after_one_token": [
+          4.440892098500626e-16,
+          2.960611557899464
+        ]
+      },
+      "count_marker_once": {
+        "prefill": [
+          5.551115123125783e-16,
+          5.551115123125783e-16
+        ],
+        "after_one_token": [
+          2.451731709511268,
+          0
+        ]
+      },
+      "attend_to_padding": {
+        "prefill": [
+          5.551115123125783e-16,
+          1.8210987037725541
+        ],
+        "after_one_token": [
+          4.440892098500626e-16,
+          0.7002255836172555
+        ]
+      }
+    },
+    "separateFit": {
+      "agreement": {
+        "clips": 32,
+        "prompts": 2,
+        "reuse_max_abs_logit_delta": 0,
+        "batch_max_abs_logit_delta": 0.000002384185791015625,
+        "reused_correct_vs_recomputed": 64,
+        "batch_correct_vs_single": 64
+      },
+      "labels": {
+        "copy": 29,
+        "opposite": 30,
+        "both": 29
+      }
+    }
+  },
+  "latency": {
+    "sources": [
+      "/experiments/full-duplex-speech/work.json"
+    ],
+    "denseMACs": {
+      "repeat": 12133120,
+      "share_vector": 6089984,
+      "share_prefix": 6078464
+    },
+    "illustration": {
+      "unit": "ms",
+      "encode": 40,
+      "decode": 10,
+      "speech": 60,
+      "extraWait": 20
+    }
+  },
+  "synthesis": {
+    "sources": [],
+    "illustration": {
+      "unit": "ms",
+      "samplesPerSecond": 24000,
+      "frameMs": 20,
+      "framesPerBlock": 4,
+      "readyMs": [
+        90,
+        220,
+        270
+      ],
+      "startMs": [
+        90,
+        125,
+        140
+      ]
+    }
+  },
+  "roles": {
+    "sources": [
+      "/experiments/full-duplex-speech/results.json"
+    ],
+    "unit": "One pair of different words evaluated twice under one seed. Both and changed count pairs. Correct, errors, low and high count individual answers.",
+    "conditions": [
+      {
+        "reference": "microphone",
+        "rows": [
+          {
+            "seed": 11,
+            "pairs": 392,
+            "correct": 370,
+            "both": 0,
+            "changed": 0,
+            "one": 370,
+            "neither": 22,
+            "errors": 414,
+            "low": 370,
+            "high": 370
+          },
+          {
+            "seed": 29,
+            "pairs": 392,
+            "correct": 363,
+            "both": 0,
+            "changed": 0,
+            "one": 363,
+            "neither": 29,
+            "errors": 421,
+            "low": 363,
+            "high": 363
+          },
+          {
+            "seed": 47,
+            "pairs": 392,
+            "correct": 369,
+            "both": 0,
+            "changed": 0,
+            "one": 369,
+            "neither": 23,
+            "errors": 415,
+            "low": 369,
+            "high": 369
+          }
+        ],
+        "totals": {
+          "pairs": 1176,
+          "correct": 1102,
+          "both": 0,
+          "changed": 0,
+          "one": 1102,
+          "neither": 74,
+          "errors": 1250,
+          "low": 1102,
+          "high": 1102
+        }
+      },
+      {
+        "reference": "exact",
+        "rows": [
+          {
+            "seed": 11,
+            "pairs": 392,
+            "correct": 745,
+            "both": 353,
+            "changed": 383,
+            "one": 39,
+            "neither": 0,
+            "errors": 39,
+            "low": 9,
+            "high": 9
+          },
+          {
+            "seed": 29,
+            "pairs": 392,
+            "correct": 745,
+            "both": 353,
+            "changed": 384,
+            "one": 39,
+            "neither": 0,
+            "errors": 39,
+            "low": 8,
+            "high": 8
+          },
+          {
+            "seed": 47,
+            "pairs": 392,
+            "correct": 739,
+            "both": 348,
+            "changed": 381,
+            "one": 43,
+            "neither": 1,
+            "errors": 45,
+            "low": 10,
+            "high": 13
+          }
+        ],
+        "totals": {
+          "pairs": 1176,
+          "correct": 2229,
+          "both": 1054,
+          "changed": 1148,
+          "one": 121,
+          "neither": 1,
+          "errors": 123,
+          "low": 27,
+          "high": 30
+        }
+      },
+      {
+        "reference": "gain_0.8",
+        "rows": [
+          {
+            "seed": 11,
+            "pairs": 392,
+            "correct": 575,
+            "both": 185,
+            "changed": 226,
+            "one": 205,
+            "neither": 2,
+            "errors": 209,
+            "low": 164,
+            "high": 170
+          },
+          {
+            "seed": 29,
+            "pairs": 392,
+            "correct": 579,
+            "both": 190,
+            "changed": 232,
+            "one": 199,
+            "neither": 3,
+            "errors": 205,
+            "low": 157,
+            "high": 166
+          },
+          {
+            "seed": 47,
+            "pairs": 392,
+            "correct": 588,
+            "both": 199,
+            "changed": 230,
+            "one": 190,
+            "neither": 3,
+            "errors": 196,
+            "low": 159,
+            "high": 168
+          }
+        ],
+        "totals": {
+          "pairs": 1176,
+          "correct": 1742,
+          "both": 574,
+          "changed": 688,
+          "one": 594,
+          "neither": 8,
+          "errors": 610,
+          "low": 480,
+          "high": 504
+        }
+      },
+      {
+        "reference": "late_10ms",
+        "rows": [
+          {
+            "seed": 11,
+            "pairs": 392,
+            "correct": 346,
+            "both": 3,
+            "changed": 48,
+            "one": 340,
+            "neither": 49,
+            "errors": 438,
+            "low": 295,
+            "high": 430
+          },
+          {
+            "seed": 29,
+            "pairs": 392,
+            "correct": 335,
+            "both": 4,
+            "changed": 52,
+            "one": 327,
+            "neither": 61,
+            "errors": 449,
+            "low": 279,
+            "high": 423
+          },
+          {
+            "seed": 47,
+            "pairs": 392,
+            "correct": 342,
+            "both": 5,
+            "changed": 50,
+            "one": 332,
+            "neither": 55,
+            "errors": 442,
+            "low": 287,
+            "high": 422
+          }
+        ],
+        "totals": {
+          "pairs": 1176,
+          "correct": 1023,
+          "both": 12,
+          "changed": 150,
+          "one": 999,
+          "neither": 165,
+          "errors": 1329,
+          "low": 861,
+          "high": 1275
+        }
+      }
+    ]
+  },
+  "cut": {
+    "sources": [
+      "/packet-replay.csv",
+      "/experiments/full-duplex-speech/history.json"
+    ],
+    "frameMs": 20,
+    "packets": [
+      {
+        "arrival_ms": 200,
+        "policy": "cancel",
+        "trace": "AAABB.....A.",
+        "first_run_end_ms": 60,
+        "last_old_end_ms": 220,
+        "old_duration_ms": 80
+      },
+      {
+        "arrival_ms": 200,
+        "policy": "clear",
+        "trace": "AABB......A.",
+        "first_run_end_ms": 40,
+        "last_old_end_ms": 220,
+        "old_duration_ms": 60
+      },
+      {
+        "arrival_ms": 200,
+        "policy": "guard",
+        "trace": "AABB........",
+        "first_run_end_ms": 40,
+        "last_old_end_ms": 40,
+        "old_duration_ms": 40
+      }
+    ],
+    "receipts": {
+      "orders": 120,
+      "correct_boundaries": 120,
+      "other_session_ok": 120,
+      "incorrect_if_last_event_wins": 90,
+      "incorrect_if_last_player_position_wins": 60,
+      "rejects_if_progress_must_arrive_in_order": 0,
+      "extra_progress": {
+        "orders": 720,
+        "correct_boundaries": 720,
+        "other_session_ok": 720,
+        "incorrect_if_last_event_wins": 432,
+        "incorrect_if_last_player_position_wins": 240,
+        "rejects_if_progress_must_arrive_in_order": 120
+      }
+    },
+    "illustration": {
+      "unit": "samples",
+      "samplesPerSecond": 24000,
+      "phraseEnds": [
+        4800,
+        9600,
+        14400
+      ],
+      "cut": 10800
+    }
+  }
+}

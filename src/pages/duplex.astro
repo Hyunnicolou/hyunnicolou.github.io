@@ -1,0 +1,73 @@
+---
+import Journal from '../layouts/Journal.astro';
+import {visibleNotes,notePath,minutes} from '../lib/posts';
+import {duplexOrder,duplexTables} from '../lib/duplex.mjs';
+import '../styles/rsi.css';
+import '../styles/duplex.css';
+
+const series=duplexOrder(await visibleNotes());
+const conditions=duplexTables().roles.conditions;
+const show=(n:number)=>n.toLocaleString('en-US');
+const row=conditions.find(c=>c.reference==='late_10ms')!.totals;
+---
+<Journal title="Full-duplex speech" active="Duplex" summary="Seven engineering notes from Jiaqi Guo on training and aligning speech models, vLLM inference, streaming synthesis, overlapping voices and interruption handling.">
+  <article class="rs-guide dx-guide">
+    <header class="rs-opening">
+      <div>
+        <div class="rubric">Research series · Jiaqi Guo</div>
+        <h1>Full-duplex speech</h1>
+        <p>A voice assistant is still talking when you start to speak. Whose words does it hear? What does it remember after you cut in?</p>
+        <div class="mini-actions">
+          <a href="#notes">Seven notes ↓</a><a href="/duplex-research-brief.pdf">Research brief (PDF)</a><a href="#evidence">Data and checks ↓</a>
+        </div>
+      </div>
+      <figure aria-labelledby="dx-finding">
+        <figcaption id="dx-finding">When the reference was 10 ms late</figcaption>
+        <div><span>Wrong answers</span><strong>{show(row.errors)}</strong></div>
+        <div><span>Matched the loudspeaker’s word</span><strong>{show(row.low)}–{show(row.high)}</strong></div>
+        <p>392 pairs of recorded words, each tested in both directions with three training seeds. The range follows from saved counts.</p>
+        <a href="/notes/duplex-roles/">How I bounded the errors →</a>
+      </figure>
+    </header>
+    <section class="rs-intro">
+      <h2>Start with sound</h2>
+      <div>
+        <p><a href="/notes/full-duplex-speech/#mixture">Listen to “up” and “down” together.</a> Swap the two speakers. The microphone hears exactly the same samples, yet the right answer changes. The <a href="/notes/full-duplex-speech/">original article</a> walks through the experiment.</p>
+        <p>I worked on speech pretraining, supervised fine-tuning, speech–text alignment and synthesis. I led streaming inference and service deployment work for full-duplex interaction, including adapting a multimodal model to vLLM.</p>
+        <p>Here, full duplex means the service listens while it speaks and can respond to an interruption. A model that predicts two continuous audio streams, such as <a href="https://arxiv.org/abs/2410.00037">Moshi</a>, is one possible architecture. These notes also cover systems with a separate synthesizer.</p>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="dx-list">
+      <h2 id="dx-list">From training to playback</h2>
+      <ol>
+        {series.map(({note,number,label})=><li>
+          <span class="rs-number" aria-hidden="true">{number}</span>
+          <div>
+            <div class="rs-type">{label} <span>·</span> {minutes(note)} min read</div>
+            <h3><a href={notePath(note)}>{note.data.title}</a></h3>
+            <p>{note.data.description}</p>
+          </div>
+          <a class="rs-file" href={notePath(note)+'#figure'} aria-label={'Figure for '+note.data.title}>Figure ↗</a>
+        </li>)}
+      </ol>
+    </section>
+    <section class="rs-intro" id="evidence">
+      <h2>Check the numbers</h2>
+      <div>
+        <p>I revisited the saved results of my public speech experiments. The checkpoint comparison and playback error bounds are retrospective analyses. The short and long replies, latency schedules and phrase boundaries are worked examples. The numbers describe public tests and illustrations only. I used AI tools to help write, code and review this series.</p>
+        <div class="mini-actions"><a href="/data/duplex.json" download="duplex.json">Seven tables (JSON) ↓</a><a href="/data/duplex/check.py" download="check.py">Python checker ↓</a></div>
+        <p>Save both files together. With Python 3.10 or later, run the following command in that folder.</p>
+        <pre><code>python3 -B check.py duplex.json</code></pre>
+        <p>The checker needs no network or third-party libraries. It checks the arithmetic, the earliest validation maxima, the ranges implied by the role swaps and the playback timelines. It cannot recover individual predictions, retrain the models or measure device latency.</p>
+      </div>
+    </section>
+    <section class="rs-intro">
+      <h2>Two further tests</h2>
+      <div>
+        <p><a href="/notes/same-tokens-different-speech/">Can two recordings share a cache entry?</a> I kept the text fixed, switched the acoustic input and checked the next scores.</p>
+        <p><a href="/notes/detecting-playback-delay-jumps/">What if the delay changes mid-call?</a> A rule meant to prevent false resets also rejected some good corrections.</p>
+        <div class="mini-actions"><a href="/research/#speech">Research and code →</a><a href="/research/#open-lab">Open lab →</a><a href="/about/">About me →</a></div>
+      </div>
+    </section>
+  </article>
+</Journal>

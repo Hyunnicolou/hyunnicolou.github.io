@@ -3,6 +3,7 @@ import Journal from '../layouts/Journal.astro';
 import Timing from '../components/Timing.astro';
 import SpeechLab from '../components/SpeechLab.astro';
 import {visibleNotes,notePath,minutes,type Note} from '../lib/posts';
+import {duplexOrder} from '../lib/duplex.mjs';
 import {readingOrder} from '../lib/rsi';
 import {records} from '../lib/experiments.mjs';
 import links from '../data/links.json';
@@ -21,7 +22,8 @@ const essays=rest.filter(p=>!p.data.tags.includes('public experiment'));
 const topics=['All',...new Set([...essays,...rest].map(p=>p.data.topic))];
 const papers=['fp8-voxtral','birds'].flatMap(id=>essays.filter(p=>p.id===id));
 const series=readingOrder(notes);
-const writing=essays.filter(p=>!papers.includes(p)&&!series.some(s=>s.id===p.id));
+const duplex=duplexOrder(notes);
+const writing=essays.filter(p=>!papers.includes(p)&&![...series,...duplex].some(s=>s.id===p.id));
 const reports=rest.filter(p=>p.data.tags.includes('public experiment')).map(p=>{
   const study=studies.get(p.id);
   if(!study) throw Error('Missing study data for '+p.id);
@@ -63,7 +65,7 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       {interactive && <div hidden id="try" tabindex="-1">{trial==='speechlab' ? <SpeechLab compact/> : <Timing compact/>}</div>}
     </div>
     <div class="feature-text">
-      <div class="cover-line"><span class="rubric">The cover story</span><span>{minutes(lead)} min read</span></div>
+      <div class="cover-line"><span class="rubric">The cover story</span><span>{minutes(lead)} min read</span>{speech && <a href="/duplex/" class="dx-cover-link">Series guide →</a>}</div>
       <h2 id="lead-title"><a href={notePath(lead)}>{lead.data.title.split(/(Full-Duplex)/).map(part=>part==='Full-Duplex'?<span class="keep-name">{part}</span>:part)}</a></h2>
       {speech ? <p>You say “down” as the assistant says “up.” Swap roles and the microphone records the same sound. I trace that puzzle through <a href="/notes/full-duplex-speech/#what-gets-a-gradient">training</a>, <a href="/notes/full-duplex-speech/#does-the-decoder-read-speech-as-language">speech–text alignment</a>, <a href="/notes/full-duplex-speech/#where-a-fast-implementation-can-change-the-answer">inference</a> and <a href="/notes/full-duplex-speech/#deployment-ends-at-the-player">playback</a>.</p> : <p>{lead.data.description}</p>}
       <div class="actions">
@@ -106,6 +108,20 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
         </article>
       })}
     </div>
+    <section class="rs-shelf" id="duplex" data-collection aria-labelledby="duplex-title">
+      <div class="section-head">
+        <h2 id="duplex-title"><a href="/duplex/">Full-duplex speech</a></h2>
+        <a class="lab-guide-link" href="/duplex/">Series guide and data <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="entries dx-index">
+        {duplex.map(({note:p,number,label,finding})=>
+          <article data-topic={p.data.topic} data-index={keywords(p)+' '+label+' '+finding}>
+            <div class="meta"><span>{number}</span><span>{label}</span></div>
+            <h3><a href={notePath(p)}>{p.data.title}</a></h3>
+            <span class="dx-time">{minutes(p)} min</span>
+          </article>)}
+      </div>
+    </section>
     <section class="rs-shelf" id="rsi" data-collection aria-labelledby="series-name">
       <div class="section-head">
         <h2 id="series-name"><a href="/rsi/">Recursive self-improvement</a></h2>

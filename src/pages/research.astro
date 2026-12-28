@@ -22,8 +22,9 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
   </header>
   <section class="work" id="speech">
     <aside>Speech systems</aside>
-    <div><h2>Listening while speaking</h2>
+    <div><h2><a href="/duplex/">Listening while speaking</a></h2>
     <p>I helped train and align speech language models, then led work on streaming inference and the serving layer for full-duplex voice interaction. I also built cascaded speech pipelines and worked on speech translation and synthesis.</p>
+    <div class="mini-actions"><a href="/duplex/">Seven duplex notes</a><a href="/duplex-research-brief.pdf">Speech brief (PDF)</a><a href="/notes/duplex-selection/">Alignment results</a><a href="/notes/duplex-cut/">Deployment</a></div>
     {published.has('full-duplex-speech') && <div class="speech-study">
       <h3><a href="/notes/full-duplex-speech/">Building a Full-Duplex Voice Assistant</a></h3>
       <p>I trained a small speech encoder, then swapped the person and the loudspeaker without changing a single microphone sample. On 392 pairs of different words, the model got both roles right 89.6% of the time with an exact playback reference. Delaying the reference by 10 ms dropped that average to 1.0% in this offline mixer.</p>

@@ -17,6 +17,18 @@ npm run dev
 
 Articles live in `src/notes/`. A note needs a title, description, topic, ISO date and `draft: false` for publication. A single featured article leads the home page. Draft filtering controls the generated pages only. Every file committed to this repository is public.
 
+## Full-duplex speech
+
+The [seven-part series](https://hyunnicolou.github.io/duplex/) links the [original listening example](https://hyunnicolou.github.io/notes/full-duplex-speech/#mixture) to training, alignment, inference, synthesis and deployment. The [four-page brief](https://hyunnicolou.github.io/duplex-research-brief.pdf) is a short reading route. The derived tables combine existing public measurements and explicitly labeled arithmetic examples. The offline checker reads the build output without a model or audio.
+
+```sh
+python3 -B docs/data/duplex/check.py docs/data/duplex.json
+```
+
+## Public research index
+
+[research-index.json](https://hyunnicolou.github.io/research-index.json) lists the published notes, canonical links, topics, summaries, series order and downloadable briefs. It is generated from the same collection as RSS. Version 1 uses a string slug as the key for each note. Read its canonical URL for the full argument and references.
+
 ## Recursive self-improvement
 
 The [six research notes](https://hyunnicolou.github.io/rsi/) include pilot comparisons that lost to a simpler method. The [three-page brief](https://hyunnicolou.github.io/rsi-research-brief.pdf) links to the notes and the evidence tables. These are retrospective analyses. The [aggregate data](public/data/rsi/) omit unpublished test materials, model transcripts and raw logs.

@@ -1,0 +1,38 @@
+---
+import {duplexChart} from '../lib/duplex-figures';
+import '../styles/rsi-figures.css';
+import '../styles/duplex-figures.css';
+interface Props {chapter:string}
+const {chapter}=Astro.props;
+const chart=duplexChart(chapter);
+---
+<figure id="figure" class="rs-figure duplex-chart" data-duplex={chapter}>
+  <fieldset>
+    <legend>{chart.title}</legend>
+    <div class="dx-source">{chart.source}</div>
+    <div class="rs-options" data-options={chart.panels.length}>
+      {chart.panels.map((p,i)=><Fragment>
+        <input class="sr-only" id={'dx-choice-'+i} type="radio" name="duplex-view" checked={i===(chart.initial??0)} aria-controls={'view-'+i}/>
+        <label for={'dx-choice-'+i}>{p.label}</label>
+      </Fragment>)}
+      <div class="rs-panels" aria-live="polite" aria-atomic="true">
+        {chart.panels.map((p,i)=><div class="rs-panel" id={'view-'+i}>
+          <strong>{p.headline}</strong>
+          {p.tracks && <div class="dx-tracks">{p.tracks.map(t=><div>
+            <span>{t.name}</span>
+            <span class="rs-track" aria-hidden="true"><span class:list={['rs-bar',{negative:t.secondary}]} style={{left:t.start+'%',width:t.length+'%'}}></span></span>
+            <span>{t.value}</span>
+          </div>)}</div>}
+          {p.header && p.rows && <table>
+            <thead><tr>{p.header.map(s=><th scope="col">{s}</th>)}</tr></thead>
+            <tbody>{p.rows.map((r,j)=><tr class:list={[{picked:p.selected===j}]}><th scope="row">{r[0]}{p.selected===j&&<span class="sr-only"> (selected)</span>}</th>{r.slice(1).map(c=><td>{c}</td>)}</tr>)}</tbody>
+          </table>}
+          {p.trace && <div class="dx-replay" role="img" aria-label={'Output in 20 ms intervals. '+Array.from(p.trace).map(s=>s==='.'?'silence':s).join(', ')}>
+            {Array.from(p.trace).map(s=><span data-voice={s} aria-hidden="true">{s==='.'?'·':s}</span>)}
+          </div>}
+          <p>{p.detail}</p>
+        </div>)}
+      </div>
+    </div>
+  </fieldset>
+</figure>

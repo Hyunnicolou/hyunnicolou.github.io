@@ -1,0 +1,33 @@
+import type {APIRoute} from 'astro';
+import {visibleNotes,notePath,siteTitle,minutes} from '../lib/posts';
+import {chapters} from '../lib/duplex.mjs';
+import {parts} from '../lib/rsi';
+
+// Reuse the visible archive and the two editorial sequences. Do not export
+// arbitrary frontmatter, Markdown bodies, local filenames or draft entries.
+export const GET:APIRoute=async ({site})=>{
+  const absolute=(path:string)=>new URL(path,site).href;
+  const topics=[
+    {id:'duplex',title:'Full-duplex speech',chapters},
+    {id:'rsi',title:'Recursive self-improvement',chapters:parts}
+  ];
+  const notes=(await visibleNotes()).filter(n=>!n.data.draft&&n.data.date);
+  const index={
+    version:1,title:siteTitle,home:absolute('/'),research:absolute('/research/'),
+    about:absolute('/about/'),rss:absolute('/rss.xml'),
+    series:topics.map(({id,title,chapters})=>({
+      id,title,url:absolute('/'+id+'/'),brief:absolute('/'+id+'-research-brief.pdf'),
+      tables:absolute('/data/'+id+'.json'),notes:chapters.map(c=>c.id)
+    })),
+    notes:notes.map(n=>{
+      const d=n.data;
+      const series=topics.find(s=>s.chapters.some(c=>c.id===n.id));
+      return {
+        slug:n.id,title:d.title,summary:d.description,author:d.author,
+        date:d.date!.toISOString().slice(0,10),url:absolute(notePath(n)),topic:d.topic,
+        tags:d.tags,minutes:minutes(n),featured:d.featured,series:series?.id??null
+      };
+    })
+  };
+  return new Response(JSON.stringify(index,null,2)+'\n',{headers:{'Content-Type':'application/json; charset=utf-8'}});
+};

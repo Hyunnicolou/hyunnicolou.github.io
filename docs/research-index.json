@@ -1,0 +1,563 @@
+{
+  "version": 1,
+  "title": "Geo’s Research Notes",
+  "home": "https://hyunnicolou.github.io/",
+  "research": "https://hyunnicolou.github.io/research/",
+  "about": "https://hyunnicolou.github.io/about/",
+  "rss": "https://hyunnicolou.github.io/rss.xml",
+  "series": [
+    {
+      "id": "duplex",
+      "title": "Full-duplex speech",
+      "url": "https://hyunnicolou.github.io/duplex/",
+      "brief": "https://hyunnicolou.github.io/duplex-research-brief.pdf",
+      "tables": "https://hyunnicolou.github.io/data/duplex.json",
+      "notes": [
+        "duplex-loss",
+        "duplex-selection",
+        "duplex-port",
+        "duplex-latency",
+        "duplex-synthesis",
+        "duplex-roles",
+        "duplex-cut"
+      ]
+    },
+    {
+      "id": "rsi",
+      "title": "Recursive self-improvement",
+      "url": "https://hyunnicolou.github.io/rsi/",
+      "brief": "https://hyunnicolou.github.io/rsi-research-brief.pdf",
+      "tables": "https://hyunnicolou.github.io/data/rsi.json",
+      "notes": [
+        "rsi-teacher",
+        "rsi-two-questions",
+        "rsi-fixed-editor",
+        "rsi-memory",
+        "rsi-two-bits",
+        "rsi-when-to-edit"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "slug": "duplex-loss",
+      "title": "How much should a one-word reply count?",
+      "summary": "Two batches give the same speech decoder a loss of 1.00 or 0.36. I trace the difference back to which targets share a denominator and follow the gradient to the speech projection.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/duplex-loss/",
+      "topic": "Speech",
+      "tags": [
+        "full-duplex speech",
+        "duplex series",
+        "pretraining",
+        "fine-tuning",
+        "gradient accumulation",
+        "loss masking",
+        "LoRA"
+      ],
+      "minutes": 6,
+      "featured": false,
+      "series": "duplex"
+    },
+    {
+      "slug": "duplex-selection",
+      "title": "The checkpoint I would have picked for the wrong task",
+      "summary": "A model learned to repeat a word. Could it follow a second instruction? I revisited nine saved fits and asked what would happen if I picked a winner on repetition alone.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/duplex-selection/",
+      "topic": "Speech",
+      "tags": [
+        "full-duplex speech",
+        "duplex series",
+        "checkpoint selection",
+        "speech–text alignment",
+        "Speech Commands",
+        "transfer",
+        "embedding"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "duplex"
+    },
+    {
+      "slug": "duplex-port",
+      "title": "Why I force one more token in a vLLM port",
+      "summary": "A speech placeholder can expand into several positions. I show how the first prediction can agree while the next one reads from the wrong position.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/duplex-port/",
+      "topic": "Inference",
+      "tags": [
+        "full-duplex speech",
+        "duplex series",
+        "vLLM",
+        "multimodal inference",
+        "prefill",
+        "KV cache",
+        "logits",
+        "padding"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "duplex"
+    },
+    {
+      "slug": "duplex-latency",
+      "title": "Half the work, the same wait for speech",
+      "summary": "Reusing a speech vector saves millions of operations on two instructions. I draw the timeline for the person waiting to hear the first answer.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/duplex-latency/",
+      "topic": "Inference",
+      "tags": [
+        "full-duplex speech",
+        "duplex series",
+        "streaming inference",
+        "latency",
+        "scheduling",
+        "KV cache",
+        "vLLM",
+        "throughput"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "duplex"
+    },
+    {
+      "slug": "duplex-synthesis",
+      "title": "When can a voice start reading a number?",
+      "summary": "A text stream ends for a moment at “The distance is 1”. I follow a possible revision through text normalization, acoustic tokens and a streaming vocoder.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/duplex-synthesis/",
+      "topic": "Speech",
+      "tags": [
+        "full-duplex speech",
+        "duplex series",
+        "text to speech",
+        "TTS",
+        "normalization",
+        "speaker embeddings",
+        "chunking",
+        "vocoder"
+      ],
+      "minutes": 6,
+      "featured": false,
+      "series": "duplex"
+    },
+    {
+      "slug": "duplex-roles",
+      "title": "How often did the model repeat the loudspeaker?",
+      "summary": "Two people swap words and leave the same recording behind. I use the saved counts to bound how many errors match the other speaker, even without individual predictions.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/duplex-roles/",
+      "topic": "Speech",
+      "tags": [
+        "full-duplex speech",
+        "duplex series",
+        "overlap",
+        "role swap",
+        "speaker attribution",
+        "echo cancellation",
+        "reference delay",
+        "identifiability"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "duplex"
+    },
+    {
+      "slug": "duplex-cut",
+      "title": "What should a voice assistant remember after I interrupt it?",
+      "summary": "A voice stops, a late packet arrives and a word returns. I trace what the server can safely keep when the player, synthesizer and model disagree.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/duplex-cut/",
+      "topic": "Speech",
+      "tags": [
+        "full-duplex speech",
+        "duplex series",
+        "interruption",
+        "playback",
+        "streaming deployment",
+        "barge-in",
+        "WebSocket",
+        "conversation history",
+        "asyncio"
+      ],
+      "minutes": 6,
+      "featured": false,
+      "series": "duplex"
+    },
+    {
+      "slug": "full-duplex-speech",
+      "title": "Building a Full-Duplex Voice Assistant",
+      "summary": "I swapped two speakers without changing a single microphone sample. That puzzle led me to test speech training, cross-modal alignment, cached inference and the playback queue.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/full-duplex-speech/",
+      "topic": "Speech",
+      "tags": [
+        "full-duplex speech",
+        "cross-modal alignment",
+        "model training",
+        "vLLM",
+        "streaming inference"
+      ],
+      "minutes": 23,
+      "featured": true,
+      "series": null
+    },
+    {
+      "slug": "playback-reference-delay",
+      "title": "When Subtracting an Echo Adds Energy",
+      "summary": "I delayed a copy of a speech signal and subtracted it from the original. On 7,687 of 8,000 clips, a 10 ms error left more energy than doing nothing.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/playback-reference-delay/",
+      "topic": "Speech",
+      "tags": [
+        "acoustic echo cancellation",
+        "signal processing",
+        "public experiment"
+      ],
+      "minutes": 6,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "voice-interruptions",
+      "title": "Why a Voice Assistant Keeps Talking After You Interrupt",
+      "summary": "A model can stop generating while the speaker is still playing old audio. How much of the delay can the listener actually hear?",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/voice-interruptions/",
+      "topic": "Speech",
+      "tags": [
+        "full-duplex speech",
+        "audio",
+        "latency"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "calibrating-playback-delay",
+      "title": "When a 3 ms Shift Undoes Echo Calibration",
+      "summary": "I kept the distribution of playback delays fixed and changed their order. A delay estimate that helped on a stable path made the echo worse after a jump.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/calibrating-playback-delay/",
+      "topic": "Speech",
+      "tags": [
+        "acoustic echo cancellation",
+        "double talk",
+        "public experiment"
+      ],
+      "minutes": 6,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "fp8-voxtral",
+      "title": "Twice as Many KV Slots, No Speedup for Voxtral",
+      "summary": "Why 32 concurrent requests tell us so little about a cache when the server schedules at most four sequences per step.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/fp8-voxtral/",
+      "topic": "Inference",
+      "tags": [
+        "Voxtral",
+        "FP8",
+        "inference",
+        "benchmarking"
+      ],
+      "minutes": 3,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "birds",
+      "title": "What Happens to the First Bird When a Model Learns the Next?",
+      "summary": "In fine-grained recognition, a small patch of feathers can separate two classes. An incremental learner has to keep that distinction alive.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/birds/",
+      "topic": "Vision",
+      "tags": [
+        "class-incremental learning",
+        "attention"
+      ],
+      "minutes": 2,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "detecting-playback-delay-jumps",
+      "title": "Should an Echo Canceller Trust Its Next Estimate?",
+      "summary": "I replayed the same voices with and without a sudden 3 ms delay change. A paired test asks when a second estimate is worth using.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/detecting-playback-delay-jumps/",
+      "topic": "Speech",
+      "tags": [
+        "acoustic echo cancellation",
+        "counterfactuals",
+        "public experiment"
+      ],
+      "minutes": 10,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "citation-test",
+      "title": "A Real Citation Can Still Leave a Claim Unproven",
+      "summary": "Two sentences about a museum sound like enough evidence for a simple answer. One word changes the verdict.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/citation-test/",
+      "topic": "Agents",
+      "tags": [
+        "retrieval",
+        "evaluation",
+        "citations"
+      ],
+      "minutes": 2,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "same-tokens-different-speech",
+      "title": "Can Two Speech Prompts Share a KV Cache?",
+      "summary": "I held the text and the audio marker fixed, changed the vectors behind the marker and tested what a fresh token could read from the old cache.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/same-tokens-different-speech/",
+      "topic": "Inference",
+      "tags": [
+        "KV cache",
+        "multimodal inference",
+        "looped transformers",
+        "public experiment"
+      ],
+      "minutes": 7,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "does-correct-feedback-help",
+      "title": "Does It Matter Which Failure an Agent Sees?",
+      "summary": "I gave two models four chances to tune a queue. In one condition I swapped the labels on their feedback. The correctly labeled arm had 2,058 fewer misses on the fresh simulated traffic.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/does-correct-feedback-help/",
+      "topic": "Evaluation",
+      "tags": [
+        "self-improvement",
+        "feedback",
+        "public experiment",
+        "inference"
+      ],
+      "minutes": 8,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "feedback-control",
+      "title": "Two Programs Improve. Only One Reads the Feedback.",
+      "summary": "Both score four, six, then eight out of eight. Change the task and the programs finally disagree.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/feedback-control/",
+      "topic": "Evaluation",
+      "tags": [
+        "self-improvement",
+        "controls",
+        "experiments"
+      ],
+      "minutes": 2,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "moving-the-same-noise",
+      "title": "Moving the Same Interference Across a Spoken Digit",
+      "summary": "I moved 48 milliseconds of speech from one half of a word to the other. I kept every sample of the interference. The classifier got 448 more cases right with early interference, a gap of 7.47 percentage points.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/moving-the-same-noise/",
+      "topic": "Speech",
+      "tags": [
+        "speech recognition",
+        "overlap",
+        "public experiment"
+      ],
+      "minutes": 8,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "sixteen-echo-taps",
+      "title": "Which Sixteen Echo Taps Would You Keep?",
+      "summary": "The strongest coefficients kept more energy. In one stairway measurement they also made a timing test worse. I tested the trade-off across nine measured paths.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/sixteen-echo-taps/",
+      "topic": "Speech",
+      "tags": [
+        "double talk",
+        "echo",
+        "room acoustics",
+        "public experiment"
+      ],
+      "minutes": 9,
+      "featured": false,
+      "series": null
+    },
+    {
+      "slug": "rsi-teacher",
+      "title": "A Better Teacher, a Better Student?",
+      "summary": "A 4B model wrote more usable puzzles after training. The students traded 82 gains for 82 losses across eight benchmarks.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/rsi-teacher/",
+      "topic": "RSI",
+      "tags": [
+        "recursive self-improvement",
+        "model training",
+        "Qwen3-VL",
+        "4B",
+        "teacher",
+        "student",
+        "self-play",
+        "LoRA",
+        "negative results",
+        "paired bootstrap"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "rsi"
+    },
+    {
+      "slug": "rsi-two-questions",
+      "title": "The Question I Wanted the Model to Ask First",
+      "summary": "A frozen 8B model could follow a clue in all 24 paired checks. It often spent its first question on something else.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/rsi-two-questions/",
+      "topic": "RSI",
+      "tags": [
+        "recursive self-improvement",
+        "adaptive inquiry",
+        "Qwen3-VL",
+        "8B",
+        "order effects",
+        "router",
+        "two queries",
+        "counterfactual",
+        "truncation"
+      ],
+      "minutes": 4,
+      "featured": false,
+      "series": "rsi"
+    },
+    {
+      "slug": "rsi-fixed-editor",
+      "title": "A Fixed Editor Matched All 72 Programs",
+      "summary": "I gave a fixed rule the same number of reads and proposals as an evolving editor. The first generation took different paths to the same programs.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/rsi-fixed-editor/",
+      "topic": "RSI",
+      "tags": [
+        "recursive self-improvement",
+        "recursion",
+        "inheritance",
+        "self-editing",
+        "counterexample",
+        "controls",
+        "8B",
+        "matched budget",
+        "negative results"
+      ],
+      "minutes": 4,
+      "featured": false,
+      "series": "rsi"
+    },
+    {
+      "slug": "rsi-memory",
+      "title": "Four Labels Brought Back a Skill",
+      "summary": "Two frozen classifiers went from 46.30% to 91.78% on a digit task. Four labels told a selector which classifier to read.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/rsi-memory/",
+      "topic": "RSI",
+      "tags": [
+        "recursive self-improvement",
+        "memory",
+        "retrieval",
+        "continual learning",
+        "ridge regression",
+        "digits",
+        "update rule",
+        "task context",
+        "control"
+      ],
+      "minutes": 4,
+      "featured": false,
+      "series": "rsi"
+    },
+    {
+      "slug": "rsi-two-bits",
+      "title": "The Benchmark With Only 16 Strategies",
+      "summary": "Two observations let a fixed rule reach 89.61%. I checked every possible decision rule before spending a GPU hour.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/rsi-two-bits/",
+      "topic": "RSI",
+      "tags": [
+        "recursive self-improvement",
+        "benchmark",
+        "software versions",
+        "two bits",
+        "controls",
+        "ceiling",
+        "negative results",
+        "numpy",
+        "CPython"
+      ],
+      "minutes": 4,
+      "featured": false,
+      "series": "rsi"
+    },
+    {
+      "slug": "rsi-when-to-edit",
+      "title": "When Feedback Made the Fix Worse",
+      "summary": "Rules written by an 8B model beat the masked control but lost 7.44 percentage points to keeping the original predictions.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-27",
+      "url": "https://hyunnicolou.github.io/notes/rsi-when-to-edit/",
+      "topic": "RSI",
+      "tags": [
+        "recursive self-improvement",
+        "feedback",
+        "8B",
+        "Qwen3-VL",
+        "transfer",
+        "pandas",
+        "YAML",
+        "Mistune",
+        "negative results",
+        "local update",
+        "ablation"
+      ],
+      "minutes": 6,
+      "featured": false,
+      "series": "rsi"
+    }
+  ]
+}

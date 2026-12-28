@@ -193,3 +193,42 @@
   .note-search input{font-size:14px}
 }
 @media print{.quick-listen,.browse,.note-search,.home-profile,.actions{display:none!important}}
+
+/* The seven parts stay grouped while the topic filters operate on each entry. */
+.dx-cover-link{margin-left:auto;white-space:nowrap;text-decoration:none;font-weight:500;padding-block:5px}
+.dx-cover-link:hover{text-decoration:underline}
+.rs-shelf:not([hidden])~.rs-shelf{border-top:1px solid var(--rule)}
+.entries.dx-index{display:block}
+.dx-index article{display:grid;align-items:center;grid-template-columns:225px minmax(0,1fr) auto;gap:22px;padding:15px 0;border-top:1px solid var(--rule)}
+.dx-index .meta{gap:11px}
+.dx-index h3{font-size:clamp(23px,2.05vw,27px);line-height:1.15;margin:0;text-wrap:pretty}
+.dx-time{font:14px var(--sans);color:var(--muted);white-space:nowrap}
+@media(max-width:960px){
+  .dx-index article{gap:15px;grid-template-columns:198px minmax(0,1fr) auto}
+  .dx-index .meta{font-size:13px}
+}
+@media(min-width:861px) and (max-width:940px){
+  .front nav{gap:11px}
+  .home-byline{gap:10px}
+  .front .rss span,.front .github span{display:none}
+}
+@media(max-width:760px){
+  .dx-index article{gap:8px;grid-template-columns:1fr auto}
+  .dx-index h3{grid-row:2;grid-column:1/-1;font-size:24px}
+  .dx-time{font-size:13px}
+}
+@media(max-width:480px){
+  .front nav{gap:7px;font-size:13px}
+  .header.front .github span{display:none}
+  .cover-line{gap:9px}
+  .cover-line .rubric{gap:8px}
+  .cover-line .rubric:after{width:14px}
+}
+@media(max-width:405px){
+  .header.front nav{gap:3px;font-size:12px}
+  .header.front .github{display:none}
+  .cover-line .rubric:after{display:none}
+  .cover-line .rubric{font-size:18px}
+  .cover-line{font-size:12px}
+}
+@media(max-width:345px){.cover-line>span:nth-child(2){display:none}}
