@@ -1,0 +1,886 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>An autonomous factor research lab | Geo’s Research Notes</title><meta name="description" content="Follow a hypothesis through parallel signal search, paired portfolio simulation and research memory. See how the lab reuses past work, recovers a task and isolates an independent check."><meta name="author" content="Jiaqi Guo"><meta name="theme-color" content="#fffefa"><meta name="referrer" content="strict-origin"><link rel="canonical" href="https://hyunnicolou.github.io/factor-lab/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/json" title="Public research index" href="/research-index.json"><link rel="alternate" type="application/rss+xml" title="Geo’s Research Notes" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="An autonomous factor research lab"><meta property="og:description" content="Follow a hypothesis through parallel signal search, paired portfolio simulation and research memory. See how the lab reuses past work, recovers a task and isolates an independent check."><meta property="og:site_name" content="Geo’s Research Notes"><meta property="og:image" content="https://hyunnicolou.github.io/share/factor-lab.jpg"><meta property="og:image:alt" content="An autonomous factor research lab by Jiaqi Guo"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://hyunnicolou.github.io/factor-lab/"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","url":"https://hyunnicolou.github.io/factor-lab/","inLanguage":"en","description":"Follow a hypothesis through parallel signal search, paired portfolio simulation and research memory. See how the lab reuses past work, recovers a task and isolates an independent check.","@type":"CollectionPage","name":"An autonomous factor research lab","author":{"@type":"Person","@id":"https://hyunnicolou.github.io/about/#jiaqi-guo","name":"Jiaqi Guo","alternateName":"Geo","url":"https://hyunnicolou.github.io/about/","sameAs":["https://orcid.org/0000-0002-0960-0171","https://github.com/Hyunnicolou"],"jobTitle":"AI engineer","knowsAbout":["Full-duplex speech","Model evaluation","Multimodal inference","Computer vision"]}}</script><style>@font-face{font-family:Caslon;src:url(/fonts/caslon.woff2)format("woff2");font-display:swap;font-weight:400}@font-face{font-family:Source;src:url(/fonts/serif.woff2)format("woff2");font-weight:200 900;font-display:swap}@font-face{font-family:Source;src:url(/fonts/serif-italic.woff2)format("woff2");font-weight:200 900;font-style:italic;font-display:swap}:root{--paper:#fffefa;--ink:#18213c;--text:#343f55;--muted:#566279;--blue:#203fa5;--rule:#d3d9e1;--wash:#f2f5fc;--orange:#ba4928;--serif:Charter,Source,Georgia,serif;--display:Baskerville,Caslon,"Times New Roman",serif;--sans:"Helvetica Neue",Arial,"PingFang SC",sans-serif;--width:1160px;--gap:clamp(30px,5vw,75px)}*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-size-adjust:100%;scroll-padding:18px}body,h1,h2,h3,p,figure,blockquote{margin:0}[hidden]{display:none!important}::selection{color:#0a205d;background:#dbe5ff}a{color:var(--blue);text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}button{cursor:pointer;color:inherit;font:inherit;background:0 0;border:none;padding:0}a,button,summary,input{touch-action:manipulation}:focus-visible{outline:2px solid var(--blue);outline-offset:4px}main:focus,#try:focus{outline:none}.skip,.sr-only{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.skip:focus{clip-path:none;z-index:10;background:var(--ink);color:#fff;width:auto;height:auto;padding:12px;top:10px;left:10px}.sheet{max-width:calc(var(--width) + 2 * var(--gap));padding:0 var(--gap);margin:auto}h1,h2,h3{font:400 2rem/1.09 var(--display);letter-spacing:-.027em;text-wrap:balance}h1 a,h2 a,h3 a,nav a,.identity,.foot-brand a{color:inherit;text-decoration:none}h2 a:hover,h3 a:hover,nav a:hover,.identity:hover,.foot-brand a:hover,.filters button:hover{color:var(--blue);text-decoration:underline 1px}p{text-wrap:pretty}.topline,nav,.rss,.identity,.actions,.section-head,.filters,.meta,.mini-actions,.foot-links,.foot-brand,.byline,.after,.plot-title,.timing-head,.legend,.bar-label,.target-slider{align-items:center;display:flex}.topline,.section-head,.after,.plot-title,.timing-head,.bar-label{justify-content:space-between}.topline{min-height:78px;color:var(--muted);border-bottom:1px solid var(--rule);gap:24px;font-size:15px}.identity{white-space:nowrap;color:var(--ink);gap:13px;font-weight:500}.small-name{font:400 33px/1 var(--display);letter-spacing:-.036em;color:var(--blue)}nav{gap:clamp(18px,2vw,32px);font-size:14px;font-weight:500}nav a{white-space:nowrap;align-items:center;gap:4px;min-height:38px;display:inline-flex}nav a[aria-current]{color:var(--blue)}.rss{gap:6px}.lead{grid-template-columns:1.23fr 1fr;align-items:center;gap:5%;padding:35px 0 41px;display:grid}.feature-media{min-width:0}.feature-media a,.feature-media img{width:100%;display:block}.feature-media img{aspect-ratio:1.57;object-fit:cover;height:auto}.feature-media a{overflow:hidden}.rubric,.section-head h2,.bio-strip h2,.work aside{letter-spacing:-.025em;color:var(--blue);font:italic 22px/1.22 Baskerville,Source,serif}.feature-text h2{text-wrap:pretty;hyphens:none;letter-spacing:-.036em;margin:16px 0 18px;font-size:clamp(40px,3.8vw,51px);font-weight:400;line-height:1.03}.feature-text p,.entries p,.bio-strip p{font:400 19px/1.47 var(--serif);color:var(--muted)}.actions{color:var(--blue);flex-wrap:wrap;gap:26px;margin-top:26px;font-size:15px;font-weight:500}.actions button{align-items:center;gap:6px;min-height:38px;display:flex}.actions button:hover{text-underline-offset:4px;text-decoration:underline}.read{color:var(--blue);text-underline-offset:5px;font:500 15px/1.6 var(--sans);text-decoration:underline}.notebook,.bio-strip{border-top:1px solid var(--rule)}.section-head{flex-wrap:wrap;gap:15px;margin:23px 0 12px}.section-head h2,.bio-strip h2{color:var(--ink);font-size:35px}.filters{color:var(--muted);flex-wrap:wrap;gap:20px;font-size:14px}.filters button{padding:11px 0;line-height:1.2}.filters button[aria-pressed=true]{color:var(--blue);text-underline-offset:6px;cursor:default;font-weight:500;text-decoration:underline}.entries{grid-template-columns:1fr 1fr;gap:2px 6%;display:grid}.entries article{padding:18px 0 22px}.meta{color:var(--muted);font-variant-numeric:tabular-nums;gap:12px;font-size:14px}.meta span:first-child{color:var(--blue);font-weight:500}.meta span+span{border-left:1px solid var(--rule);padding-left:12px}.entries h3{letter-spacing:-.024em;margin:10px 0 9px;font-size:clamp(26px,2.35vw,31px);line-height:1.11}.entries p{font-size:17.5px;line-height:1.5}.bio-strip{grid-template-columns:2fr 1fr;align-items:center;gap:10%;margin:33px 0 20px;padding:39px 0 6px;display:grid}.bio-strip p{color:var(--text);margin-top:13px;font-size:21px}.bio-links{justify-self:end;gap:14px;font-size:15px;display:grid}footer{border-top:1px solid var(--rule);color:var(--muted);grid-template-columns:auto 1fr auto;align-items:center;gap:14px 28px;margin-top:68px;padding:29px 0 39px;font-size:14px;line-height:1.6;display:grid}.foot-brand{font:400 23px/1.2 var(--display);letter-spacing:-.025em;color:var(--blue);gap:15px}.foot-brand span{font:400 13px var(--sans);letter-spacing:.1em;color:var(--muted)}.foot-links{flex-wrap:wrap;gap:18px}footer a{color:inherit}footer a:hover{color:var(--blue)}.foot-links a{text-decoration:none}.foot-links a:hover{text-decoration:underline 1px}footer p a+a{margin-left:8px}.reader{max-width:692px;margin:59px auto 0}.reader>header{margin-bottom:37px}.reader h1,.folio h1{letter-spacing:-.039em;text-wrap:pretty;margin:14px 0 23px;font-size:clamp(45px,5.1vw,64px);line-height:1.035}.reader h1 em{font-weight:400}.byline{color:var(--muted);flex-wrap:wrap;gap:12px 20px;font-size:15px}.byline a{text-decoration:none}.byline a:hover{text-decoration:underline}.prose,.work p{font:400 20px/1.66 var(--serif);color:var(--text);overflow-wrap:anywhere}.prose>p,.prose>ol,.prose>ul{margin:1.03em 0}.prose>p:first-child{color:var(--ink);font-size:1.1em;line-height:1.52}.prose li+li{margin-top:.5em}.prose ol,.prose ul{padding-inline-start:1.2em}.prose h2,.work h2,.after h2{color:var(--ink);letter-spacing:-.025em;margin:1.38em 0 .47em;font-size:1.72em;line-height:1.14}.prose h3{font:500 1.02em/1.3 var(--sans);color:var(--ink);letter-spacing:-.015em;margin:1.55em 0 .45em}.prose :is(h2,h3,[id=mixture]){scroll-margin-top:28px}.speech-study{border-left:2px solid var(--blue);margin:26px 0;padding-left:20px}.speech-study h3{font:400 clamp(26px,2.3vw,32px)/1.16 var(--display);color:var(--blue)}.speech-study h3 a{text-underline-offset:4px;text-decoration:underline 1px}.speech-study p{margin:12px 0 15px;font-size:18px;line-height:1.55}.prose .article-links{font:500 15px/1.45 var(--sans);border-block:1px solid var(--rule);flex-wrap:wrap;gap:7px 17px;margin:24px 0 34px;padding:16px 0;display:flex}.prose blockquote{border-left:2px solid var(--blue);color:var(--ink);padding-left:23px;font-style:italic}.prose blockquote p{margin:10px 0}.prose code{background:var(--wash);padding:.12em .25em;font:.81em/1.3 Menlo,Consolas,monospace}.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:7px;max-width:100%;padding:16px 18px;font:15px/1.55 Menlo,Consolas,monospace;overflow-x:auto;background:var(--wash)!important}.prose pre code{color:var(--ink);font:inherit;background:0 0;padding:0}.prose pre .line{white-space:pre-wrap;overflow-wrap:anywhere}.report-list{color:var(--muted);margin:22px 0 0;padding-left:1.35rem}.report-list li{margin-top:16px;padding-left:5px}.report-list li>a{font:500 18px/1.45 var(--sans)}.work .report-list p{margin:5px 0;font-size:17px;line-height:1.55}.lab-files{font:14px/1.55 var(--sans);flex-wrap:wrap;gap:4px 18px;display:flex}.lab-files a{text-underline-offset:3px;padding:3px 0;text-decoration-thickness:1px}.report-list li+li{margin-top:22px}#open-lab{scroll-margin-top:20px}.prose hr{border:0;border-top:1px solid var(--rule);margin:35px 0 24px}.prose hr+p{font:15px/1.6 var(--sans);color:var(--muted)}.prose table{border-collapse:collapse;width:100%;font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums;margin:25px 0 30px}.prose th,.prose td{border-bottom:1px solid var(--rule);text-align:right;padding:11px 14px}.prose th{background:var(--wash);color:var(--ink);font-weight:500}.prose th:first-child,.prose td:first-child{text-align:left!important}.after{border-top:1px solid var(--rule);gap:25px;margin-top:44px;padding-top:23px}.after span{color:var(--muted);font-size:14px}.after h2{margin:8px 0 5px;font-size:27px}.after>.read{white-space:nowrap}.about .prose>p.standfirst,.folio-intro p{font:24px/1.52 var(--serif);color:var(--text)}.mini-actions{font:500 15px/1.5 var(--sans);flex-wrap:wrap;gap:14px 24px}.folio{max-width:946px;margin:64px auto 0}.folio-intro{max-width:850px;margin-bottom:53px}.folio h1{margin:14px 0 18px}.folio-intro .mini-actions{margin-top:23px}.work{border-top:1px solid var(--rule);grid-template-columns:23% 1fr;gap:4%;padding:34px 0;display:grid}.work aside{padding-top:6px}.work h2{margin:0 0 14px;font-size:34px}.work p{margin:12px 0;font-size:19px;line-height:1.57}.work p.credits{font:15px/1.55 var(--sans);color:var(--muted)}.work .mini-actions{margin-top:21px}.timing,.performance,.control-figure,.claim{font:15px/1.42 var(--sans);color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:29px 0;padding:25px 0}.timing{--delay:30%;--queued:60%;--device:10%;--fade:#e8edf7;font-variant-numeric:tabular-nums}.timing.compact{background:#f8faff;border:1px solid #d9deef;margin:0;padding:clamp(18px,2.2vw,34px)}.timing-head,.plot-title{flex-wrap:wrap;gap:12px}.timing-head strong,.plot-title strong{font:400 27px/1.24 var(--display);letter-spacing:-.025em}.timing-head>span,.unit,.legend,.timing figcaption,.performance figcaption,.control-figure figcaption{color:var(--muted);font-size:14px;line-height:1.5}.legend{flex-wrap:wrap;gap:9px 15px}.legend span{align-items:center;gap:6px;display:inline-flex}.legend i{width:9px;height:9px;display:inline-block}.timing .legend{margin:10px 0 18px}.decision{background:var(--blue)}.queue{background:var(--orange)}.device{background:#8fa5d3}.track{background:var(--fade);height:12px;margin:6px 0 17px;display:flex}.track .decision{width:var(--delay)}.track .queue{width:var(--queued)}.track .device{width:var(--device)}.bar-label,.sliders label{font-size:14px}.bar-label output,.sliders output,.plot-title output{color:var(--blue);font-weight:600}.sliders{grid-template-columns:1fr 1fr;gap:8px 30px;padding-top:3px;display:grid}.sliders label{grid-template-columns:1fr auto;align-items:center;column-gap:5px;line-height:1.4;display:grid}.sliders input{grid-column:1/-1}input[type=range]{width:100%;min-width:0;height:33px;accent-color:var(--blue);cursor:pointer;margin:0}.timing figcaption{margin-top:6px}.timing figcaption span{font-weight:500}.plot-title{margin-bottom:12px}.plot{width:100%;height:auto;display:block;overflow:visible}.plot text{fill:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}.plot .bf16{color:var(--blue)}.plot .fp8{color:var(--orange)}.performance .legend .decision{border-radius:50%}.center{text-align:center}.performance figcaption{margin:17px 0 12px}.target-slider{gap:15px}.control-figure table{margin:15px 0 18px}.control-figure tbody th{background:0 0}.control-figure output{font-size:22px}.claim>p{font:21px/1.42 var(--serif);margin-bottom:14px}.claim summary{cursor:pointer;color:var(--blue);font:500 16px/1.4 var(--sans);padding:13px 0}.claim details+details{border-top:1px solid var(--rule)}.claim details p{font:18px/1.44 var(--serif);margin:0 0 15px}.claim{padding-bottom:12px}@media (width>=960px) and (prefers-reduced-motion:no-preference){.feature-media img{transition:transform .35s ease-out}.feature-media a:hover img{transform:scale(1.025)}}@media (width<=1020px){.lead{grid-template-columns:1.1fr 1fr;gap:4%}.lead .feature-text h2{margin:12px 0 14px;font-size:clamp(34px,4.35vw,46px)}.feature-text p{font-size:18px}.actions{margin-top:15px}.feature-media img{aspect-ratio:1.35}.sliders{gap:5px 17px}.sliders label{font-size:13px}.timing.compact{padding:20px}.section-head h2{font-size:31px}footer{grid-template-columns:1fr auto}footer p{grid-area:2/1/auto/-1}}@media (width<=800px){:root{--gap:clamp(21px,5.5vw,40px)}.small-name{font-size:28px}.topline{gap:12px;font-size:14px}nav{gap:17px;font-size:14px}.rss span{display:none}.lead{grid-template-columns:minmax(0,1fr);gap:22px;padding:24px 0 28px}.feature-media img{aspect-ratio:2.25}.lead .feature-text h2{max-width:610px;font-size:clamp(37px,6.6vw,48px)}.feature-text p{max-width:55ch;font-size:19px}.feature-text .rubric{font-size:20px}.section-head{margin:22px 0 7px;display:block}.filters{gap:6px 20px;margin-top:6px;font-size:14px}.entries{column-gap:5%}.entries h3{font-size:26px}.entries p{font-size:17px}.bio-strip{gap:5%}.bio-strip h2{font-size:31px}.bio-strip p{font-size:19px}.reader,.folio{margin-top:40px}.folio-intro p,.about .prose>p.standfirst{font-size:22px}.work{padding:28px 0 30px;display:block}.work aside{padding:0 0 10px;font-size:20px}.work h2{font-size:31px}.work p{font-size:18px}}@media (width<=660px){.topline{flex-direction:column;align-items:start;gap:9px;padding:21px 0 7px}.identity{gap:10px}.small-name{font-size:30px}nav{justify-content:space-between;gap:15px;width:100%;max-width:420px;font-size:14px}.rss svg{width:15px;height:15px}.lead{gap:22px;padding:19px 0 23px}.lead .feature-text h2{text-wrap:pretty;margin:9px 0 12px;font-size:clamp(30px,9.2vw,43px);line-height:1.055}.feature-text p{font-size:18px;line-height:1.45}.feature-media img{aspect-ratio:2.02}.actions{gap:23px;margin-top:14px}.entries{grid-template-columns:minmax(0,1fr)}.entries article{padding:14px 0 22px}.entries article+article{padding-top:19px}.entries h3{font-size:27px}.section-head h2{font-size:30px}.filters{gap:0 17px;font-size:13.5px}.meta{font-size:13px}.bio-strip{margin-top:18px;padding-top:28px;display:block}.bio-links{flex-wrap:wrap;gap:12px 21px;margin-top:18px;font-size:14px;display:flex}footer{flex-direction:column;align-items:flex-start;gap:15px;margin-top:46px;padding:22px 0 32px;font-size:13px;display:flex}footer p a+a{margin-left:3px}.foot-links{gap:18px}.reader,.folio{margin-top:31px}.reader>header{margin-bottom:23px}.reader h1,.folio-intro h1{letter-spacing:-.034em;margin:11px 0 16px;font-size:clamp(37px,9.3vw,50px);line-height:1.05}.byline{gap:8px 13px;font-size:13px}.rubric{font-size:20px}.prose{font-size:18px;line-height:1.6}.prose h2{font-size:29px}.prose blockquote{padding-left:16px}.prose table{font-size:14px}.prose th,.prose td{padding:9px 6px}.about .prose>p.standfirst,.folio-intro p{font-size:20px}.folio-intro{margin-bottom:34px}.mini-actions{gap:11px 17px;font-size:14px}.after{flex-direction:column;align-items:start;gap:10px}.after h2{font-size:26px}.sliders{grid-template-columns:1fr;gap:3px}.timing.compact{padding:16px}.timing-head strong,.plot-title strong{font-size:24px}.timing-head>span,.unit,.legend,.timing figcaption,.performance figcaption,.control-figure figcaption{font-size:13px}.bar-label{font-size:14px}.legend{gap:6px 12px}.track{margin:4px 0 13px}.plot text{font-size:18px}.control-figure table{font-size:13px}.claim summary{font-size:15px}}@media (width<=375px){nav{gap:8px;font-size:13px}.filters{gap:0 12px;font-size:13px}.actions{gap:17px;font-size:14px}.read{font-size:14px}.prose table{font-size:12px}.prose td,.prose th{padding-inline:4px}.timing.compact{padding:13px}.timing-head strong{font-size:21px}}@media print{.header nav,.filters,.actions,.skip,.foot-links,.after,button{display:none}.sheet{max-width:none;padding:0}.reader,.folio{max-width:100%;margin-top:20px}.reader h1,.folio h1{font-size:32pt}.work,.prose,.work p{font-size:11pt}figure,table,.work,.entries article{break-inside:avoid}h1,h2,h3{break-after:avoid}body{print-color-adjust:exact}}.journal-head .identity{min-height:40px}.journal-head .topline{gap:20px}.journal-head nav{gap:clamp(15px,1.85vw,27px)}.journal-head nav a[aria-current],.topic-menu .selected{color:var(--blue);text-underline-offset:6px;text-decoration:underline}.journal-head .rss{justify-content:center;min-width:24px}.journal-head .rss svg{fill:currentColor}.topic-menu{display:none;position:relative}.topic-menu summary{cursor:pointer;align-items:center;gap:7px;min-height:41px;list-style:none;display:flex}.topic-menu summary::-webkit-details-marker{display:none}.topic-menu summary:after{content:"";border:1.5px solid;border-width:0 1.5px 1.5px 0;width:5px;height:5px;display:block;transform:translateY(-1px)rotate(45deg)}.topic-menu[open] summary:after{transform:translateY(2px)rotate(225deg)}.topic-menu>div{border:1px solid var(--rule);background:var(--paper);z-index:10;border-radius:7px;min-width:224px;padding:6px;position:absolute;inset:100% auto auto 50%;transform:translate(-50%);box-shadow:0 8px 24px #18213c15}.topic-menu>div a{min-height:42px;font:14px/1.3 var(--sans);color:var(--ink);border-radius:4px;padding:0 12px;display:flex}.topic-menu>div a:hover{background:var(--wash)}@media (width<=1020px){.journal-head .topic-nav{display:none}.journal-head .topic-menu{display:block}.journal-head nav{gap:clamp(17px,2.3vw,22px)}}@media (width>=661px) and (width<=772px){.journal-head .topline{gap:14px;min-height:68px}.journal-head .small-name{font-size:27px}.journal-head nav{gap:13px;font-size:13px}.journal-head .github span{display:none}}@media (width<=660px){.journal-head .topline{align-items:center;gap:0;padding:9px 0 2px}.journal-head nav{gap:6px;max-width:440px;font-size:14px}.journal-head .github span{display:none}.journal-head .small-name{font-size:clamp(28px,8.3vw,34px)}.journal-head nav a{min-height:42px}}@media (width<=391px){.journal-head nav{gap:4px;font-size:13px}.journal-head .rss{min-width:18px}}@media (width<=356px){.journal-head .rss{display:none}}@media print{.journal-head nav{display:none}}.folio-intro .rubric a{text-decoration:none}.folio-intro .rubric a:hover{text-decoration:underline}.folio-intro p a{color:inherit;text-decoration-color:#879fc4}.folio-intro p a:hover{color:var(--blue)}.folio .folio-intro{max-width:none;margin-bottom:0}.folio-intro p{max-width:64ch}.work-map{border-top:1px solid var(--rule);flex-wrap:wrap;gap:0 24px;margin:32px 0 0;padding:7px 0;display:flex}.work-map a{font:500 14px/1.4 var(--sans);color:var(--muted);align-items:center;min-height:40px;text-decoration:none;display:inline-flex}.work-map a:hover{color:var(--blue);text-decoration:underline}.work h2 a:hover{color:var(--blue)}.about .prose a{overflow-wrap:anywhere}.about .mini-actions{margin-top:20px}@media (width<=660px){.work-map{gap:0 18px;margin-top:23px}.folio-intro .mini-actions,.about .mini-actions{gap:7px 18px}.folio-intro .mini-actions a,.about .mini-actions a{align-items:center;min-height:34px;display:inline-flex}}
+</style></head><body id="top"><a class="skip" href="#main">Skip to content</a><div class="sheet"><header class="header journal-head"><div class="topline"><a href="/" class="identity" aria-label="Geo’s Research Notes, home"><span class="small-name">Geo’s Research Notes</span></a><nav aria-label="Main"><a href="/research/" aria-current="page">Research</a><a href="/#notebook">Writing</a><a href="/duplex/" class="topic-nav" title="Full-duplex speech">Duplex</a><a href="/fp8/" class="topic-nav" title="FP8 audio inference">FP8</a><a href="/voice-agents/" class="topic-nav" title="Voice agent reliability">Agents</a><a href="/rsi/" class="topic-nav" title="Recursive self-improvement">RSI</a><details class="topic-menu"><summary>Series</summary><div><a href="/duplex/">Full-duplex speech</a><a href="/fp8/">FP8 audio inference</a><a href="/voice-agents/">Voice agent reliability</a><a href="/rsi/">Recursive self-improvement</a></div></details><a href="/about/">About</a><a href="https://github.com/Hyunnicolou" class="github">GitHub <span aria-hidden="true">↗</span></a><a href="/rss.xml" class="rss" aria-label="RSS feed" title="Subscribe via RSS"><svg viewBox="0 0 18 18" aria-hidden="true" width="16" height="16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.5 2.5a13 13 0 0 1 13 13M2.5 8a7.5 7.5 0 0 1 7.5 7.5"></path></g><circle cx="3.2" cy="14.8" r="1.6"></circle></svg></a></nav></div><script>
+      (() => {
+        const menu=document.querySelector('.topic-menu');
+        const close=()=>menu.removeAttribute('open');
+        document.addEventListener('keydown',e=>{
+          if(e.key==='Escape'&&menu.open){close();menu.querySelector('summary').focus()}
+        });
+        document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))close()});
+        document.addEventListener('focusin',e=>{if(!menu.contains(e.target))close()});
+      })();
+    </script></header><main id="main" tabindex="-1"><style>/* Scoped to the two published views of this diagram. */
+body:has(.fl-full) .sheet{--width:1480px;--gap:clamp(23px,4vw,70px)}
+.fl-map{--lab-ink:#142d50;--lab-line:#d1dce9;--work:#1a55b6;--feedback:#096c62;--check:#8d5207;
+  position:relative;container:lab / inline-size;isolation:isolate;color:var(--lab-ink);font:15px/1.45 var(--sans);text-align:left;scroll-margin:15px;overflow-wrap:normal}
+.fl-map .fl-definitions{position:absolute;pointer-events:none;left:0;top:0;overflow:hidden}
+.fl-full{margin:38px 0 0}
+.fl-embedded{width:min(1460px,calc(100vw - 2 * var(--gap)));margin:45px 0 48px 50%;transform:translateX(-50%)}
+.fl-map .fl-heading{display:flex;align-items:baseline;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;padding-bottom:24px}
+.fl-map .fl-heading h1,.fl-map .fl-heading strong{font:400 clamp(32px,3.55vw,53px)/1.04 var(--display);color:var(--ink);letter-spacing:-.035em;text-wrap:pretty;margin:0}
+.fl-embedded .fl-heading strong{font-size:clamp(29px,3.3vw,42px)}
+.fl-map .fl-destinations{display:flex;align-items:center;gap:23px;font-size:15px}
+.fl-map :is(.fl-destinations,.fl-key,.fl-support) a{display:inline-flex;align-items:center;gap:6px;font-weight:500;text-underline-offset:.27em;text-decoration-thickness:1px}
+.fl-map :is(.fl-destinations,.fl-key,.fl-support) a:hover{color:#123995;text-decoration-thickness:2px}
+.fl-map :is(.fl-heading,.fl-bar,.fl-key,.fl-status) svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fl-map .fl-js,.fl-map .fl-choice,.fl-map.fl-ready .fl-fallback,.fl-map .fl-narrow{display:none}
+.fl-map.fl-ready .fl-bar,.fl-map .fl-transport,.fl-map .fl-bar button,.fl-map .fl-modes,.fl-map .fl-reset{display:flex;align-items:center}
+.fl-map.fl-ready .fl-bar{justify-content:space-between;gap:16px;margin-bottom:16px;font-size:14px;font-weight:500}
+.fl-map .fl-modes{padding:3px;gap:1px;border:1px solid #dce4ed;background:#f2f6fa;border-radius:10px}
+.fl-map .fl-bar button,.fl-map .fl-reset{border-radius:7px;justify-content:center;gap:8px;min-height:36px;white-space:nowrap}
+.fl-map .fl-modes button{padding:0 clamp(12px,1.15cqw,20px);color:#3d526f;border:1px solid transparent}
+.fl-map .fl-modes button:hover,.fl-map .fl-transport button:not(:disabled):hover,.fl-map .fl-reset:hover{background:#e4edf7;color:#123976}
+.fl-map .fl-modes button[aria-pressed=true]{color:#123f91;background:#fff;border-color:#bacbe1}
+.fl-map .fl-transport{gap:5px}
+.fl-map .fl-transport button{height:38px;min-width:38px;border:1px solid var(--lab-line);background:#fff}
+.fl-map .fl-transport button:disabled{cursor:default;color:#94a4b7;background:#f6f8fb}
+.fl-map .fl-transport [data-action=play]{background:#143b78;color:white;border-color:#143b78;min-width:95px;padding:0 12px}
+.fl-map .fl-transport [data-action=play]:hover{color:white!important;background:#0b2c59!important}
+.fl-map .fl-go{fill:currentColor;stroke:none}
+.fl-map .fl-stop,.fl-playing .fl-go{display:none}
+.fl-map.fl-playing .fl-stop{display:block;stroke-width:3.3}
+.fl-map .fl-frame{display:grid;grid-template-columns:minmax(0,1fr) clamp(274px,23cqw,337px);border:1px solid var(--lab-line);border-radius:13px;background:#fff}
+.fl-map .fl-stage{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.fl-map .fl-graph{display:flex;align-items:center;flex:1;position:relative;overflow:hidden;border-top-left-radius:13px}
+.fl-map .fl-schematic{width:100%;height:auto;flex:none;user-select:none;overflow:visible}
+.fl-map .fl-station{outline:none}
+.fl-ready .fl-station{cursor:pointer}
+.fl-map .fl-station:focus-visible .fl-hit{stroke:#143e8b;stroke-width:2.6;stroke-dasharray:3 3}
+.fl-map :is(.fl-station,.fl-link){transition:opacity .2s}
+.fl-map .fl-station[data-ink=work]{--node:#1b59bc;--wash:#e1eeff}
+.fl-map .fl-station[data-ink=feedback]{--node:#006656;--wash:#dbf5eb}
+.fl-map .fl-station[data-ink=check]{--node:#874a00;--wash:#ffedc9}
+.fl-map .fl-hit{transition:fill .17s}
+.fl-map .fl-station.fl-selected .fl-hit{fill:var(--wash);fill-opacity:.32}
+.fl-map .fl-station.fl-selected .fl-node-name{fill:var(--node);stroke:var(--wash)}
+.fl-map .fl-station.fl-selected .fl-halo{opacity:.92;fill:var(--wash);stroke-dasharray:2 4}
+.fl-map .fl-link.fl-muted{opacity:.28}
+.fl-map .fl-station.fl-muted use{opacity:.56}
+.fl-map .fl-station.fl-muted .fl-node-name{fill:#5d6e84}
+.fl-map .fl-link.fl-current .fl-wire{stroke-width:4.8}
+.fl-map .fl-narrow .fl-link.fl-current .fl-wire{stroke-width:3.4}
+.fl-map .fl-runner{pointer-events:none;stroke:#fff;stroke-width:2;filter:none}
+@media (hover:hover){
+  .fl-ready .fl-station:hover .fl-hit{fill:var(--wash);fill-opacity:.52}
+  .fl-ready .fl-station:hover use{opacity:1}
+  .fl-ready .fl-station:hover .fl-node-name{fill:var(--node);stroke:var(--wash)}
+}
+.fl-map .fl-key{display:flex;align-items:center;gap:14px 22px;border-top:1px solid var(--lab-line);padding:12px 21px;font-size:13px;color:#425777;line-height:1.35}
+.fl-map .fl-key>span{display:inline-flex;align-items:center;gap:7px}
+.fl-key i{display:inline-block;width:21px;border-top:2.6px solid var(--work)}
+.fl-key span:nth-child(2) i{border-color:var(--feedback)}
+.fl-key span:nth-child(3) i{border-color:#ac630f;border-top-style:dashed}
+.fl-map .fl-key a{margin-left:auto;font-size:13px;text-decoration:none;gap:0}
+.fl-map .fl-key a svg{margin-right:6px}
+.fl-map .fl-key a span{white-space:pre}
+.fl-map .fl-key a:hover{text-decoration:underline}
+.fl-map .fl-readout{--accent:var(--work);border-left:1px solid var(--lab-line);background:#fcfdff;border-radius:0 13px 13px 0;display:flex;flex-direction:column;justify-content:space-between;gap:19px;padding:clamp(17px,1.65cqw,26px);min-width:0}
+.fl-map .fl-readout[data-ink=feedback]{--accent:var(--feedback)}
+.fl-map .fl-readout[data-ink=check]{--accent:var(--check)}
+.fl-map .fl-status{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--accent);font-size:13px;line-height:1.2;min-height:26px;font-weight:500;font-variant-numeric:tabular-nums}
+.fl-map .fl-reset{width:30px;min-height:30px;margin:-2px -5px -2px 0;color:var(--muted)}
+.fl-map .fl-reset svg{width:20px;height:20px}
+.fl-map .fl-focus h3{margin:6px 0 12px;letter-spacing:-.023em;font:400 clamp(27px,2.45cqw,37px)/1.07 var(--display);color:var(--ink);text-wrap:pretty}
+.fl-map .fl-art{margin:clamp(10px,1.4cqw,24px) 0;display:flex;align-items:center;justify-content:center}
+.fl-map .fl-art svg{display:block;width:100%;height:clamp(80px,8.9cqw,133px)}
+.fl-map .fl-copy,.fl-map .fl-fallback p{font:400 clamp(16px,1.27cqw,19px)/1.46 var(--serif);color:#263850;margin:0;text-wrap:pretty}
+.fl-map .fl-contract{margin:17px 0 0;font-size:13.5px;color:#324663}
+.fl-map .fl-contract div{display:grid;grid-template-columns:35px 1fr;gap:8px;padding:8px 0;border-top:1px solid #dbe3ec}
+.fl-map .fl-contract dt{font-weight:500;color:var(--accent)}
+.fl-map .fl-contract dd{margin:0}
+.fl-map.fl-ready #fl-guide{display:block;margin:0;color:var(--muted);font-size:13px;line-height:1.47}
+.fl-map .fl-support{padding-top:14px;border-top:1px solid var(--lab-line);font-size:14px}
+.fl-map .fl-support a{margin-top:7px}
+.fl-map .fl-progress{display:flex;gap:4px;margin-top:14px}
+.fl-map .fl-progress button{flex:1;min-width:0;min-height:28px;position:relative}
+.fl-progress button:before{content:"";display:block;border-radius:1px;height:4px;background:#cad6e5}
+.fl-progress button:is(.fl-past,[aria-current=step],:hover):before{background:var(--accent)}
+.fl-progress button[aria-current=step]:after{content:'';display:block;width:8px;height:8px;background:white;border:2px solid var(--accent);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.fl-map .fl-fallback details{border-top:1px solid var(--lab-line);padding:12px 0}
+.fl-map .fl-fallback summary{font-size:16px;font-weight:600;cursor:pointer}
+.fl-map .fl-fallback p{max-width:75ch;margin:8px 0}
+.fl-credit{font-size:14px;color:#52647c;line-height:1.55;margin:16px 0 0}
+@keyframes fl-elapsed{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.fl-map.fl-playing .fl-progress [aria-current=step]::before{animation:fl-elapsed var(--reading-time) linear both;transform-origin:left}
+@container lab (max-width:1180px){
+  .fl-map .fl-modes button{padding:0 11px}
+  .fl-map .fl-frame{grid-template-columns:minmax(0,1fr) 259px}
+  .fl-map .fl-readout{padding:16px 17px;gap:12px}
+  .fl-map .fl-art{margin:13px 0}
+  .fl-map .fl-art svg{height:72px}
+  .fl-map .fl-contract{margin-top:12px;font-size:13px}
+  .fl-map .fl-contract div{padding:6px 0}
+  .fl-map .fl-support{padding-top:9px}
+  .fl-map .fl-focus h3{font-size:26px}
+}
+@container lab (max-width:1060px){
+  .fl-map.fl-ready .fl-bar{position:sticky;top:0;z-index:2;background:var(--paper);padding:7px 0;margin-bottom:6px}
+  .fl-map.fl-active .fl-readout{position:sticky;bottom:0;z-index:1;border-top:2px solid var(--accent)}
+  .fl-map .fl-station{scroll-margin-block:75px 235px}
+  .fl-map .fl-frame{display:flex;flex-direction:column}
+  .fl-map .fl-graph{border-radius:13px 13px 0 0}
+  .fl-map .fl-readout{display:grid;grid-template-columns:minmax(0,1fr) 207px;gap:16px;align-items:center;padding:18px 20px;border-left:0;border-top:1px solid var(--lab-line);border-radius:0 0 13px 13px}
+  .fl-map .fl-support{padding:0 0 0 18px;border-top:0;border-left:1px solid var(--lab-line)}
+  .fl-map .fl-art{display:none}
+  .fl-map .fl-focus h3{margin:3px 0 7px}
+  .fl-map .fl-progress{max-width:360px;margin-top:5px}
+  .fl-map .fl-contract{display:flex;gap:15px}
+  .fl-map .fl-contract div{display:flex;padding:0;border:none}
+  .fl-map .fl-contract dt{font-weight:600}
+}
+@container lab (max-width:960px){
+  .fl-map .fl-modes svg{display:none}
+  .fl-map .fl-modes button{padding:0 9px}
+  .fl-map .fl-bar{gap:7px!important}
+  .fl-map .fl-heading{padding-bottom:19px}
+  .fl-map .fl-readout{grid-template-columns:minmax(0,1fr) 173px}
+}
+@container lab (max-width:808px){
+  .fl-map .fl-modes{display:none}
+  .fl-map .fl-choice{display:flex;position:relative;min-width:0;flex:1;max-width:320px}
+  .fl-choice select{appearance:none;background:#fff;border:1px solid #becde0;color:#153860;font:500 15px/1.2 var(--sans);border-radius:7px;padding:0 30px 0 13px;width:100%;height:40px;cursor:pointer;text-overflow:ellipsis}
+  .fl-map .fl-choice svg{pointer-events:none;position:absolute;right:9px;top:11px}
+  .fl-map .fl-key{padding:12px 14px;gap:12px}
+  .fl-map .fl-heading h1{font-size:38px}
+}
+@container lab (max-width:690px){
+  .fl-map .fl-narrow{display:block;max-width:495px;margin:auto}
+  .fl-map .fl-wide{display:none}
+  .fl-map .fl-heading{gap:11px;display:block}
+  .fl-map .fl-heading h1{font-size:clamp(34px,7.5cqw,44px)}
+  .fl-map .fl-destinations{margin-top:12px;font-size:14px;gap:20px}
+  .fl-map .fl-transport{gap:4px}
+  .fl-map .fl-transport [data-action=play]{min-width:79px;padding:0 8px;gap:3px}
+  .fl-map .fl-transport button{min-width:36px;height:40px}
+  .fl-map .fl-key{font-size:12px;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 7px}
+  .fl-map .fl-key>span{gap:4px}
+  .fl-key i{width:14px}
+  .fl-map .fl-key a{margin:0;font-size:12px}
+  .fl-map .fl-key a span{display:none}
+  .fl-map .fl-readout{display:block;padding:13px 16px 16px;min-height:0}
+  .fl-map .fl-readout .fl-copy{font:15px/1.42 var(--sans)}
+  .fl-map .fl-focus h3{font-size:25px;margin:2px 0 7px}
+  .fl-map .fl-contract{display:grid;gap:3px;margin-top:9px}
+  .fl-map .fl-contract dt{min-width:28px}
+  .fl-map .fl-support{padding:7px 0 0;border:0}
+  .fl-map .fl-support a{margin-top:4px;font-size:13px}
+  .fl-map .fl-progress{margin:3px 0 -5px;max-width:none}
+  .fl-map.fl-active #fl-guide{display:none}
+  .fl-map .fl-choice select{font-size:14px;padding-left:10px}
+  .fl-map .fl-fallback p{font-size:16px}
+}
+@container lab (max-width:468px){
+  .fl-map .fl-key{gap:8px 12px}
+  .fl-map .fl-key a{flex-basis:100%;justify-content:center}
+}
+@container lab (max-width:385px){
+  .fl-map .fl-transport [data-action=play]{min-width:43px}
+  .fl-map .fl-transport [data-action=play] span{display:none}
+  .fl-map .fl-readout .fl-copy{font-size:14px}
+  .fl-map .fl-status{font-size:12px}
+  .fl-map .fl-key{gap:7px 9px}
+}
+@media (max-width:760px){
+  body:has(.fl-full) .sheet{--gap:clamp(15px,4.5vw,23px)}
+  .fl-full{margin-top:25px}
+  .fl-embedded{width:calc(100vw - 30px);margin-block:31px}
+  .fl-credit{font-size:13px}
+}
+@media (max-height:510px){
+  .fl-map.fl-active .fl-readout{position:relative}
+}
+@media (prefers-reduced-motion:reduce){
+  .fl-map *{transition:none!important;animation:none!important}
+}
+@media print{
+  .fl-map{transform:none;width:100%;margin:1em auto;break-inside:avoid}
+  .fl-map .fl-frame{display:block;border:0}
+  .fl-map .fl-wide{display:block}
+  .fl-map :is(.fl-bar,.fl-narrow,.fl-readout,.fl-destinations,.fl-key a,.fl-runner){display:none!important}
+  .fl-map .fl-muted,.fl-map .fl-muted use{opacity:1!important}
+  .fl-map .fl-hit{fill:none!important}
+  .fl-map .fl-halo{opacity:0!important}
+  .fl-map .fl-node-name{stroke:white!important}
+}
+</style><figure id="system-map" class="fl-map fl-full" aria-labelledby="fl-title" data-guide="{&quot;report&quot;:&quot;/notes/automated-factor-research/&quot;,&quot;stations&quot;:{&quot;planner&quot;:{&quot;label&quot;:&quot;Planner&quot;,&quot;title&quot;:&quot;Research planner&quot;,&quot;body&quot;:&quot;A language model reads a short history of development work. It proposes a question, predicts the direction of an effect and names an observation that would weaken its case.&quot;,&quot;input&quot;:&quot;Prior evidence&quot;,&quot;output&quot;:&quot;A testable proposal&quot;,&quot;section&quot;:&quot;what-the-model-gets-to-decide&quot;,&quot;group&quot;:&quot;work&quot;},&quot;admission&quot;:{&quot;label&quot;:&quot;Admission&quot;,&quot;title&quot;:&quot;Admission checks&quot;,&quot;body&quot;:&quot;Does the cited evidence exist? Are the inputs compatible? If the same comparison has already run under the same conditions, the lab checks that the original accounts are still available.&quot;,&quot;input&quot;:&quot;Proposed comparison&quot;,&quot;output&quot;:&quot;Queue it or reuse it&quot;,&quot;section&quot;:&quot;when-is-a-new-task-old-work&quot;,&quot;group&quot;:&quot;work&quot;},&quot;queue&quot;:{&quot;label&quot;:&quot;Scheduler&quot;,&quot;title&quot;:&quot;Task scheduler&quot;,&quot;body&quot;:&quot;A plan becomes a graph of dependent jobs. Independent jobs can run together. The scheduler tracks cost and can slow intake when work piles up. A spending limit is optional.&quot;,&quot;input&quot;:&quot;An admitted plan&quot;,&quot;output&quot;:&quot;Work ready to run&quot;,&quot;section&quot;:&quot;where-the-three-loops-meet&quot;,&quot;group&quot;:&quot;work&quot;},&quot;retry&quot;:{&quot;label&quot;:&quot;Recovery&quot;,&quot;title&quot;:&quot;Worker recovery&quot;,&quot;body&quot;:&quot;A worker has temporary ownership of a task. If that expires, a replacement can continue the task. The first worker can no longer overwrite the accepted result.&quot;,&quot;input&quot;:&quot;An interrupted job&quot;,&quot;output&quot;:&quot;The same job, reassigned&quot;,&quot;section&quot;:&quot;what-survives-an-interruption&quot;,&quot;group&quot;:&quot;work&quot;},&quot;proposed&quot;:{&quot;label&quot;:&quot;Model ideas&quot;,&quot;title&quot;:&quot;Model proposals&quot;,&quot;body&quot;:&quot;A proposed mechanism gives the search a starting point. I keep the rationale beside the proposed calculation so that I can test the explanation as well as the score.&quot;,&quot;input&quot;:&quot;A research hypothesis&quot;,&quot;output&quot;:&quot;Candidate calculations&quot;,&quot;section&quot;:&quot;loop-one--discover-a-signal&quot;,&quot;group&quot;:&quot;work&quot;},&quot;edit&quot;:{&quot;label&quot;:&quot;Variations&quot;,&quot;title&quot;:&quot;Local variations&quot;,&quot;body&quot;:&quot;The lab can change part of an earlier candidate and keep its lineage. That lets me ask whether a nearby idea adds information or merely restates an old one.&quot;,&quot;input&quot;:&quot;An earlier candidate&quot;,&quot;output&quot;:&quot;Related alternatives&quot;,&quot;section&quot;:&quot;loop-one--discover-a-signal&quot;,&quot;group&quot;:&quot;work&quot;},&quot;explore&quot;:{&quot;label&quot;:&quot;Exploration&quot;,&quot;title&quot;:&quot;Independent search&quot;,&quot;body&quot;:&quot;I reserve room for ideas that do not descend from the planner’s shortlist. A modest candidate can be worth keeping if it behaves differently from its neighbors.&quot;,&quot;input&quot;:&quot;Permitted inputs and operations&quot;,&quot;output&quot;:&quot;A separate set of ideas&quot;,&quot;section&quot;:&quot;loop-one--discover-a-signal&quot;,&quot;group&quot;:&quot;work&quot;},&quot;compiler&quot;:{&quot;label&quot;:&quot;Compiler&quot;,&quot;title&quot;:&quot;Shared computation&quot;,&quot;body&quot;:&quot;Candidates share a typed representation. The compiler can reject incompatible operations and compute a common intermediate value once for several candidates.&quot;,&quot;input&quot;:&quot;Candidate expressions&quot;,&quot;output&quot;:&quot;A dependency graph&quot;,&quot;section&quot;:&quot;loop-one--discover-a-signal&quot;,&quot;group&quot;:&quot;work&quot;},&quot;data&quot;:{&quot;label&quot;:&quot;Data clock&quot;,&quot;title&quot;:&quot;Time of observation&quot;,&quot;body&quot;:&quot;The date an observation describes can differ from the date it became available. The evaluation must respect the information a decision could have used at the time.&quot;,&quot;input&quot;:&quot;Dated observations&quot;,&quot;output&quot;:&quot;Eligible historical inputs&quot;,&quot;section&quot;:&quot;loop-one--discover-a-signal&quot;,&quot;group&quot;:&quot;work&quot;},&quot;screen&quot;:{&quot;label&quot;:&quot;Screen&quot;,&quot;title&quot;:&quot;Signal screening&quot;,&quot;body&quot;:&quot;The first pass is inexpensive. Deeper checks concentrate on survivors. I keep diversity in view because two different formulas can rank the same stocks in nearly the same order.&quot;,&quot;input&quot;:&quot;Candidates and historical inputs&quot;,&quot;output&quot;:&quot;Candidates for comparison&quot;,&quot;section&quot;:&quot;loop-one--discover-a-signal&quot;,&quot;group&quot;:&quot;work&quot;},&quot;audit&quot;:{&quot;label&quot;:&quot;Rejection audit&quot;,&quot;title&quot;:&quot;Reviewing a rejection&quot;,&quot;body&quot;:&quot;A sample of rejected ideas goes through deeper checks. I can then ask what the early screen missed. An audit keeps its own record and leaves the original rejection intact.&quot;,&quot;input&quot;:&quot;A sample of rejected ideas&quot;,&quot;output&quot;:&quot;Evidence about the screen&quot;,&quot;section&quot;:&quot;loop-one--discover-a-signal&quot;,&quot;group&quot;:&quot;work&quot;},&quot;reference&quot;:{&quot;label&quot;:&quot;Reference&quot;,&quot;title&quot;:&quot;Reference account&quot;,&quot;body&quot;:&quot;I freeze the reference decision and replay an account through time. Cash, positions, costs and failed trades carry forward. A sale that fails today cannot fund a purchase tomorrow.&quot;,&quot;input&quot;:&quot;The frozen reference&quot;,&quot;output&quot;:&quot;One simulated account history&quot;,&quot;section&quot;:&quot;loop-two--find-out-what-changes-in-a-portfolio&quot;,&quot;group&quot;:&quot;work&quot;},&quot;alternative&quot;:{&quot;label&quot;:&quot;Alternative&quot;,&quot;title&quot;:&quot;Alternative account&quot;,&quot;body&quot;:&quot;The alternative changes the decision under study. It sees the same historical conditions as the reference but has to reconcile its own cash and positions.&quot;,&quot;input&quot;:&quot;One proposed change&quot;,&quot;output&quot;:&quot;A second account history&quot;,&quot;section&quot;:&quot;loop-two--find-out-what-changes-in-a-portfolio&quot;,&quot;group&quot;:&quot;work&quot;},&quot;compare&quot;:{&quot;label&quot;:&quot;Comparison&quot;,&quot;title&quot;:&quot;Paired comparison&quot;,&quot;body&quot;:&quot;Which orders changed? If the alternative loses less, could simply investing less explain the difference? I need both account histories before I can test that explanation.&quot;,&quot;input&quot;:&quot;Both account histories&quot;,&quot;output&quot;:&quot;A difference to explain&quot;,&quot;section&quot;:&quot;loop-two--find-out-what-changes-in-a-portfolio&quot;,&quot;group&quot;:&quot;work&quot;},&quot;record&quot;:{&quot;label&quot;:&quot;Experiment record&quot;,&quot;title&quot;:&quot;Experiment record&quot;,&quot;body&quot;:&quot;I connect the outcome to its original question. A failed job leaves a question open. A completed test that contradicts a prediction gives the planner evidence against it.&quot;,&quot;input&quot;:&quot;An outcome and its context&quot;,&quot;output&quot;:&quot;A traceable observation&quot;,&quot;section&quot;:&quot;where-the-three-loops-meet&quot;,&quot;group&quot;:&quot;feedback&quot;},&quot;memory&quot;:{&quot;label&quot;:&quot;Research memory&quot;,&quot;title&quot;:&quot;Research memory&quot;,&quot;body&quot;:&quot;The library keeps observations, claims and research procedures separate. An observation stays on file even if later evidence overturns the claim it once supported.&quot;,&quot;input&quot;:&quot;Development records&quot;,&quot;output&quot;:&quot;Evidence for and against a claim&quot;,&quot;section&quot;:&quot;loop-three--decide-which-question-earns-another-run&quot;,&quot;group&quot;:&quot;feedback&quot;},&quot;policy&quot;:{&quot;label&quot;:&quot;Research policy&quot;,&quot;title&quot;:&quot;Research policy&quot;,&quot;body&quot;:&quot;The controller divides future effort between exploration and follow-up. When I compare two ways to allocate that effort, I want them to start with the same evidence and budget.&quot;,&quot;input&quot;:&quot;Evidence and resource use&quot;,&quot;output&quot;:&quot;Priorities for the next question&quot;,&quot;section&quot;:&quot;loop-three--decide-which-question-earns-another-run&quot;,&quot;group&quot;:&quot;feedback&quot;},&quot;freeze&quot;:{&quot;label&quot;:&quot;Frozen request&quot;,&quot;title&quot;:&quot;Freeze the question&quot;,&quot;body&quot;:&quot;For a separate check I fix the candidate and the question before releasing any fresh observations. An operator decides what is eligible for this handoff.&quot;,&quot;input&quot;:&quot;A selected research question&quot;,&quot;output&quot;:&quot;A fixed request&quot;,&quot;section&quot;:&quot;evidence-the-planner-cannot-see&quot;,&quot;group&quot;:&quot;check&quot;},&quot;verify&quot;:{&quot;label&quot;:&quot;Independent check&quot;,&quot;title&quot;:&quot;Independent check&quot;,&quot;body&quot;:&quot;A later date alone does not establish independence. A reviewer also needs evidence that the search could not have used those observations. Otherwise the result stays historical.&quot;,&quot;input&quot;:&quot;Fixed request and separate data&quot;,&quot;output&quot;:&quot;An independent assessment&quot;,&quot;section&quot;:&quot;evidence-the-planner-cannot-see&quot;,&quot;group&quot;:&quot;check&quot;},&quot;verdict&quot;:{&quot;label&quot;:&quot;Private verdict&quot;,&quot;title&quot;:&quot;Private verdict&quot;,&quot;body&quot;:&quot;The verifier keeps its own record. Its verdict cannot guide the next proposal. The lab has no authority to promote a strategy or send a live order.&quot;,&quot;input&quot;:&quot;Verifier assessment&quot;,&quot;output&quot;:&quot;A private record for review&quot;,&quot;section&quot;:&quot;evidence-the-planner-cannot-see&quot;,&quot;group&quot;:&quot;check&quot;}},&quot;tours&quot;:{&quot;experiment&quot;:{&quot;label&quot;:&quot;New experiment&quot;,&quot;steps&quot;:[{&quot;nodes&quot;:[&quot;planner&quot;],&quot;title&quot;:&quot;Pose a question&quot;,&quot;copy&quot;:&quot;Suppose a signal helps avoid losses. Could the same result come from holding more cash? I want both explanations on record before testing either.&quot;},{&quot;nodes&quot;:[&quot;admission&quot;],&quot;title&quot;:&quot;Check the proposal&quot;,&quot;copy&quot;:&quot;The proposal cites earlier work and defines a comparison. In this example the history contains no equivalent result, so the job can enter the queue.&quot;},{&quot;nodes&quot;:[&quot;queue&quot;],&quot;title&quot;:&quot;Split the work&quot;,&quot;copy&quot;:&quot;The scheduler separates tasks that can run together from tasks that have to wait for an earlier result.&quot;},{&quot;nodes&quot;:[&quot;proposed&quot;,&quot;edit&quot;,&quot;explore&quot;],&quot;title&quot;:&quot;Search in parallel&quot;,&quot;copy&quot;:&quot;The lab can draw on the model’s proposal, make variations on earlier ideas and explore independently. These routes give the screen different candidates to compare.&quot;},{&quot;nodes&quot;:[&quot;compiler&quot;,&quot;data&quot;],&quot;title&quot;:&quot;Prepare the inputs&quot;,&quot;copy&quot;:&quot;The compiler shares repeated calculations. The data check determines what was knowable at each historical decision. Both constrain the next step.&quot;},{&quot;nodes&quot;:[&quot;screen&quot;],&quot;title&quot;:&quot;Screen the candidates&quot;,&quot;copy&quot;:&quot;Imagine the proposed signal survives the first pass. It now has to change an actual decision in a simulated account. A sample of rejected ideas is audited separately.&quot;},{&quot;nodes&quot;:[&quot;reference&quot;,&quot;alternative&quot;],&quot;title&quot;:&quot;Replay two accounts&quot;,&quot;copy&quot;:&quot;The two accounts can run in parallel. Within each account, time runs forward. A blocked sale on Monday changes what the account can afford on Tuesday.&quot;},{&quot;nodes&quot;:[&quot;compare&quot;],&quot;title&quot;:&quot;Test the explanation&quot;,&quot;copy&quot;:&quot;If the alternative lost less, did it identify risk or simply take less of it? Compare the changed orders and ask what a similar reduction in exposure would explain.&quot;},{&quot;nodes&quot;:[&quot;record&quot;,&quot;memory&quot;],&quot;title&quot;:&quot;Preserve the answer&quot;,&quot;copy&quot;:&quot;The lab records what happened under these conditions. Even an inconclusive comparison can rule out repeating the same test without a reason.&quot;},{&quot;nodes&quot;:[&quot;policy&quot;,&quot;planner&quot;],&quot;title&quot;:&quot;Choose the next test&quot;,&quot;copy&quot;:&quot;The controller can give the next run to a competing explanation. A useful next question is what would distinguish risk information from a change in exposure.&quot;}]},&quot;reuse&quot;:{&quot;label&quot;:&quot;Reuse a result&quot;,&quot;steps&quot;:[{&quot;nodes&quot;:[&quot;planner&quot;],&quot;title&quot;:&quot;A familiar proposal&quot;,&quot;copy&quot;:&quot;Imagine a new rationale attached to a portfolio comparison that the lab has already completed. Comparing the full text of the plans would miss the duplicate.&quot;},{&quot;nodes&quot;:[&quot;admission&quot;],&quot;title&quot;:&quot;Compare the decisions&quot;,&quot;copy&quot;:&quot;The lab checks the decision, reference, data and evaluation conditions. It also verifies that the old result still exists. Here all of them match.&quot;},{&quot;nodes&quot;:[&quot;memory&quot;],&quot;title&quot;:&quot;Skip the queue&quot;,&quot;copy&quot;:&quot;An existing comparison can answer the question. The planner gets the earlier evidence without commissioning two more account replays.&quot;},{&quot;nodes&quot;:[&quot;policy&quot;,&quot;planner&quot;],&quot;title&quot;:&quot;Count new evidence&quot;,&quot;copy&quot;:&quot;In one engineering review, 40 tasks covered 38 distinct comparisons. Eleven tasks reused results from earlier work. Both within-batch repeats were among those eleven.&quot;}]},&quot;recovery&quot;:{&quot;label&quot;:&quot;Recover a task&quot;,&quot;steps&quot;:[{&quot;nodes&quot;:[&quot;queue&quot;],&quot;title&quot;:&quot;A worker starts a job&quot;,&quot;copy&quot;:&quot;A task has an identity that survives its worker. The worker claims it temporarily and must keep that claim current.&quot;},{&quot;nodes&quot;:[&quot;retry&quot;],&quot;title&quot;:&quot;The worker disappears&quot;,&quot;copy&quot;:&quot;Suppose the worker stops responding before it finishes. The lab treats this as an interruption. It has learned nothing yet about the signal.&quot;},{&quot;nodes&quot;:[&quot;queue&quot;],&quot;title&quot;:&quot;Reassign the same task&quot;,&quot;copy&quot;:&quot;A replacement can take over. A late answer from the first worker cannot replace the accepted result. In one recovery check, five interrupted tasks finished under their original identities.&quot;},{&quot;nodes&quot;:[&quot;record&quot;],&quot;title&quot;:&quot;Commit the outcome&quot;,&quot;copy&quot;:&quot;A second interruption can happen after the job finishes. The lab saves a pending delivery with the result, so a missing acknowledgement leaves something it can retry.&quot;},{&quot;nodes&quot;:[&quot;memory&quot;],&quot;title&quot;:&quot;Acknowledge once&quot;,&quot;copy&quot;:&quot;The retry carries the original event identity. The library can recognize a delivery it already accepted and avoid treating it as a second observation.&quot;}]},&quot;validation&quot;:{&quot;label&quot;:&quot;Verify a claim&quot;,&quot;steps&quot;:[{&quot;nodes&quot;:[&quot;record&quot;],&quot;title&quot;:&quot;Close the search&quot;,&quot;copy&quot;:&quot;Development comparisons guide the search. To ask a separate question about generalization, I first choose the candidate and fix the question.&quot;},{&quot;nodes&quot;:[&quot;freeze&quot;],&quot;title&quot;:&quot;Hand off a fixed request&quot;,&quot;copy&quot;:&quot;An operator passes the frozen question to a separate verifier. The planner has no access to the private evaluation outcomes.&quot;},{&quot;nodes&quot;:[&quot;verify&quot;],&quot;title&quot;:&quot;Check the data history&quot;,&quot;copy&quot;:&quot;A later period may already have influenced the search. Without evidence that the observations were unavailable, I cannot call the result independent.&quot;},{&quot;nodes&quot;:[&quot;verdict&quot;],&quot;title&quot;:&quot;Keep the verdict separate&quot;,&quot;copy&quot;:&quot;The assessment stops here. Feeding it back to the planner would let the next proposal adapt to the test. This path has no connection to live orders.&quot;}]}},&quot;introduction&quot;:{&quot;title&quot;:&quot;How the lab learns&quot;,&quot;body&quot;:&quot;One question can produce many candidates. I compare two simulated accounts to find out which decisions changed. The next question can draw on that history, while independent checks stay out of reach.&quot;,&quot;input&quot;:&quot;A hypothesis about a signal&quot;,&quot;output&quot;:&quot;Evidence for the next question&quot;,&quot;section&quot;:&quot;where-the-three-loops-meet&quot;}}"><svg class="fl-definitions" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <pattern id="fl-hatch" width="4.8" height="4.8" patternUnits="userSpaceOnUse"><rect width="4.8" height="4.8" fill="#dfedff"/><path d="M-1 1L1 -1 M0 4.8 4.8 0M3.8 5.8 5.8 3.8" fill="none" stroke="#648cb2" stroke-width=".87"/></pattern>
+    <pattern id="fl-hatch-ochre" width="4.4" height="4.4" patternUnits="userSpaceOnUse"><rect width="4.4" height="4.4" fill="#fff5de"/><path d="M-1 1L1 -1 M0 4.4 4.4 0M3.4 5.4 5.4 3.4" fill="none" stroke="#c59d64" stroke-width=".82"/></pattern>
+    <pattern id="fl-ground" width="4" height="2.35" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#a0b3c6" stroke-width=".9"/></pattern>
+    <pattern id="fl-dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".87" fill="#d4e1ec"/></pattern>
+    <g id="fl-art-planner" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="94" rx="34" ry="4.5" fill="url(#fl-ground)" stroke="none"/><circle cx="50" cy="50" r="44" fill="#f5faff" stroke="#163258" stroke-width="2"/><circle cx="50" cy="50" r="41" fill="white" stroke="#163258" stroke-width="1.2"/><path d="M50 10.5v6" transform="rotate(0 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(7.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(15 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(22.5 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(30 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(37.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(45 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(52.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(60 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(67.5 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(75 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(82.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(90 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(97.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(105 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(112.5 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(120 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(127.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(135 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(142.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(150 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(157.5 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(165 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(172.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(180 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(187.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(195 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(202.5 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(210 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(217.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(225 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(232.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(240 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(247.5 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(255 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(262.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(270 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(277.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(285 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(292.5 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(300 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(307.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(315 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(322.5 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(330 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v6" transform="rotate(337.5 50 50)" stroke="#163258" stroke-width="1.65"/><path d="M50 10.5v3" transform="rotate(345 50 50)" stroke="#163258" stroke-width="1.1"/><path d="M50 10.5v3" transform="rotate(352.5 50 50)" stroke="#163258" stroke-width="1.1"/><circle cx="50" cy="50" r="31" fill="none" stroke="#205ec3" stroke-width="1.1"/><circle cx="50" cy="50" r="19" fill="#deeeff" stroke="#163258" stroke-width="1.1"/><g transform="rotate(0 50 50)"><path d="M50 8 59 41 50 50 41 41Z" fill="#205ec3" stroke="#163258" stroke-width="1.7"/><path d="M50 8V50L59 41Z" fill="white" stroke="#163258" stroke-width="1.2"/><path d="M50 50l23-23-8 19-15 4Z" fill="#deeeff" stroke="#163258" stroke-width="1.3"/><path d="M73 27 55 48 53 38Z" fill="#163258" stroke="#163258" stroke-width="1.1"/></g><g transform="rotate(90 50 50)"><path d="M50 8 59 41 50 50 41 41Z" fill="#f5faff" stroke="#163258" stroke-width="1.7"/><path d="M50 8V50L59 41Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.2"/><path d="M50 50l23-23-8 19-15 4Z" fill="#deeeff" stroke="#163258" stroke-width="1.3"/><path d="M73 27 55 48 53 38Z" fill="#163258" stroke="#163258" stroke-width="1.1"/></g><g transform="rotate(180 50 50)"><path d="M50 8 59 41 50 50 41 41Z" fill="#f5faff" stroke="#163258" stroke-width="1.7"/><path d="M50 8V50L59 41Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.2"/><path d="M50 50l23-23-8 19-15 4Z" fill="#deeeff" stroke="#163258" stroke-width="1.3"/><path d="M73 27 55 48 53 38Z" fill="#163258" stroke="#163258" stroke-width="1.1"/></g><g transform="rotate(270 50 50)"><path d="M50 8 59 41 50 50 41 41Z" fill="#f5faff" stroke="#163258" stroke-width="1.7"/><path d="M50 8V50L59 41Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.2"/><path d="M50 50l23-23-8 19-15 4Z" fill="#deeeff" stroke="#163258" stroke-width="1.3"/><path d="M73 27 55 48 53 38Z" fill="#163258" stroke="#163258" stroke-width="1.1"/></g><circle cx="50" cy="50" r="6" fill="white" stroke="#163258" stroke-width="1.8"/><circle cx="50" cy="50" r="2" fill="#205ec3" stroke="#205ec3" stroke-width="1.8"/></g><g id="fl-art-admission" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="88" rx="31" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M22 17H65L82 34V89H22Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M15 11H60L75 26V82H15Z" fill="#fff" stroke="#163258" stroke-width="1.9"/><path d="M60 11V26H75L60 11Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M24 24H45M24 35H64M24 43H57M24 51H47M24 59H45M24 70H40" fill="none" stroke="#163258" stroke-width="1.7"/><circle cx="67" cy="63" r="20" fill="#f5faff" stroke="#163258" stroke-width="2.4"/><circle cx="67" cy="63" r="16" fill="white" stroke="#205ec3" stroke-width="1.1"/><path d="M57 63l7 7 14-16" fill="none" stroke="#06796f" stroke-width="3.7"/></g><g id="fl-art-queue" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="91" rx="31" ry="4.5" fill="url(#fl-ground)" stroke="none"/><g transform="translate(0 42)"><path d="M9 25 47 7 91 21 54 41Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M9 25v6l45 16v-6Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/><path d="M54 41 91 21v6L54 47Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M24 24 50 12M36 26 58 16M46 29 68 19" fill="none" stroke="#205ec3" stroke-width="1.5"/><circle cx="68" cy="26" r="2.6" fill="white" stroke="#205ec3" stroke-width="1.5"/></g><g transform="translate(0 23)"><path d="M9 25 47 7 91 21 54 41Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M9 25v6l45 16v-6Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/><path d="M54 41 91 21v6L54 47Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M24 24 50 12M36 26 58 16M46 29 68 19" fill="none" stroke="#205ec3" stroke-width="1.5"/><circle cx="68" cy="26" r="2.6" fill="white" stroke="#205ec3" stroke-width="1.5"/></g><g transform="translate(0 4)"><path d="M9 25 47 7 91 21 54 41Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M9 25v6l45 16v-6Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/><path d="M54 41 91 21v6L54 47Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M24 24 50 12M36 26 58 16M46 29 68 19" fill="none" stroke="#205ec3" stroke-width="1.5"/><circle cx="68" cy="26" r="2.6" fill="white" stroke="#205ec3" stroke-width="1.5"/></g></g><g id="fl-art-retry" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="90" rx="31" ry="4.5" fill="url(#fl-ground)" stroke="none"/><circle cx="49" cy="49" r="39" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.8"/><circle cx="49" cy="49" r="35" fill="white" stroke="#163258" stroke-width="1.8"/><path d="M49 17v5" transform="rotate(0 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(10 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(20 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(30 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(40 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(50 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(60 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(70 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(80 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(90 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(100 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(110 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(120 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(130 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(140 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(150 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(160 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(170 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(180 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(190 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(200 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(210 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(220 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(230 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(240 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(250 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(260 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(270 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(280 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(290 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(300 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(310 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(320 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(330 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(340 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(350 49 49)" stroke="#163258" stroke-width="1.1"/><circle cx="49" cy="49" r="26" fill="none" stroke="#205ec3" stroke-width="1"/><path d="M49 25V49L67 59" fill="none" stroke="#163258" stroke-width="3.3"/><path d="M34 57 61 42" fill="none" stroke="#205ec3" stroke-width="1.3"/><circle cx="49" cy="49" r="3.3" fill="#deeeff" stroke="#163258" stroke-width="1.5"/><path d="M17 27A41 41 0 0 1 89 54" fill="none" stroke="white" stroke-width="8"/><path d="M17 27A41 41 0 0 1 89 54" fill="none" stroke="#205ec3" stroke-width="3.4"/><path d="M80 46 89 57 97 45" fill="#205ec3" stroke="#205ec3" stroke-width="2"/></g><g id="fl-art-proposed" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="92" rx="19" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M40 69C40 57 24 53 24 34A26 26 0 0 1 76 34C76 53 60 57 60 69Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M41 66C41 55 31 52 31 34A22 22 0 0 1 54 12 25 25 0 0 1 69 31C73 47 60 51 58 66Z" fill="white" stroke="none" stroke-width="1.9"/><path d="M45 69 39 36Q35 28 33 37C31 50 65 48 65 36Q63 27 59 36L54 69" fill="none" stroke="#205ec3" stroke-width="2.1"/><path d="M39 68H61V81L54 88H46L39 81Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M38 74 62 71M38 79 62 76M42 83 59 80M17 31H7M22 16 14 10M19 47 9 52M83 31h10M78 16l8-6M81 47l10 5" fill="none" stroke="#163258" stroke-width="1.9"/><circle cx="50" cy="31" r="4" fill="#deeeff" stroke="#163258" stroke-width="1.5"/></g><g id="fl-art-edit" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="90" rx="28" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M13 25v46" fill="none" stroke="#06796f" stroke-width="1.8"/><path d="M21.2 30.381v35.238" fill="none" stroke="#205ec3" stroke-width="1.8"/><path d="M29.4 44.006v7.988" fill="none" stroke="#06796f" stroke-width="1.8"/><path d="M37.6 59.5v-23" fill="none" stroke="#205ec3" stroke-width="1.8"/><path d="M45.8 69.613v-43.226" fill="none" stroke="#06796f" stroke-width="1.8"/><path d="M54 69.613v-43.226" fill="none" stroke="#205ec3" stroke-width="1.8"/><path d="M62.2 59.5v-23" fill="none" stroke="#06796f" stroke-width="1.8"/><path d="M70.4 44.006v7.988" fill="none" stroke="#205ec3" stroke-width="1.8"/><path d="M78.6 30.381v35.238" fill="none" stroke="#06796f" stroke-width="1.8"/><path d="M86.8 25v46" fill="none" stroke="#205ec3" stroke-width="1.8"/><path d="M9 24C50 24 46 72 91 72M9 72C50 72 46 24 91 24" fill="none" stroke="#163258" stroke-width="3"/><circle cx="11" cy="72" r="3.8" fill="white" stroke="#163258" stroke-width="1.5"/><circle cx="11" cy="24" r="3.3" fill="#deeeff" stroke="#205ec3" stroke-width="1.5"/><circle cx="20.8" cy="69.938" r="3.8" fill="#deeeff" stroke="#163258" stroke-width="1.5"/><circle cx="20.8" cy="26.063" r="3.3" fill="white" stroke="#205ec3" stroke-width="1.5"/><circle cx="30.6" cy="64.5" r="3.8" fill="white" stroke="#163258" stroke-width="1.5"/><circle cx="30.6" cy="31.5" r="3.3" fill="#deeeff" stroke="#205ec3" stroke-width="1.5"/><circle cx="40.4" cy="56.813" r="3.8" fill="#deeeff" stroke="#163258" stroke-width="1.5"/><circle cx="40.4" cy="39.188" r="3.3" fill="white" stroke="#205ec3" stroke-width="1.5"/><circle cx="50.2" cy="48" r="3.8" fill="white" stroke="#163258" stroke-width="1.5"/><circle cx="50.2" cy="48" r="3.3" fill="#deeeff" stroke="#205ec3" stroke-width="1.5"/><circle cx="60" cy="39.188" r="3.8" fill="#deeeff" stroke="#163258" stroke-width="1.5"/><circle cx="60" cy="56.813" r="3.3" fill="white" stroke="#205ec3" stroke-width="1.5"/><circle cx="69.8" cy="31.5" r="3.8" fill="white" stroke="#163258" stroke-width="1.5"/><circle cx="69.8" cy="64.5" r="3.3" fill="#deeeff" stroke="#205ec3" stroke-width="1.5"/><circle cx="79.6" cy="26.063" r="3.8" fill="#deeeff" stroke="#163258" stroke-width="1.5"/><circle cx="79.6" cy="69.938" r="3.3" fill="white" stroke="#205ec3" stroke-width="1.5"/><circle cx="89.4" cy="24" r="3.8" fill="white" stroke="#163258" stroke-width="1.5"/><circle cx="89.4" cy="72" r="3.3" fill="#deeeff" stroke="#205ec3" stroke-width="1.5"/></g><g id="fl-art-explore" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="51" cy="89" rx="35" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M5 58 45 33 95 53 55 81Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M5 58v5l50 24 40-29v-5L55 81Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><g transform="translate(0 0) scale(1)"><path d="M8 56C24 46 22 48 31 35C44 14 58 39 72 39C108 40 90 61 77 66C56 73 49 75 33 65C23 60 2 64 8 56Z" fill="white" stroke="#205ec3" stroke-width="1.5"/></g><g transform="translate(5.88 1.4) scale(0.88)"><path d="M8 56C24 46 22 48 31 35C44 14 58 39 72 39C108 40 90 61 77 66C56 73 49 75 33 65C23 60 2 64 8 56Z" fill="#f0fafb" stroke="#06796f" stroke-width="1.705"/></g><g transform="translate(11.76 2.8) scale(0.76)"><path d="M8 56C24 46 22 48 31 35C44 14 58 39 72 39C108 40 90 61 77 66C56 73 49 75 33 65C23 60 2 64 8 56Z" fill="white" stroke="#205ec3" stroke-width="1.974"/></g><g transform="translate(17.64 4.2) scale(0.64)"><path d="M8 56C24 46 22 48 31 35C44 14 58 39 72 39C108 40 90 61 77 66C56 73 49 75 33 65C23 60 2 64 8 56Z" fill="#f0fafb" stroke="#06796f" stroke-width="2.344"/></g><g transform="translate(23.52 5.6) scale(0.52)"><path d="M8 56C24 46 22 48 31 35C44 14 58 39 72 39C108 40 90 61 77 66C56 73 49 75 33 65C23 60 2 64 8 56Z" fill="white" stroke="#205ec3" stroke-width="2.885"/></g><g transform="translate(29.4 7) scale(0.4)"><path d="M8 56C24 46 22 48 31 35C44 14 58 39 72 39C108 40 90 61 77 66C56 73 49 75 33 65C23 60 2 64 8 56Z" fill="#f0fafb" stroke="#06796f" stroke-width="3.75"/></g><g transform="translate(35.28 8.4) scale(0.28)"><path d="M8 56C24 46 22 48 31 35C44 14 58 39 72 39C108 40 90 61 77 66C56 73 49 75 33 65C23 60 2 64 8 56Z" fill="white" stroke="#205ec3" stroke-width="5.357"/></g><circle cx="49" cy="21" r="3.5" fill="#205ec3" stroke="#163258" stroke-width="1"/></g><g id="fl-art-compiler" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="91" rx="35" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M50 23V34H22V51M50 34H78V51M22 57V67H12V79M22 67H51V79M78 57V67H89V79M78 67H51" fill="none" stroke="#205ec3" stroke-width="2.7"/><path d="M41 9h18v14h-18Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M13 44h18v14h-18Z" fill="white" stroke="#163258" stroke-width="1.9"/><path d="M69 44h18v14h-18Z" fill="white" stroke="#163258" stroke-width="1.9"/><path d="M3 75h18v14h-18Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><circle cx="51" cy="82" r="9" fill="#ceeee6" stroke="#06796f" stroke-width="2"/><path d="M80 75h18v14h-18Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M46 16h8M18 51h8M74 51h8M51 79v6M48 82h6" fill="none" stroke="#163258" stroke-width="1.3"/></g><g id="fl-art-data" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="90" rx="31" ry="4.5" fill="url(#fl-ground)" stroke="none"/><circle cx="49" cy="49" r="39" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.8"/><circle cx="49" cy="49" r="35" fill="white" stroke="#163258" stroke-width="1.8"/><path d="M49 17v5" transform="rotate(0 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(10 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(20 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(30 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(40 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(50 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(60 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(70 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(80 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(90 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(100 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(110 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(120 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(130 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(140 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(150 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(160 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(170 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(180 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(190 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(200 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(210 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(220 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(230 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(240 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(250 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(260 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(270 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(280 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(290 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(300 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(310 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(320 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v5" transform="rotate(330 49 49)" stroke="#163258" stroke-width="1.65"/><path d="M49 17v2" transform="rotate(340 49 49)" stroke="#163258" stroke-width="1.1"/><path d="M49 17v2" transform="rotate(350 49 49)" stroke="#163258" stroke-width="1.1"/><circle cx="49" cy="49" r="26" fill="none" stroke="#205ec3" stroke-width="1"/><path d="M49 25V49L67 59" fill="none" stroke="#163258" stroke-width="3.3"/><path d="M34 57 61 42" fill="none" stroke="#205ec3" stroke-width="1.3"/><circle cx="49" cy="49" r="3.3" fill="#deeeff" stroke="#163258" stroke-width="1.5"/><path d="M14 28V17l9-7H37M86 71v11l-9 7H64" fill="none" stroke="#06796f" stroke-width="2.4"/></g><g id="fl-art-screen" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="92" rx="15" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M10 36 43 68V82L56 87V68L90 36Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M17 38 46 67V83L51 85V65L71 38Z" fill="white" stroke="none" stroke-width="1.9"/><path d="M53 70 85 37 69 38 52 67V85L56 87V68Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.2"/><ellipse cx="50" cy="36" rx="40" ry="10" fill="#fff" stroke-width="2.1"/><ellipse cx="50" cy="36" rx="35" ry="6.5" fill="#deeeff" stroke-width="1"/><circle cx="19" cy="19" r="3.2" fill="#205ec3" stroke="#163258" stroke-width="1.3"/><circle cx="35" cy="10" r="3.2" fill="white" stroke="#163258" stroke-width="1.3"/><circle cx="55" cy="17" r="3.2" fill="#06796f" stroke="#163258" stroke-width="1.3"/><circle cx="67" cy="7" r="3.2" fill="#e9b451" stroke="#163258" stroke-width="1.3"/><circle cx="80" cy="23" r="3.2" fill="#205ec3" stroke="#163258" stroke-width="1.3"/><circle cx="42" cy="26" r="3.2" fill="white" stroke="#163258" stroke-width="1.3"/><circle cx="26" cy="30" r="3.2" fill="#06796f" stroke="#163258" stroke-width="1.3"/><circle cx="73" cy="34" r="3.2" fill="#e9b451" stroke="#163258" stroke-width="1.3"/><circle cx="54" cy="36" r="3.2" fill="#205ec3" stroke="#163258" stroke-width="1.3"/><circle cx="38" cy="38" r="3.2" fill="white" stroke="#163258" stroke-width="1.3"/><circle cx="58" cy="27" r="3.2" fill="#06796f" stroke="#163258" stroke-width="1.3"/><path d="M30 51 42 63M78 50 65 64" fill="none" stroke="#163258" stroke-width="1"/></g><g id="fl-art-audit" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="89" rx="35" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M14 75 35 54 46 66 24 87Q17 94 10 86Q6 82 14 75Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M14 79 36 57M27 65l9 10" fill="none" stroke="#163258" stroke-width="1.9"/><circle cx="60" cy="39" r="31" fill="#deeeff" stroke="#163258" stroke-width="2.4"/><circle cx="60" cy="39" r="26" fill="white" stroke="#163258" stroke-width="1.6"/><circle cx="48" cy="30" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><circle cx="57" cy="21" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="71" cy="23" r="3.6" fill="#205ec3" stroke="#a25b08" stroke-width="0.8"/><circle cx="61" cy="32" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="76" cy="42" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><circle cx="46" cy="44" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="64" cy="48" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><circle cx="55" cy="56" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="73" cy="54" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><circle cx="51" cy="38" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="68" cy="38" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><path d="M39 35Q42 20 57 18" fill="none" stroke="#205ec3" stroke-width="2"/></g><g id="fl-art-reference" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="88" rx="40" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M12 27H88V84H12Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M17 30H83V78H17Z" fill="white" stroke="#163258" stroke-width="1.9"/><path d="M6 26 50 7 94 26V31H6Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M19 24 50 12 81 24Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.4"/><circle cx="50" cy="20" r="3" fill="white" stroke="#163258" stroke-width="1.3"/><path d="M19 40H81M28 44V71H75" fill="none" stroke="#163258" stroke-width="1.2"/><path d="M37 44V70M50 44V70M63 44V70M29 53H75M29 62H75" fill="none" stroke="#cfdbec" stroke-width="1"/><path d="M32 60 41 58 49 64 57 55 65 57 74 61" fill="none" stroke="#205ec3" stroke-width="2.8"/><circle cx="74" cy="61" r="2.8" fill="white" stroke="#205ec3" stroke-width="2"/><path d="M7 83H93V88H7Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/></g><g id="fl-art-alternative" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="88" rx="40" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M12 27H88V84H12Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M17 30H83V78H17Z" fill="white" stroke="#163258" stroke-width="1.9"/><path d="M6 26 50 7 94 26V31H6Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M19 24 50 12 81 24Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.4"/><circle cx="50" cy="20" r="3" fill="white" stroke="#163258" stroke-width="1.3"/><path d="M19 40H81M28 44V71H75" fill="none" stroke="#163258" stroke-width="1.2"/><path d="M37 44V70M50 44V70M63 44V70M29 53H75M29 62H75" fill="none" stroke="#cfdbec" stroke-width="1"/><path d="M32 60 41 58 49 64 57 49 65 56 74 48" fill="none" stroke="#06796f" stroke-width="2.8"/><circle cx="74" cy="48" r="2.8" fill="white" stroke="#06796f" stroke-width="2"/><path d="M7 83H93V88H7Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/></g><g id="fl-art-compare" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="91" rx="37" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M28 85H72L62 79H38Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M47 78V23L50 8 53 23V78Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M16 27 50 20 84 27M16 27 3 59M16 27 31 59M84 27 69 59M84 27 97 59" fill="none" stroke="#163258" stroke-width="1.9"/><path d="M2 59H32Q17 82 2 59Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M68 59H98Q83 82 68 59Z" fill="#ceeee6" stroke="#163258" stroke-width="1.9"/><path d="M4 62H30M70 62H96M50 7V3M13 28H19M81 28H87" fill="none" stroke="#163258" stroke-width="1.6"/><circle cx="50" cy="20" r="5" fill="white" stroke="#163258" stroke-width="1.8"/><circle cx="50" cy="20" r="2" fill="#06796f" stroke="#06796f" stroke-width="1"/></g><g id="fl-art-record" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="92" rx="37" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M10 24 44 8 89 15V77L55 92 10 84Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M10 24 55 31V92L10 84Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M10 24 44 8 89 15 55 31Z" fill="#f3fbff" stroke="#163258" stroke-width="1.9"/><path d="M55 31 89 15V77L55 92Z" fill="#fff" stroke="#163258" stroke-width="1.9"/><path d="M63 35 83 25V42L63 52Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M69 36 78 32M68 43 79 38M62 60 83 50M62 68 83 58M62 76 78 69M16 32V79M21 33V79M28 34V80M36 35V83M43 37V83M49 37V85" fill="none" stroke="#06796f" stroke-width="1.35"/><path d="M21 23 46 13M35 25 60 15M48 26 72 17" fill="none" stroke="#163258" stroke-width="1.1"/></g><g id="fl-art-memory" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="48" cy="87" rx="39" ry="4.5" fill="url(#fl-ground)" stroke="none"/><g transform="translate(0 40)"><path d="M12 21 41 11 90 15 57 26Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/><path d="M12 21C5 24 6 38 13 40L57 45V26Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M57 26 90 15Q85 23 90 33L57 45Q51 36 57 26Z" fill="white" stroke="#163258" stroke-width="1.9"/><path d="M58 31 86 21M56 36 86 25M58 40 86 29M17 22Q13 31 18 40M24 23Q20 33 25 41M49 26Q45 34 50 44" fill="none" stroke="#163258" stroke-width="1.2"/><path d="M29 31 42 32M29 35 41 36" fill="none" stroke="#06796f" stroke-width="1.6"/></g><g transform="translate(4 20)"><path d="M12 21 41 11 90 15 57 26Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/><path d="M12 21C5 24 6 38 13 40L57 45V26Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M57 26 90 15Q85 23 90 33L57 45Q51 36 57 26Z" fill="white" stroke="#163258" stroke-width="1.9"/><path d="M58 31 86 21M56 36 86 25M58 40 86 29M17 22Q13 31 18 40M24 23Q20 33 25 41M49 26Q45 34 50 44" fill="none" stroke="#163258" stroke-width="1.2"/><path d="M29 31 42 32M29 35 41 36" fill="none" stroke="#06796f" stroke-width="1.6"/></g><g transform="translate(0 0)"><path d="M12 21 41 11 90 15 57 26Z" fill="#d8f3ef" stroke="#163258" stroke-width="1.9"/><path d="M12 21C5 24 6 38 13 40L57 45V26Z" fill="#9ed4d3" stroke="#163258" stroke-width="1.9"/><path d="M57 26 90 15Q85 23 90 33L57 45Q51 36 57 26Z" fill="white" stroke="#163258" stroke-width="1.9"/><path d="M58 31 86 21M56 36 86 25M58 40 86 29M17 22Q13 31 18 40M24 23Q20 33 25 41M49 26Q45 34 50 44" fill="none" stroke="#163258" stroke-width="1.2"/><path d="M29 31 42 32M29 35 41 36" fill="none" stroke="#06796f" stroke-width="1.6"/></g></g><g id="fl-art-policy" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="89" rx="40" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M9 69 25 22 92 25V36L76 85 9 81Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M9 69 25 22 92 25 76 74Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/><g transform="translate(0 0)"><path d="M28 61 38 33" fill="none" stroke="#163258" stroke-width="4"/><path d="M28 61 38 33" fill="none" stroke="#06796f" stroke-width="1.6"/><path d="M23 43l2 1M21 49l2 1M19 55l2 1" fill="none" stroke="#163258" stroke-width="1.25"/></g><g transform="translate(21 1)"><path d="M28 61 38 33" fill="none" stroke="#163258" stroke-width="4"/><path d="M28 61 38 33" fill="none" stroke="#06796f" stroke-width="1.6"/><path d="M23 43l2 1M21 49l2 1M19 55l2 1" fill="none" stroke="#163258" stroke-width="1.25"/></g><g transform="translate(42 2)"><path d="M28 61 38 33" fill="none" stroke="#163258" stroke-width="4"/><path d="M28 61 38 33" fill="none" stroke="#06796f" stroke-width="1.6"/><path d="M23 43l2 1M21 49l2 1M19 55l2 1" fill="none" stroke="#163258" stroke-width="1.25"/></g><path d="M32 51l2-19" fill="none" stroke="#163258" stroke-width="2.5"/><circle cx="34" cy="32" r="6" fill="#deeeff" stroke="#163258" stroke-width="1.8"/><circle cx="32" cy="30" r="1.75" fill="#fff" stroke="#fff" stroke-width="1"/><path d="M58 38l2-19" fill="none" stroke="#163258" stroke-width="2.5"/><circle cx="60" cy="19" r="6" fill="#deeeff" stroke="#163258" stroke-width="1.8"/><circle cx="58" cy="17" r="1.75" fill="#fff" stroke="#fff" stroke-width="1"/><path d="M70 60l2-19" fill="none" stroke="#163258" stroke-width="2.5"/><circle cx="72" cy="41" r="6" fill="#deeeff" stroke="#163258" stroke-width="1.8"/><circle cx="70" cy="39" r="1.75" fill="#fff" stroke="#fff" stroke-width="1"/></g><g id="fl-art-freeze" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="88" rx="31" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M22 17H65L82 34V89H22Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M15 11H60L75 26V82H15Z" fill="#fff" stroke="#163258" stroke-width="1.9"/><path d="M60 11V26H75L60 11Z" fill="#deeeff" stroke="#163258" stroke-width="1.9"/><path d="M24 24H45M24 35H64M24 43H57M24 51H47M24 59H45M24 70H40" fill="none" stroke="#163258" stroke-width="1.7"/><path d="M58 65l-4 27 10-6 8 5 3-23" fill="url(#fl-hatch-ochre)" stroke="#a25b08" stroke-width="1.9"/><circle cx="68" cy="63" r="17" fill="#fff8e6" stroke="#a25b08" stroke-width="2.3"/><circle cx="68" cy="63" r="13" fill="url(#fl-hatch-ochre)" stroke="#a25b08" stroke-width="1.3"/><path d="M61 62h14v10H61Z M64 62v-4a4 4 0 0 1 8 0v4" fill="#fff" stroke="#163258" stroke-width="1.8"/><circle cx="68" cy="66" r="1.4" fill="#163258" stroke="#163258" stroke-width="1"/></g><g id="fl-art-verify" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="92" rx="39" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M39 12H61V44L83 78Q89 89 73 89H26Q11 89 17 78L39 44Z" fill="#f5faff" stroke="#163258" stroke-width="1.9"/><path d="M31 59Q39 53 51 59T69 59L81 79Q85 85 74 85H26Q16 85 20 79Z" fill="#f5deaf" stroke="#a25b08" stroke-width="1.4"/><path d="M42 18V45L21 78M58 25H51M58 32H54M58 39H51M62 49H55M69 61H61M76 72H66" fill="none" stroke="#163258" stroke-width="1.3"/><path d="M37 10H63Q68 14 63 17H37Q32 14 37 10Z" fill="white" stroke="#163258" stroke-width="1.9"/><circle cx="43" cy="75" r="4" fill="white" stroke="#a25b08" stroke-width="1.5"/><circle cx="54" cy="66" r="2.8" fill="white" stroke="#a25b08" stroke-width="1.3"/><circle cx="36" cy="67" r="2.1" fill="white" stroke="#a25b08" stroke-width="1.4"/><circle cx="52" cy="79" r="1.8" fill="white" stroke="#a25b08" stroke-width="1.3"/></g><g id="fl-art-verdict" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="89" rx="39" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M12 23 27 11 89 14V75L74 87 12 84Z" fill="url(#fl-hatch-ochre)" stroke="#163258" stroke-width="1.9"/><path d="M12 23H75V87L12 84Z" fill="#fffaf0" stroke="#163258" stroke-width="1.9"/><path d="M12 23 27 11 89 14 75 23Z" fill="#ffecc9" stroke="#163258" stroke-width="1.9"/><path d="M20 31H67V78L20 76Z" fill="url(#fl-hatch-ochre)" stroke="#163258" stroke-width="1.9"/><path d="M26 51V45a8 8 0 0 1 16 0V51" fill="none" stroke="#163258" stroke-width="3"/><path d="M22 51H46V70H22Z" fill="white" stroke="#163258" stroke-width="1.9"/><circle cx="34" cy="58" r="2.5" fill="#163258" stroke="#163258" stroke-width="1.8"/><path d="M34 61v4M59 45V64" fill="none" stroke="#163258" stroke-width="2.4"/><circle cx="59" cy="45" r="3" fill="white" stroke="#163258" stroke-width="1.8"/><circle cx="59" cy="64" r="3" fill="white" stroke="#163258" stroke-width="1.8"/></g><g id="fl-art-intro" fill="none" stroke="#163258" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="45" cy="89" rx="35" ry="4.5" fill="url(#fl-ground)" stroke="none"/><path d="M14 75 35 54 46 66 24 87Q17 94 10 86Q6 82 14 75Z" fill="url(#fl-hatch)" stroke="#163258" stroke-width="1.9"/><path d="M14 79 36 57M27 65l9 10" fill="none" stroke="#163258" stroke-width="1.9"/><circle cx="60" cy="39" r="31" fill="#deeeff" stroke="#163258" stroke-width="2.4"/><circle cx="60" cy="39" r="26" fill="white" stroke="#163258" stroke-width="1.6"/><circle cx="48" cy="30" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><circle cx="57" cy="21" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="71" cy="23" r="3.6" fill="#205ec3" stroke="#a25b08" stroke-width="0.8"/><circle cx="61" cy="32" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="76" cy="42" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><circle cx="46" cy="44" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="64" cy="48" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><circle cx="55" cy="56" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="73" cy="54" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><circle cx="51" cy="38" r="2.4" fill="#06796f" stroke="#163258" stroke-width="0.8"/><circle cx="68" cy="38" r="2.4" fill="#205ec3" stroke="#163258" stroke-width="0.8"/><path d="M39 35Q42 20 57 18" fill="none" stroke="#205ec3" stroke-width="2"/></g>
+  </defs></svg><figcaption class="fl-heading"><h1 id="fl-title">An autonomous factor research lab</h1><span class="fl-destinations"><a href="/notes/automated-factor-research/" class="fl-report">Read the report</a><a href="/factor-research-design.pdf">Design brief (PDF)</a></span></figcaption><div class="fl-bar fl-js"><div class="fl-modes" role="group" aria-label="Choose a walkthrough"><button type="button" data-mode="overview" aria-pressed="true" aria-controls="fl-graph fl-readout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z"></path></svg>Overview</button><button type="button" data-mode="experiment" aria-pressed="false" aria-controls="fl-graph fl-readout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15q3-2 5 0t5 0"></path></svg>New experiment</button><button type="button" data-mode="reuse" aria-pressed="false" aria-controls="fl-graph fl-readout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a6 6 0 1 1 0 12h-5M9 4 4 9l5 5"></path></svg>Reuse a result</button><button type="button" data-mode="recovery" aria-pressed="false" aria-controls="fl-graph fl-readout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.5 8M3 4v6h6M12 7v5l3 2"></path></svg>Recover a task</button><button type="button" data-mode="validation" aria-pressed="false" aria-controls="fl-graph fl-readout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6zM8.5 12l2.5 2.5 4.5-5"></path></svg>Verify a claim</button></div><label class="fl-choice"><span class="sr-only">Choose a walkthrough</span><select data-choose><option value="overview">Overview</option><option value="experiment">New experiment</option><option value="reuse">Reuse a result</option><option value="recovery">Recover a task</option><option value="validation">Verify a claim</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"></path></svg></label><div class="fl-transport" role="group" aria-label="Step through the walkthrough"><button type="button" data-action="back" aria-label="Previous step" title="Previous step" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"></path></svg></button><button type="button" data-action="play" aria-label="Play walkthrough"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="fl-go" d="M5.5 3.5v13L16 10Z"></path><path class="fl-stop" d="M6 4v12m8-12v12"></path></svg><span>Play</span></button><button type="button" data-action="next" aria-label="Next step" title="Next step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"></path></svg></button></div></div><div class="fl-frame"><div class="fl-stage"><div class="fl-graph" id="fl-graph" aria-describedby="fl-guide"><svg class="fl-schematic fl-wide" viewBox="0 0 1200 682" xmlns="http://www.w3.org/2000/svg" aria-label="Factor research architecture" role="img" >
+  <defs><marker id="fl-wide-work" viewBox="-10 -7 15 14" markerWidth="15" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" refX="1" refY="0" overflow="visible"><path d="M-7 -4.8L1 0 -7 4.8" fill="none" stroke="#205cc5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.65" transform="rotate(0)"/></marker><marker id="fl-wide-feedback" viewBox="-10 -7 15 14" markerWidth="15" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" refX="1" refY="0" overflow="visible"><path d="M-7 -4.8L1 0 -7 4.8" fill="none" stroke="#087f72" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.65" transform="rotate(0)"/></marker><marker id="fl-wide-check" viewBox="-10 -7 15 14" markerWidth="15" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" refX="1" refY="0" overflow="visible"><path d="M-7 -4.8L1 0 -7 4.8" fill="none" stroke="#a9630c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.65" transform="rotate(0)"/></marker></defs>
+  <rect width="1200" height="682" fill="#fff"/>
+  <rect width="1200" height="549" fill="url(#fl-dot)"/>
+  <rect y="549" width="1200" height="133" fill="#fffbf3"/>
+  <path d="M0 549H1200" stroke="#ba7e27" stroke-width="1.6" stroke-dasharray="6 6"/>
+  <g font-family="Georgia,serif">
+  <g class="fl-bracket">
+    <path d="M23 37v8m0-4H359m0-4v8" stroke="#526a88" stroke-width="1.3" fill="none"/>
+    <text x="191" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#263853">Planning</text></g><g class="fl-bracket">
+    <path d="M389 37v8m0-4H658m0-4v8" stroke="#526a88" stroke-width="1.3" fill="none"/>
+    <text x="523.5" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#263853">Signal search</text></g><g class="fl-bracket">
+    <path d="M685 37v8m0-4H827m0-4v8" stroke="#526a88" stroke-width="1.3" fill="none"/>
+    <text x="756" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#263853">Evaluation</text></g><g class="fl-bracket">
+    <path d="M854 37v8m0-4H1177m0-4v8" stroke="#526a88" stroke-width="1.3" fill="none"/>
+    <text x="1015.5" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#263853">Portfolio test</text></g>
+  <g fill="#0b6a60" font-style="italic">
+    <text x="310" y="397" text-anchor="middle" font-size="16">Reuse an earlier result</text>
+    <text x="1003" y="448" text-anchor="middle" font-size="18">Research feedback</text>
+  </g>
+  <text x="24" y="601" font-size="22" fill="#8d5207">Independent validation</text>
+  <text x="24" y="631" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#735126">No feedback to the planner</text>
+</g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" class="fl-links"><g class="fl-link" data-from="planner" data-to="admission" data-ink="work">
+    <path class="fl-wire" d="M123 219H157" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="123" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="admission" data-to="queue" data-ink="work">
+    <path class="fl-wire" d="M236 219H279" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="236" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="queue" data-to="retry" data-ink="work">
+    <path class="fl-wire" d="M291 194C217 171 181 190 181 122Q181 88 229 88" stroke="#205cc5" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#fl-wide-work)"/>
+  </g><g class="fl-link" data-from="retry" data-to="queue" data-ink="work">
+    <path class="fl-wire" d="M302 88Q336 88 336 126V180" stroke="#205cc5" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#fl-wide-work)"/>
+  </g><g class="fl-link" data-from="queue" data-to="proposed" data-ink="work">
+    <path class="fl-wire" d="M360 219C406 219 378 90 431 90" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="360" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="queue" data-to="edit" data-ink="work">
+    <path class="fl-wire" d="M360 219H429" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="360" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="queue" data-to="explore" data-ink="work">
+    <path class="fl-wire" d="M360 219C406 219 378 344 426 344" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="360" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="proposed" data-to="compiler" data-ink="work">
+    <path class="fl-wire" d="M505 90C563 90 530 219 574 219" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="505" cy="90" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="edit" data-to="compiler" data-ink="work">
+    <path class="fl-wire" d="M509 219H574" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="509" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="explore" data-to="compiler" data-ink="work">
+    <path class="fl-wire" d="M510 344C563 344 530 219 574 219" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="510" cy="344" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="compiler" data-to="screen" data-ink="work">
+    <path class="fl-wire" d="M654 219H712" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="654" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="data" data-to="screen" data-ink="work">
+    <path class="fl-wire" d="M755 145V176" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="755" cy="145" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="screen" data-to="audit" data-ink="work">
+    <path class="fl-wire" d="M755 280V306" stroke="#205cc5" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#fl-wide-work)"/>
+  </g><g class="fl-link" data-from="screen" data-to="reference" data-ink="work">
+    <path class="fl-wire" d="M799 219C843 219 836 137 886 137" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="799" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="screen" data-to="alternative" data-ink="work">
+    <path class="fl-wire" d="M799 219C843 219 836 301 886 301" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="799" cy="219" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="reference" data-to="compare" data-ink="work">
+    <path class="fl-wire" d="M976 137C1029 137 1012 219 1066 219" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="976" cy="137" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="alternative" data-to="compare" data-ink="work">
+    <path class="fl-wire" d="M976 301C1029 301 1012 219 1066 219" stroke="#205cc5" stroke-width="3.65"  marker-end="url(#fl-wide-work)"/>
+    <circle cx="976" cy="301" r="4.4" fill="#fff" stroke="#205cc5" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="compare" data-to="record" data-ink="feedback">
+    <path class="fl-wire" d="M1114 282V403Q1114 475 1042 475H881" stroke="#087f72" stroke-width="3.65"  marker-end="url(#fl-wide-feedback)"/>
+    <circle cx="1114" cy="282" r="4.4" fill="#fff" stroke="#087f72" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="audit" data-to="record" data-ink="feedback">
+    <path class="fl-wire" d="M794 344H805Q840 344 840 380V436" stroke="#087f72" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#fl-wide-feedback)"/>
+  </g><g class="fl-link" data-from="record" data-to="memory" data-ink="feedback">
+    <path class="fl-wire" d="M800 475H569" stroke="#087f72" stroke-width="3.65"  marker-end="url(#fl-wide-feedback)"/>
+    <circle cx="800" cy="475" r="4.4" fill="#fff" stroke="#087f72" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="memory" data-to="policy" data-ink="feedback">
+    <path class="fl-wire" d="M479 475H263" stroke="#087f72" stroke-width="3.65"  marker-end="url(#fl-wide-feedback)"/>
+    <circle cx="479" cy="475" r="4.4" fill="#fff" stroke="#087f72" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="policy" data-to="planner" data-ink="feedback">
+    <path class="fl-wire" d="M176 475H144Q74 475 74 405V286" stroke="#087f72" stroke-width="3.65"  marker-end="url(#fl-wide-feedback)"/>
+    <circle cx="176" cy="475" r="4.4" fill="#fff" stroke="#087f72" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="admission" data-to="memory" data-ink="feedback">
+    <path class="fl-wire" d="M197 276V365Q197 414 246 414H499Q524 414 524 435" stroke="#087f72" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#fl-wide-feedback)"/>
+  </g><g class="fl-link" data-from="record" data-to="freeze" data-ink="check">
+    <path class="fl-wire" d="M878 498C938 498 1040 497 1040 559V571" stroke="#a9630c" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#fl-wide-check)"/>
+  </g><g class="fl-link" data-from="freeze" data-to="verify" data-ink="check">
+    <path class="fl-wire" d="M1000 610H791" stroke="#a9630c" stroke-width="3.65"  marker-end="url(#fl-wide-check)"/>
+    <circle cx="1000" cy="610" r="4.4" fill="#fff" stroke="#a9630c" stroke-width="2.5"/>
+  </g><g class="fl-link" data-from="verify" data-to="verdict" data-ink="check">
+    <path class="fl-wire" d="M708 610H496" stroke="#a9630c" stroke-width="3.65"  marker-end="url(#fl-wide-check)"/>
+    <circle cx="708" cy="610" r="4.4" fill="#fff" stroke="#a9630c" stroke-width="2.5"/>
+  </g></g>
+  <g data-station="planner" class="fl-station" transform="translate(74 219)" data-ink="work" aria-label="Research planner">
+    <rect class="fl-hit" x="-50.5" y="-50.5" width="101" height="117.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="48.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-planner" transform="translate(-45.5 -45.5) scale(0.91)"/>
+    <text class="fl-node-name" y="60" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Planner</text>
+  </g><g data-station="admission" class="fl-station" transform="translate(197 219)" data-ink="work" aria-label="Admission checks">
+    <rect class="fl-hit" x="-47" y="-40" width="94" height="96" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="38" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-admission" transform="translate(-35 -35) scale(0.7)"/>
+    <text class="fl-node-name" y="49" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Admission</text>
+  </g><g data-station="queue" class="fl-station" transform="translate(320 219)" data-ink="work" aria-label="Task scheduler">
+    <rect class="fl-hit" x="-47" y="-41" width="94" height="98" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="39" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-queue" transform="translate(-36 -36) scale(0.72)"/>
+    <text class="fl-node-name" y="50" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Scheduler</text>
+  </g><g data-station="retry" class="fl-station" transform="translate(265 88)" data-ink="work" aria-label="Worker recovery">
+    <rect class="fl-hit" x="-42.5" y="-36.5" width="85" height="89.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="34.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-retry" transform="translate(-31.5 -31.5) scale(0.63)"/>
+    <text class="fl-node-name" y="46" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Recovery</text>
+  </g><g data-station="proposed" class="fl-station" transform="translate(468 90)" data-ink="work" aria-label="Model proposals">
+    <rect class="fl-hit" x="-56.5" y="-37.5" width="113" height="91.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="35.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-proposed" transform="translate(-32.5 -32.5) scale(0.65)"/>
+    <text class="fl-node-name" y="47" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Model ideas</text>
+  </g><g data-station="edit" class="fl-station" transform="translate(468 219)" data-ink="work" aria-label="Local variations">
+    <rect class="fl-hit" x="-52" y="-41" width="104" height="98" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="39" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-edit" transform="translate(-36 -36) scale(0.72)"/>
+    <text class="fl-node-name" y="50" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Variations</text>
+  </g><g data-station="explore" class="fl-station" transform="translate(468 344)" data-ink="work" aria-label="Independent search">
+    <rect class="fl-hit" x="-56.5" y="-43" width="113" height="102" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="41" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-explore" transform="translate(-38 -38) scale(0.76)"/>
+    <text class="fl-node-name" y="52" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Exploration</text>
+  </g><g data-station="compiler" class="fl-station" transform="translate(614 219)" data-ink="work" aria-label="Shared computation">
+    <rect class="fl-hit" x="-42.5" y="-41" width="85" height="98" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="39" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-compiler" transform="translate(-36 -36) scale(0.72)"/>
+    <text class="fl-node-name" y="50" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Compiler</text>
+  </g><g data-station="data" class="fl-station" transform="translate(755 90)" data-ink="work" aria-label="Time of observation">
+    <rect class="fl-hit" x="-52" y="-37.5" width="104" height="91.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="35.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-data" transform="translate(-32.5 -32.5) scale(0.65)"/>
+    <text class="fl-node-name" y="47" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Data clock</text>
+  </g><g data-station="screen" class="fl-station" transform="translate(755 219)" data-ink="work" aria-label="Signal screening">
+    <rect class="fl-hit" x="-44.5" y="-44.5" width="89" height="105.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="42.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-screen" transform="translate(-39.5 -39.5) scale(0.79)"/>
+    <text class="fl-node-name" y="54" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Screen</text>
+  </g><g data-station="audit" class="fl-station" transform="translate(755 344)" data-ink="work" aria-label="Reviewing a rejection">
+    <rect class="fl-hit" x="-75" y="-39.5" width="150" height="95.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="37.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-audit" transform="translate(-34.5 -34.5) scale(0.69)"/>
+    <text class="fl-node-name" y="49" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Rejection audit</text>
+  </g><g data-station="reference" class="fl-station" transform="translate(931 137)" data-ink="work" aria-label="Reference account">
+    <rect class="fl-hit" x="-47" y="-44.5" width="94" height="105.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="42.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-reference" transform="translate(-39.5 -39.5) scale(0.79)"/>
+    <text class="fl-node-name" y="54" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Reference</text>
+  </g><g data-station="alternative" class="fl-station" transform="translate(931 301)" data-ink="work" aria-label="Alternative account">
+    <rect class="fl-hit" x="-56.5" y="-44.5" width="113" height="105.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="42.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-alternative" transform="translate(-39.5 -39.5) scale(0.79)"/>
+    <text class="fl-node-name" y="54" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Alternative</text>
+  </g><g data-station="compare" class="fl-station" transform="translate(1114 219)" data-ink="work" aria-label="Paired comparison">
+    <rect class="fl-hit" x="-52" y="-47.5" width="104" height="111.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="45.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-compare" transform="translate(-42.5 -42.5) scale(0.85)"/>
+    <text class="fl-node-name" y="57" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Comparison</text>
+  </g><g data-station="record" class="fl-station" transform="translate(840 475)" data-ink="feedback" aria-label="Experiment record">
+    <rect class="fl-hit" x="-84.5" y="-40.5" width="169" height="97.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="38.5" fill="none" stroke="#087f72" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-record" transform="translate(-35.5 -35.5) scale(0.71)"/>
+    <text class="fl-node-name" y="50" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#075d56" stroke="white" stroke-width="3.8" paint-order="stroke">Experiment record</text>
+  </g><g data-station="memory" class="fl-station" transform="translate(524 475)" data-ink="feedback" aria-label="Research memory">
+    <rect class="fl-hit" x="-75" y="-45" width="150" height="106" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="43" fill="none" stroke="#087f72" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-memory" transform="translate(-40 -40) scale(0.8)"/>
+    <text class="fl-node-name" y="54" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#075d56" stroke="white" stroke-width="3.8" paint-order="stroke">Research memory</text>
+  </g><g data-station="policy" class="fl-station" transform="translate(219 475)" data-ink="feedback" aria-label="Research policy">
+    <rect class="fl-hit" x="-75" y="-44" width="150" height="104" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="42" fill="none" stroke="#087f72" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-policy" transform="translate(-39 -39) scale(0.78)"/>
+    <text class="fl-node-name" y="53" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#075d56" stroke="white" stroke-width="3.8" paint-order="stroke">Research policy</text>
+  </g><g data-station="freeze" class="fl-station" transform="translate(1040 610)" data-ink="check" aria-label="Freeze the question">
+    <rect class="fl-hit" x="-70.5" y="-40.5" width="141" height="97.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="38.5" fill="none" stroke="#a9630c" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-freeze" transform="translate(-35.5 -35.5) scale(0.71)"/>
+    <text class="fl-node-name" y="50" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#844f0e" stroke="white" stroke-width="3.8" paint-order="stroke">Frozen request</text>
+  </g><g data-station="verify" class="fl-station" transform="translate(750 610)" data-ink="check" aria-label="Independent check">
+    <rect class="fl-hit" x="-84.5" y="-41.5" width="169" height="99.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="39.5" fill="none" stroke="#a9630c" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-verify" transform="translate(-36.5 -36.5) scale(0.73)"/>
+    <text class="fl-node-name" y="51" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#844f0e" stroke="white" stroke-width="3.8" paint-order="stroke">Independent check</text>
+  </g><g data-station="verdict" class="fl-station" transform="translate(456 610)" data-ink="check" aria-label="Private verdict">
+    <rect class="fl-hit" x="-75" y="-41" width="150" height="98" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="39" fill="none" stroke="#a9630c" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-verdict" transform="translate(-36 -36) scale(0.72)"/>
+    <text class="fl-node-name" y="50" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="17.5" fill="#844f0e" stroke="white" stroke-width="3.8" paint-order="stroke">Private verdict</text>
+  </g>
+  </svg><svg class="fl-schematic fl-narrow" viewBox="0 0 430 753" xmlns="http://www.w3.org/2000/svg" aria-label="Factor research architecture" role="img" >
+  <defs><marker id="fl-narrow-work" viewBox="-10 -7 15 14" markerWidth="15" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" refX="1" refY="0" overflow="visible"><path d="M-5 -3.8L1 0 -5 3.8" fill="none" stroke="#205cc5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" transform="rotate(0)"/></marker><marker id="fl-narrow-feedback" viewBox="-10 -7 15 14" markerWidth="15" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" refX="1" refY="0" overflow="visible"><path d="M-5 -3.8L1 0 -5 3.8" fill="none" stroke="#087f72" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" transform="rotate(0)"/></marker><marker id="fl-narrow-check" viewBox="-10 -7 15 14" markerWidth="15" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse" refX="1" refY="0" overflow="visible"><path d="M-5 -3.8L1 0 -5 3.8" fill="none" stroke="#a9630c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" transform="rotate(0)"/></marker></defs>
+  <rect width="430" height="753" fill="#fff"/>
+  <rect width="430" height="637" fill="url(#fl-dot)"/>
+  <rect y="637" width="430" height="116" fill="#fffbf3"/>
+  <path d="M0 637H430" stroke="#ba7e27" stroke-width="1.6" stroke-dasharray="6 6"/>
+  <text font-family="Georgia,serif" x="214" y="652" text-anchor="middle" font-size="15" fill="#80500c">Independent check</text>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" class="fl-links"><g class="fl-link" data-from="planner" data-to="admission" data-ink="work">
+    <path class="fl-wire" d="M91 44H133" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="91" cy="44" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="admission" data-to="queue" data-ink="work">
+    <path class="fl-wire" d="M189 44H239" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="189" cy="44" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="queue" data-to="retry" data-ink="work">
+    <path class="fl-wire" d="M295 37Q318 14 345 37" stroke="#205cc5" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#fl-narrow-work)"/>
+  </g><g class="fl-link" data-from="retry" data-to="queue" data-ink="work">
+    <path class="fl-wire" d="M345 50Q320 72 295 50" stroke="#205cc5" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#fl-narrow-work)"/>
+  </g><g class="fl-link" data-from="queue" data-to="proposed" data-ink="work">
+    <path class="fl-wire" d="M267 88V91Q267 101 255 101H107Q91 101 91 116V120" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="267" cy="88" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="queue" data-to="edit" data-ink="work">
+    <path class="fl-wire" d="M267 88V91Q267 101 255 101H233Q219 101 219 116V120" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="267" cy="88" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="queue" data-to="explore" data-ink="work">
+    <path class="fl-wire" d="M267 88V91Q267 101 279 101H333Q348 101 348 115V119" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="267" cy="88" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="proposed" data-to="compiler" data-ink="work">
+    <path class="fl-wire" d="M91 191V193Q91 205 106 205H332Q348 205 348 220V223" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="91" cy="191" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="edit" data-to="compiler" data-ink="work">
+    <path class="fl-wire" d="M219 191V193Q219 205 234 205H332Q348 205 348 220V223" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="219" cy="191" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="explore" data-to="compiler" data-ink="work">
+    <path class="fl-wire" d="M348 193V223" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="348" cy="193" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="compiler" data-to="screen" data-ink="work">
+    <path class="fl-wire" d="M318 253H249" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="318" cy="253" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="data" data-to="screen" data-ink="work">
+    <path class="fl-wire" d="M119 253H189" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="119" cy="253" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="screen" data-to="audit" data-ink="work">
+    <path class="fl-wire" d="M219 299V303Q219 310 233 310H334Q348 310 348 324V329" stroke="#205cc5" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#fl-narrow-work)"/>
+  </g><g class="fl-link" data-from="screen" data-to="reference" data-ink="work">
+    <path class="fl-wire" d="M219 299V303Q219 310 205 310H107Q91 310 91 324V328" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="219" cy="299" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="screen" data-to="alternative" data-ink="work">
+    <path class="fl-wire" d="M219 299V328" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="219" cy="299" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="reference" data-to="compare" data-ink="work">
+    <path class="fl-wire" d="M91 405V408Q91 419 103 419H142Q155 419 155 430" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="91" cy="405" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="alternative" data-to="compare" data-ink="work">
+    <path class="fl-wire" d="M219 405V408Q219 419 207 419H168Q155 419 155 430" stroke="#205cc5" stroke-width="2.5"  marker-end="url(#fl-narrow-work)"/>
+    <circle cx="219" cy="405" r="2.8" fill="#fff" stroke="#205cc5" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="compare" data-to="record" data-ink="feedback">
+    <path class="fl-wire" d="M188 463H319" stroke="#087f72" stroke-width="2.5"  marker-end="url(#fl-narrow-feedback)"/>
+    <circle cx="188" cy="463" r="2.8" fill="#fff" stroke="#087f72" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="audit" data-to="record" data-ink="feedback">
+    <path class="fl-wire" d="M348 405V434" stroke="#087f72" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#fl-narrow-feedback)"/>
+  </g><g class="fl-link" data-from="record" data-to="memory" data-ink="feedback">
+    <path class="fl-wire" d="M348 508V537Q348 564 320 564H250" stroke="#087f72" stroke-width="2.5"  marker-end="url(#fl-narrow-feedback)"/>
+    <circle cx="348" cy="508" r="2.8" fill="#fff" stroke="#087f72" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="memory" data-to="policy" data-ink="feedback">
+    <path class="fl-wire" d="M188 564H121" stroke="#087f72" stroke-width="2.5"  marker-end="url(#fl-narrow-feedback)"/>
+    <circle cx="188" cy="564" r="2.8" fill="#fff" stroke="#087f72" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="policy" data-to="planner" data-ink="feedback">
+    <path class="fl-wire" d="M61 564H46Q13 564 13 531V78Q13 44 29 44" stroke="#087f72" stroke-width="2.5"  marker-end="url(#fl-narrow-feedback)"/>
+    <circle cx="61" cy="564" r="2.8" fill="#fff" stroke="#087f72" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="admission" data-to="memory" data-ink="feedback">
+    <path d="M161 87V92H52Q32 92 32 115V592Q32 616 54 616H200Q219 616 219 608" stroke="white" stroke-width="6"/>
+    <path class="fl-wire" d="M161 87V92H52Q32 92 32 115V592Q32 616 54 616H200Q219 616 219 608" stroke="#087f72" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#fl-narrow-feedback)"/>
+  </g><g class="fl-link" data-from="record" data-to="freeze" data-ink="check">
+    <path class="fl-wire" d="M377 463Q406 463 406 499V650Q406 685 377 685" stroke="#a9630c" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#fl-narrow-check)"/>
+  </g><g class="fl-link" data-from="freeze" data-to="verify" data-ink="check">
+    <path class="fl-wire" d="M319 685H249" stroke="#a9630c" stroke-width="2.5"  marker-end="url(#fl-narrow-check)"/>
+    <circle cx="319" cy="685" r="2.8" fill="#fff" stroke="#a9630c" stroke-width="1.8"/>
+  </g><g class="fl-link" data-from="verify" data-to="verdict" data-ink="check">
+    <path class="fl-wire" d="M189 685H121" stroke="#a9630c" stroke-width="2.5"  marker-end="url(#fl-narrow-check)"/>
+    <circle cx="189" cy="685" r="2.8" fill="#fff" stroke="#a9630c" stroke-width="1.8"/>
+  </g></g>
+  <g data-station="planner" class="fl-station" transform="translate(60 44)" data-ink="work" aria-label="Research planner">
+    <rect class="fl-hit" x="-34" y="-34" width="68" height="82" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="32" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-planner" transform="translate(-29 -29) scale(0.58)"/>
+    <text class="fl-node-name" y="41" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Planner</text>
+  </g><g data-station="admission" class="fl-station" transform="translate(161 44)" data-ink="work" aria-label="Admission checks">
+    <rect class="fl-hit" x="-41.5" y="-30" width="83" height="74" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="28" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-admission" transform="translate(-25 -25) scale(0.5)"/>
+    <text class="fl-node-name" y="37" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Admission</text>
+  </g><g data-station="queue" class="fl-station" transform="translate(267 44)" data-ink="work" aria-label="Task scheduler">
+    <rect class="fl-hit" x="-41.5" y="-30.5" width="83" height="75.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="28.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-queue" transform="translate(-25.5 -25.5) scale(0.51)"/>
+    <text class="fl-node-name" y="38" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Scheduler</text>
+  </g><g data-station="retry" class="fl-station" transform="translate(371 44)" data-ink="work" aria-label="Worker recovery">
+    <rect class="fl-hit" x="-37.5" y="-28.5" width="75" height="71.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="26.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-retry" transform="translate(-23.5 -23.5) scale(0.47)"/>
+    <text class="fl-node-name" y="36" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Recovery</text>
+  </g><g data-station="proposed" class="fl-station" transform="translate(91 149)" data-ink="work" aria-label="Model proposals">
+    <rect class="fl-hit" x="-49.5" y="-30" width="99" height="74" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="28" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-proposed" transform="translate(-25 -25) scale(0.5)"/>
+    <text class="fl-node-name" y="37" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Model ideas</text>
+  </g><g data-station="edit" class="fl-station" transform="translate(219 149)" data-ink="work" aria-label="Local variations">
+    <rect class="fl-hit" x="-45.5" y="-31.5" width="91" height="77.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="29.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-edit" transform="translate(-26.5 -26.5) scale(0.53)"/>
+    <text class="fl-node-name" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Variations</text>
+  </g><g data-station="explore" class="fl-station" transform="translate(348 149)" data-ink="work" aria-label="Independent search">
+    <rect class="fl-hit" x="-49.5" y="-33" width="99" height="80" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="31" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-explore" transform="translate(-28 -28) scale(0.56)"/>
+    <text class="fl-node-name" y="40" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Exploration</text>
+  </g><g data-station="compiler" class="fl-station" transform="translate(348 253)" data-ink="work" aria-label="Shared computation">
+    <rect class="fl-hit" x="-37.5" y="-31.5" width="75" height="77.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="29.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-compiler" transform="translate(-26.5 -26.5) scale(0.53)"/>
+    <text class="fl-node-name" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Compiler</text>
+  </g><g data-station="data" class="fl-station" transform="translate(91 253)" data-ink="work" aria-label="Time of observation">
+    <rect class="fl-hit" x="-45.5" y="-30" width="91" height="74" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="28" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-data" transform="translate(-25 -25) scale(0.5)"/>
+    <text class="fl-node-name" y="37" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Data clock</text>
+  </g><g data-station="screen" class="fl-station" transform="translate(219 253)" data-ink="work" aria-label="Signal screening">
+    <rect class="fl-hit" x="-32" y="-32" width="64" height="78" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="30" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-screen" transform="translate(-27 -27) scale(0.54)"/>
+    <text class="fl-node-name" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Screen</text>
+  </g><g data-station="audit" class="fl-station" transform="translate(348 359)" data-ink="work" aria-label="Reviewing a rejection">
+    <rect class="fl-hit" x="-31.5" y="-31.5" width="63" height="77.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="29.5" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-audit" transform="translate(-26.5 -26.5) scale(0.53)"/>
+    <text class="fl-node-name" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Audit</text>
+  </g><g data-station="reference" class="fl-station" transform="translate(91 359)" data-ink="work" aria-label="Reference account">
+    <rect class="fl-hit" x="-41.5" y="-33" width="83" height="80" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="31" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-reference" transform="translate(-28 -28) scale(0.56)"/>
+    <text class="fl-node-name" y="40" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Reference</text>
+  </g><g data-station="alternative" class="fl-station" transform="translate(219 359)" data-ink="work" aria-label="Alternative account">
+    <rect class="fl-hit" x="-49.5" y="-33" width="99" height="80" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="31" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-alternative" transform="translate(-28 -28) scale(0.56)"/>
+    <text class="fl-node-name" y="40" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Alternative</text>
+  </g><g data-station="compare" class="fl-station" transform="translate(155 463)" data-ink="work" aria-label="Paired comparison">
+    <rect class="fl-hit" x="-45.5" y="-34" width="91" height="82" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="32" fill="none" stroke="#205cc5" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-compare" transform="translate(-29 -29) scale(0.58)"/>
+    <text class="fl-node-name" y="41" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#132b4b" stroke="white" stroke-width="3.8" paint-order="stroke">Comparison</text>
+  </g><g data-station="record" class="fl-station" transform="translate(348 463)" data-ink="feedback" aria-label="Experiment record">
+    <rect class="fl-hit" x="-31" y="-31" width="62" height="76" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="29" fill="none" stroke="#087f72" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-record" transform="translate(-26 -26) scale(0.52)"/>
+    <text class="fl-node-name" y="38" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#075d56" stroke="white" stroke-width="3.8" paint-order="stroke">Record</text>
+  </g><g data-station="memory" class="fl-station" transform="translate(219 564)" data-ink="feedback" aria-label="Research memory">
+    <rect class="fl-hit" x="-32.5" y="-32.5" width="65" height="79.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="30.5" fill="none" stroke="#087f72" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-memory" transform="translate(-27.5 -27.5) scale(0.55)"/>
+    <text class="fl-node-name" y="40" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#075d56" stroke="white" stroke-width="3.8" paint-order="stroke">Memory</text>
+  </g><g data-station="policy" class="fl-station" transform="translate(91 564)" data-ink="feedback" aria-label="Research policy">
+    <rect class="fl-hit" x="-32" y="-32" width="64" height="78" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="30" fill="none" stroke="#087f72" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-policy" transform="translate(-27 -27) scale(0.54)"/>
+    <text class="fl-node-name" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#075d56" stroke="white" stroke-width="3.8" paint-order="stroke">Policy</text>
+  </g><g data-station="freeze" class="fl-station" transform="translate(348 685)" data-ink="check" aria-label="Freeze the question">
+    <rect class="fl-hit" x="-31" y="-31" width="62" height="76" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="29" fill="none" stroke="#a9630c" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-freeze" transform="translate(-26 -26) scale(0.52)"/>
+    <text class="fl-node-name" y="38" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#844f0e" stroke="white" stroke-width="3.8" paint-order="stroke">Freeze</text>
+  </g><g data-station="verify" class="fl-station" transform="translate(219 685)" data-ink="check" aria-label="Independent check">
+    <rect class="fl-hit" x="-37.5" y="-32" width="75" height="78" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="30" fill="none" stroke="#a9630c" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-verify" transform="translate(-27 -27) scale(0.54)"/>
+    <text class="fl-node-name" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#844f0e" stroke="white" stroke-width="3.8" paint-order="stroke">Verifier</text>
+  </g><g data-station="verdict" class="fl-station" transform="translate(91 685)" data-ink="check" aria-label="Private verdict">
+    <rect class="fl-hit" x="-33.5" y="-31.5" width="67" height="77.5" rx="10" stroke="none" fill="transparent"/>
+    <circle class="fl-halo" r="29.5" fill="none" stroke="#a9630c" stroke-width="1.6" opacity="0"/>
+    <use href="#fl-art-verdict" transform="translate(-26.5 -26.5) scale(0.53)"/>
+    <text class="fl-node-name" y="39" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="600" font-size="15.2" fill="#844f0e" stroke="white" stroke-width="3.8" paint-order="stroke">Verdict</text>
+  </g>
+  </svg></div><div class="fl-key"><span><i></i>Experiment</span><span><i></i>Feedback</span><span><i></i>Verification</span><a href="/factor-lab-map.png" download="Jiaqi-Guo-factor-research-lab.png"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"></path></svg>Diagram<span> (PNG)</span></a></div></div><div id="fl-readout" class="fl-readout" role="region" aria-label="Architecture details"><div class="fl-inspection"><div class="fl-status"><span class="fl-group">System overview</span><button class="fl-reset" type="button" aria-label="Return to overview" title="Return to overview" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"></path></svg></button></div><div class="fl-focus" aria-live="polite" aria-atomic="true"><h3>How the lab learns</h3><div class="fl-art"><svg viewBox="0 0 268 122" fill="none" aria-hidden="true" class="fl-plate" stroke-linecap="round">
+  <circle cx="134" cy="60" r="56" fill="#f7faff" stroke="#c8d9eb" stroke-dasharray="2 5" />
+  <path d="M7 28C38 28,41 93,82 66M186 58C222 66,226 28,260 28" fill="none" stroke="#85a8c6" stroke-width="1.5"/><circle cx="7" cy="28" r="3" fill="white" stroke="#85a8c6" stroke-width="1.65"/><circle cx="260" cy="28" r="3" fill="white" stroke="#85a8c6" stroke-width="1.65"/><path d="M7 59C38 59,41 62,82 61M186 61C222 61,226 59,260 59" fill="none" stroke="#205ec3" stroke-width="1.5"/><circle cx="7" cy="59" r="3" fill="white" stroke="#205ec3" stroke-width="1.65"/><circle cx="260" cy="59" r="3" fill="white" stroke="#205ec3" stroke-width="1.65"/><path d="M7 90C38 90,41 31,82 56M186 64C222 56,226 90,260 90" fill="none" stroke="#06796f" stroke-width="1.5"/><circle cx="7" cy="90" r="3" fill="white" stroke="#06796f" stroke-width="1.65"/><circle cx="260" cy="90" r="3" fill="white" stroke="#06796f" stroke-width="1.65"/>
+  <use href="#fl-art-intro" transform="translate(80 6) scale(1.08)"/></svg></div><p class="fl-copy">One question can produce many candidates. I compare two simulated accounts to find out which decisions changed. The next question can draw on that history, while independent checks stay out of reach.</p></div><dl class="fl-contract" hidden><div><dt>In</dt><dd data-in></dd></div><div><dt>Out</dt><dd data-out></dd></div></dl><div class="fl-progress" role="group" aria-label="Choose a step" hidden></div></div><div class="fl-support"><p id="fl-guide" class="fl-js">Select any illustration to inspect it, or play a walkthrough.</p><a class="fl-deeper" href="/notes/automated-factor-research/#where-the-three-loops-meet">Read this section</a></div></div></div><div class="fl-fallback"><details open><summary>Signal search</summary><p>The planner proposes a test. Admission checks the evidence and looks for an existing answer. The scheduler sends new work to independent workers and reassigns it if a worker disappears. Proposals, variations and independent ideas pass through shared calculations and a historical screen. The lab audits a sample of rejections separately.</p></details><details><summary>Portfolio test</summary><p>Two simulated accounts use the same historical conditions. One keeps a reference decision and the other changes it. I compare the resulting orders and ask what a simpler explanation, such as holding more cash, could explain.</p></details><details><summary>Research policy</summary><p>The record connects the test with its original question. Research memory separates observations, claims and procedures. The controller uses this development history to plan future work. For an independent check I freeze a request. The verifier keeps its verdict out of the next search.</p></details></div></figure><p class="fl-credit">A system design by <a href="/about/">Jiaqi Guo</a>. The walkthroughs illustrate how the lab works. They use no live data and place no orders.</p><script>// This player moves between prewritten illustrations. It never executes research jobs.
+(() => {
+  const map=document.querySelector('#system-map[data-guide]');
+  if(!map || map.classList.contains('fl-ready')) return;
+  const {report,stations,tours,introduction}=JSON.parse(map.dataset.guide);
+  const $=s=>map.querySelector(s), all=s=>Array.from(map.querySelectorAll(s));
+  const graphs=all('.fl-schematic'), modes=all('[data-mode]'), locations=all('[data-station]');
+  const links=all('.fl-link'), panel=$('.fl-readout'), progress=$('.fl-progress');
+  const back=$('[data-action=back]'), next=$('[data-action=next]'), play=$('[data-action=play]');
+  const close=$('.fl-reset'), choose=$('[data-choose]'), art=$('.fl-art use'), section=$('.fl-deeper');
+  const standalone=map.classList.contains('fl-full');
+  const defaultSection=section.getAttribute('href');
+  const names={work:'Experiment',feedback:'Research feedback',check:'Independent validation'};
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const own=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
+  const slot=(selector,value)=>{$(selector).textContent=value};
+  const focusGroup=id=>stations[id]?.group || 'work';
+  let kind='overview', cursor=0, part='', playing=false, timer, frame, previousKind='';
+  const route=()=>own(tours,kind)?tours[kind]:null;
+  const activeGraph=()=>graphs.find(g=>g.getBoundingClientRect().width>0);
+  const visible=()=>locations.filter(g=>g.getBoundingClientRect().width>0);
+
+  function stopInk(){
+    cancelAnimationFrame(frame);
+    all('.fl-runner').forEach(dot=>dot.remove());
+  }
+  // Travel on the drawn geometry. Avoid motion on initial load or for reduced-motion readers.
+  function trace(paths){
+    stopInk();
+    if(reduce.matches || !paths.length)return;
+    const mapSvg=activeGraph();
+    const dots=paths.filter(g=>mapSvg?.contains(g)).map(g=>{
+      const path=g.querySelector('path.fl-wire');
+      const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('class','fl-runner');
+      dot.setAttribute('r',mapSvg.classList.contains('fl-narrow')?'4.6':'6.3');
+      dot.setAttribute('fill',path.getAttribute('stroke'));
+      dot.setAttribute('aria-hidden','true');
+      g.append(dot);
+      return {dot,path,len:path.getTotalLength()};
+    });
+    if(!dots.length)return;
+    const start=performance.now();
+    const tick=t=>{
+      const p=Math.max(0,Math.min(1,(t-start)/1200));
+      for(const {dot,path,len} of dots){
+        const at=path.getPointAtLength(len*(.5-.5*Math.cos(Math.PI*p)));
+        dot.setAttribute('cx',at.x);dot.setAttribute('cy',at.y);
+        dot.setAttribute('opacity',Math.min(p*9,1,(1-p)*9));
+      }
+      if(p<1)frame=requestAnimationFrame(tick);
+      else stopInk();
+    };
+    tick(start);
+  }
+  function connection(link){
+    const {from,to}=link.dataset;
+    if(part)return (from===part||to===part)?'current':'muted';
+    const r=route();
+    if(!r)return 'normal';
+    for(let i=0;i<r.steps.length;i++){
+      const here=r.steps[i].nodes, before=r.steps[i-1]?.nodes||[];
+      if(here.includes(to) && (here.includes(from)||before.includes(from))){
+        if(i===cursor)return 'current';
+        if(i<cursor)return 'past';
+      }
+    }
+    return 'muted';
+  }
+  function motionLabel(){
+    const last=route()&&cursor===route().steps.length-1;
+    map.classList.toggle('fl-playing',playing);
+    const label=playing?'Pause':last?'Replay':'Play';
+    slot('[data-action=play] span',label);
+    play.setAttribute('aria-label',label+(route()?' walkthrough':' new experiment walkthrough'));
+    play.title=play.getAttribute('aria-label');
+    back.disabled=!route()||cursor===0;
+    next.disabled=!!last;
+  }
+  function pause(){
+    clearTimeout(timer);playing=false;motionLabel();stopInk();
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(!playing||!route())return;
+    const current=route().steps[cursor];
+    const delay=Math.max(5000,current.copy.split(/\s+/).length*285);
+    progress.style.setProperty('--reading-time',delay+'ms');
+    timer=setTimeout(()=>{
+      if(cursor+1>=route().steps.length){pause();return}
+      cursor++;paint(true);
+    },delay);
+  }
+  function seekButtons(r){
+    if(previousKind!==kind){
+      progress.replaceChildren();
+      r?.steps.forEach((item,i)=>{
+        const btn=document.createElement('button');
+        btn.type='button';btn.dataset.seek=String(i);
+        btn.title=(i+1)+'. '+item.title;
+        btn.setAttribute('aria-label','Step '+(i+1)+', '+item.title);
+        progress.append(btn);
+      });
+      previousKind=kind;
+    }
+    progress.hidden=!r;
+    for(const [i,button] of Array.from(progress.children).entries()){
+      button.classList.toggle('fl-past',i<cursor);
+      if(i===cursor)button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  function updateHash(){
+    const slug=part||((kind==='overview')?'':kind+'-'+(cursor+1));
+    if(standalone){
+      try{history.replaceState(history.state,'',location.pathname+location.search+(slug?'#'+slug:''))}catch{}
+    }else{
+      $('.fl-expand').setAttribute('href','/factor-lab/'+(slug?'#'+slug:''));
+    }
+  }
+  function reveal(primary,instant=false){
+    if(!primary||!map.classList.contains('fl-active'))return;
+    const box=visible().find(n=>n.dataset.station===primary)?.getBoundingClientRect();
+    if(!box)return;
+    const bar=$('.fl-bar').getBoundingClientRect(),readout=panel.getBoundingClientRect();
+    const sticky=getComputedStyle(panel).position==='sticky';
+    const low=sticky?bar.height+10:14;
+    const high=window.innerHeight-(sticky?readout.height+12:14);
+    let delta=0;
+    if(sticky){
+      if(high-low<box.height)return;
+      if(box.top<low)delta=box.top-low;
+      else if(box.bottom>high)delta=box.bottom-high;
+    }else if(readout.left>box.right){
+      if(readout.bottom>window.innerHeight && bar.top>10)delta=Math.min(bar.top-10,readout.bottom-window.innerHeight+12);
+      else if(box.top<low)delta=box.top-low;
+      else if(box.bottom>high)delta=box.bottom-high;
+    }
+    if(Math.abs(delta)>2)window.scrollBy({top:delta,behavior:instant||reduce.matches?'instant':'smooth'});
+  }
+  function keepSelectionVisible(){
+    const box=map.getBoundingClientRect();
+    if(box.bottom<=0||box.top>=window.innerHeight)return;
+    const primary=part || route()?.steps[cursor].nodes[0];
+    if(primary)requestAnimationFrame(()=>reveal(primary,true));
+  }
+  function paint(interactive){
+    const r=route(), step=r?.steps[cursor], group=part?[part]:(step?.nodes||[]);
+    const selected=stations[part] || stations[group[0]] || introduction;
+    const active=group.length>0;
+    if(playing && r && cursor===r.steps.length-1)playing=false;
+    map.classList.toggle('fl-active',active);
+    map.dataset.view=part?'station':kind;
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===kind && !part)));
+    choose.value=kind;
+    close.hidden=!active;
+    panel.dataset.ink=focusGroup(group[0]);
+    slot('.fl-group',r?r.label+' · '+(cursor+1)+' / '+r.steps.length:part?names[selected.group]:'System overview');
+    slot('.fl-focus h3',step?.title||selected.title);
+    slot('.fl-copy',step?.copy||selected.body);
+    art.setAttribute('href','#fl-art-'+(group[0]||'intro'));
+    $('.fl-contract').hidden=!part;
+    slot('[data-in]',selected.input); slot('[data-out]',selected.output);
+    slot('#fl-guide',r?'Illustrative walkthrough. Use the steps to revisit a decision.':part?'Select another part of the diagram or return to the overview.':'Select any illustration to inspect it, or play a walkthrough.');
+    section.setAttribute('href',active?report+'#'+selected.section:defaultSection);
+    section.textContent=active?'Read this section':'How the parts fit together';
+    const related=new Set(group), current=[];
+    for(const e of links){
+      const state=connection(e);
+      e.classList.toggle('fl-muted',state==='muted');
+      e.classList.toggle('fl-current',state==='current');
+      if(state==='current')current.push(e);
+      if(state!=='muted'){related.add(e.dataset.from);related.add(e.dataset.to)}
+    }
+    locations.forEach(n=>{
+      const key=n.dataset.station, on=group.includes(key);
+      n.classList.toggle('fl-selected',on);n.classList.toggle('fl-muted',active&&!related.has(key));
+      n.setAttribute('aria-pressed',String(on));
+    });
+    seekButtons(r);motionLabel();
+    if(interactive){updateHash();trace(current);reveal(group[0])}
+    schedule();
+  }
+  function selectMode(name,index=0,interactive=true){
+    pause();part='';kind=own(tours,name)?name:'overview';
+    cursor=route()?Math.max(0,Math.min(index,route().steps.length-1)):0;
+    paint(interactive);
+  }
+  function inspect(key,interactive=true){
+    if(!own(stations,key))return;
+    pause();part=key===part&&interactive?'':key;kind='overview';cursor=0;
+    paint(interactive);
+  }
+  function locate(){
+    const hash=standalone?location.hash.slice(1):'';
+    if(own(stations,hash)){inspect(hash,false);return}
+    const match=/^([a-z]+)(?:-(\d{1,2}))?$/.exec(hash);
+    selectMode(match?.[1]||'overview',Number(match?.[2]||1)-1,false);
+  }
+  function advance(delta){
+    selectMode(route()?kind:'experiment',route()?cursor+delta:0);
+  }
+  function playToggle(){
+    if(playing){pause();return}
+    if(!route()){part='';kind='experiment';cursor=0}
+    else if(cursor===route().steps.length-1){cursor=0}
+    playing=true;paint(true);
+  }
+  function reset(){
+    const focused=document.activeElement;
+    selectMode('overview');
+    if(focused===close || !document.contains(focused))(getComputedStyle(choose).display!=='none'&&choose.getBoundingClientRect().width?choose:modes[0]).focus({preventScroll:true});
+  }
+  function moveFocus(el,key){
+    const [ux,uy]={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[key];
+    const c=el.getBoundingClientRect();
+    let nearest, best=Infinity;
+    for(const n of visible()){
+      if(n===el)continue;
+      const b=n.getBoundingClientRect(),dx=b.left+b.width/2-c.left-c.width/2,dy=b.top+b.height/2-c.top-c.height/2;
+      const ahead=ux*dx+uy*dy,offset=Math.abs(uy*dx-ux*dy),score=ahead+offset*1.7;
+      if(ahead>12&&score<best){nearest=n;best=score}
+    }
+    nearest?.focus();
+  }
+  modes.forEach(b=>b.addEventListener('click',()=>selectMode(b.dataset.mode)));
+  choose.addEventListener('change',()=>selectMode(choose.value));
+  close.addEventListener('click',reset);
+  next.addEventListener('click',()=>advance(1));
+  back.addEventListener('click',()=>advance(-1));
+  play.addEventListener('click',playToggle);
+  progress.addEventListener('click',e=>{
+    const button=e.target.closest('[data-seek]');
+    if(button)selectMode(kind,Number(button.dataset.seek));
+  });
+  graphs.forEach(svg=>svg.setAttribute('role','group'));
+  locations.forEach(n=>{
+    n.setAttribute('role','button');
+    n.setAttribute('tabindex','0');
+    n.setAttribute('aria-controls','fl-readout');
+    n.addEventListener('click',()=>inspect(n.dataset.station));
+    n.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(n.dataset.station)}
+      if(['ArrowUp','ArrowLeft','ArrowRight','ArrowDown'].includes(e.key)){
+        e.preventDefault();moveFocus(n,e.key)
+      }
+    });
+  });
+  map.addEventListener('keydown',e=>{if(e.key==='Escape' && (part||route())){e.preventDefault();reset()}});
+  if(standalone){
+    window.addEventListener('hashchange',()=>{locate();keepSelectionVisible()});
+    window.addEventListener('pageshow',keepSelectionVisible);
+  }
+  window.addEventListener('resize',keepSelectionVisible);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.addEventListener('pagehide',pause);
+  reduce.addEventListener?.('change',stopInk);
+  map.classList.add('fl-ready');locate();
+  if(standalone && location.hash)document.fonts?.ready.then(keepSelectionVisible);
+})();
+</script></main><footer><div class="foot-brand"><a href="/">Geo’s Research Notes</a><span lang="zh-Hans">相空研究笔记</span></div><p>By <a href="/about/">Jiaqi Guo</a>. <a href="/about/#contact">Contact</a> · <a href="/jiaqi-guo-research.pdf">Profile (PDF)</a></p><div class="foot-links"><a href="https://orcid.org/0000-0002-0960-0171">ORCID</a><a href="https://github.com/Hyunnicolou">GitHub</a><a href="/rss.xml">RSS</a><a href="/privacy/">Privacy</a><a href="#top" aria-label="Back to top">Top ↑</a></div></footer></div><script data-readership>
+  (() => {
+    // Only measure a public, canonical page. A preview, query or detailed
+    // incoming referrer might contain information the sender did not mean to share.
+    function load() {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (location.origin !== 'https://hyunnicolou.github.io' ||
+          canonical?.href !== location.origin + location.pathname ||
+          location.search || window.top !== window.self ||
+          navigator.globalPrivacyControl === true ||
+          [navigator.doNotTrack, window.doNotTrack].some(v => v === '1' || v === 'yes') ||
+          document.querySelector('script[data-cf-beacon]')) return;
+
+      if (document.referrer) {
+        try {
+          const source = new URL(document.referrer);
+          if (!['https:', 'http:'].includes(source.protocol) ||
+              document.referrer !== source.origin + '/') return;
+        } catch { return; }
+      }
+
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.async = true;
+      script.referrerPolicy = 'strict-origin';
+      script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      // Public site identifier from the installation snippet. This journal uses full page loads.
+      script.dataset.cfBeacon = JSON.stringify({token: '3c36445f13b4492aae64b61d442bb98f', spa: false});
+      document.body.appendChild(script);
+    }
+    if (document.prerendering) document.addEventListener('prerenderingchange', load, {once: true});
+    else load();
+  })();
+</script></body></html>

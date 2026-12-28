@@ -4,6 +4,7 @@ import AgentFigure from '../../components/AgentFigure.astro';
 import {chapters as agentChapters,voiceOrder,studyLinks} from '../../lib/voice-agents';
 import Journal from '../../layouts/Journal.astro';
 import ResearchSystem from '../../components/ResearchSystem.astro';
+import labPlayer from '../../lib/lab-player.js?raw';
 import Timing from '../../components/Timing.astro';
 import SpeechLab from '../../components/SpeechLab.astro';
 import PairedEcho from '../../components/PairedEcho.astro';
@@ -130,4 +131,5 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       <a class="read" href="/">All writing</a>
     </div>
   </article>
+  {figure==='researchSystem' && <script is:inline set:html={labPlayer}/>}
 </Journal>

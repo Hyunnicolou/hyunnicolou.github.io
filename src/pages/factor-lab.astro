@@ -1,0 +1,10 @@
+---
+import Journal from '../layouts/Journal.astro';
+import ResearchSystem from '../components/ResearchSystem.astro';
+import player from '../lib/lab-player.js?raw';
+---
+<Journal title="An autonomous factor research lab" active="Research" summary="Follow a hypothesis through parallel signal search, paired portfolio simulation and research memory. See how the lab reuses past work, recovers a task and isolates an independent check.">
+  <ResearchSystem standalone />
+  <p class="fl-credit">A system design by <a href="/about/">Jiaqi Guo</a>. The walkthroughs illustrate how the lab works. They use no live data and place no orders.</p>
+  <script is:inline set:html={player}/>
+</Journal>

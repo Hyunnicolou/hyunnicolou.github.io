@@ -81,7 +81,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <div><h2><a href="/notes/automated-factor-research/">How I built an autonomous factor research lab</a></h2>
       <p>I split the work between a model that proposes experiments, an evaluator that compares portfolios and a controller that allocates research time. A separate verifier keeps fresh evidence away from the learner.</p>
       <p>One scheduling problem changed how I measure progress. In a review of 40 completed tasks, 11 reused an earlier portfolio result. I moved the check for a duplicate comparison ahead of the queue.</p>
-      <div class="mini-actions"><a href="/notes/automated-factor-research/">System design</a><a href="/notes/automated-factor-research/#system-map">Explore the three loops</a><a href="/factor-research-design.pdf">Design brief (PDF)</a></div>
+      <div class="mini-actions"><a href="/notes/automated-factor-research/">System design</a><a href="/factor-lab/">Interactive architecture</a><a href="/notes/automated-factor-research/#system-map">Map in context</a><a href="/factor-research-design.pdf">Design brief (PDF)</a></div>
     </div>
   </section>}
   {reports.length>0 && <section class="work" id="open-lab">
