@@ -3,6 +3,7 @@ import Journal from '../layouts/Journal.astro';
 import Timing from '../components/Timing.astro';
 import SpeechLab from '../components/SpeechLab.astro';
 import {visibleNotes,notePath,minutes,type Note} from '../lib/posts';
+import {voiceOrder,studyLinks} from '../lib/voice-agents';
 import {fp8Order} from '../lib/fp8';
 import {duplexOrder} from '../lib/duplex.mjs';
 import {readingOrder} from '../lib/rsi';
@@ -20,12 +21,14 @@ const trace:number[]=speech?JSON.parse(readFileSync('public/experiments/full-dup
 const rest=notes.filter(p=>p.id!==lead?.id);
 const studies=records();
 const essays=rest.filter(p=>!p.data.tags.includes('public experiment'));
-const topics=['All',...new Set([...essays,...rest].map(p=>p.data.topic))];
+const available=new Set(notes.map(p=>p.data.topic));
+const topics=['All',...['Speech','Inference','Agents','Evaluation','RSI','Vision','Forecasting'].filter(n=>available.has(n as Note['data']['topic']))];
 const papers=['fp8-voxtral','birds'].flatMap(id=>essays.filter(p=>p.id===id));
 const series=readingOrder(notes);
 const duplex=duplexOrder(notes);
 const audio=fp8Order(notes);
-const writing=essays.filter(p=>!papers.includes(p)&&![...series,...duplex,...audio].some(s=>s.id===p.id));
+const agents=voiceOrder(notes);
+const writing=essays.filter(p=>!papers.includes(p)&&![...series,...duplex,...audio,...agents].some(s=>s.id===p.id));
 const reports=rest.filter(p=>p.data.tags.includes('public experiment')).map(p=>{
   const study=studies.get(p.id);
   if(!study) throw Error('Missing study data for '+p.id);
@@ -47,13 +50,25 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
   ...Array.from((p.body??'').matchAll(/^#{2,3} (.+)$/gm),m=>m[1])].join(' ');
 ---
 <Journal>
-  {lead && <article class="lead" aria-labelledby="lead-title">
+  <section class="lead portfolio" aria-labelledby="author-name">
+    <div class="feature-text">
+      <h1 id="author-name">Jiaqi Guo</h1>
+      <p class="specialism">AI engineer working on speech and multimodal inference</p>
+      <p>I worked on <a href="/notes/full-duplex-speech/#what-gets-a-gradient">model training</a> and <a href="/notes/full-duplex-speech/#does-the-decoder-read-speech-as-language">speech–text alignment</a>, then led streaming inference and <a href="/notes/full-duplex-speech/#deployment-ends-at-the-player">deployment</a> for full-duplex voice interaction. I also <a href="/notes/full-duplex-speech/#where-a-fast-implementation-can-change-the-answer">adapted a multimodal model to vLLM</a>.</p>
+      <p>When a user interrupts, what did the model hear, and how much of its reply can the system still take back?</p>
+      <div class="actions">
+        <a href="/research/" class="read">Research &amp; code</a>
+        <a href="/jiaqi-guo-research.pdf" aria-label="Profile PDF for Jiaqi Guo, one page">Profile PDF</a>
+        <a href="/about/#contact">Contact</a>
+      </div>
+    </div>
+    {lead && <div class="feature-spot">
     <div class="feature-media">
       <div class="sound-cover" id="illustration">
         <a href={notePath(lead)} aria-label={lead.data.title} tabindex="-1">
           <img src={lead.data.cover||'/images/sound-wave.webp'} alt="" width="1536" height="1024" fetchpriority="high"/>
         </a>
-        {speech && <button hidden data-cover-listen data-state="idle" class="quick-listen" type="button" aria-label="Hear the two voices together, one second">
+        {speech && <button hidden data-cover-listen data-state="idle" class="quick-listen" type="button">
           <span class="sound-control" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor">
             <path class="start-mix" d="M4 2 14 8 4 14Z"/><path class="stop-mix" d="M3 3h10v10H3z"/>
           </svg></span>
@@ -66,18 +81,42 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       </div>
       {interactive && <div hidden id="try" tabindex="-1">{trial==='speechlab' ? <SpeechLab compact/> : <Timing compact/>}</div>}
     </div>
-    <div class="feature-text">
-      <div class="cover-line"><span class="rubric">The cover story</span><span>{minutes(lead)} min read</span>{speech && <a href="/duplex/" class="dx-cover-link">Series guide →</a>}</div>
-      <h2 id="lead-title"><a href={notePath(lead)}>{lead.data.title.split(/(Full-Duplex)/).map(part=>part==='Full-Duplex'?<span class="keep-name">{part}</span>:part)}</a></h2>
-      {speech ? <p>You say “down” as the assistant says “up.” Swap roles and the microphone records the same sound. I trace that puzzle through <a href="/notes/full-duplex-speech/#what-gets-a-gradient">training</a>, <a href="/notes/full-duplex-speech/#does-the-decoder-read-speech-as-language">speech–text alignment</a>, <a href="/notes/full-duplex-speech/#where-a-fast-implementation-can-change-the-answer">inference</a> and <a href="/notes/full-duplex-speech/#deployment-ends-at-the-player">playback</a>.</p> : <p>{lead.data.description}</p>}
-      <div class="actions">
-        <a href={notePath(lead)} class="read">Read the story <span aria-hidden="true">→</span></a>
-        {interactive && <button hidden type="button" id="try-button" aria-expanded="false" aria-controls="try">
+    <div class="cover-caption">
+      <h2 id="lead-title"><a href={notePath(lead)}>{lead.data.title.split(/(Full-Duplex)/).map(x=>x==='Full-Duplex'?<span class="keep-name">{x}</span>:x)}</a></h2>
+      {interactive && <button hidden type="button" id="try-button" aria-expanded="false" aria-controls="try">
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 9v2m4-6v10m4-13v16m4-12v8m4-5v2"/></svg><span>Try the demo</span>
-        </button>}
-      </div>
+      </button>}
     </div>
-  </article>}
+    </div>}
+  </section>
+  <section class="selected" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Selected research</h2>
+      <div class="paths"><a href="#notebook">All {notes.length} notes</a><a href="#open-lab">Open lab</a></div>
+    </div>
+    <ul>
+      <li>
+        <h3><a href="/voice-agents/">Voice agent reliability</a></h3>
+        <p>A blind retry reached the right state in 82 of 112 solvable cases. My simulator caught 26 where the agent wrote before checking whether its first attempt had failed.</p>
+        <div class="paths"><a href="/voice-agents/#try-it">Try a timeout</a><a href={studyLinks.source}>Python</a></div>
+      </li>
+      <li>
+        <h3><a href="/duplex/">Full-duplex speech</a></h3>
+        <p>I swapped the user and loudspeaker roles in an offline mixer. A 10 ms delay in the playback reference cut paired accuracy from 89.6% to 1.0%.</p>
+        <div class="paths"><a href="/notes/full-duplex-speech/#mixture">Role swap</a><a href="/examples/duplex_lab.py">Training code</a></div>
+      </li>
+      <li>
+        <h3><a href="/fp8/">FP8 audio inference</a></h3>
+        <p>Doubling the KV cache capacity gave no speedup on short Voxtral inputs. On long clips, I traced a shorter wait to the number of requests that fit.</p>
+        <div class="paths"><a href={links.repo}>Manuscript</a><a href="/fp8/#evidence">Data</a></div>
+      </li>
+      <li>
+        <h3><a href="/rsi/">Recursive self-improvement</a></h3>
+        <p>Could a fixed rule explain an apparent gain? An editor I wrote after inspecting the task reproduced all 72 selected programs in a small sandbox.</p>
+        <div class="paths"><a href="/rsi/#notes">Six studies</a><a href="/rsi/#evidence">Checks</a></div>
+      </li>
+    </ul>
+  </section>
   <section class="notebook" id="notebook" aria-labelledby="notebook-heading">
     <div class="section-head">
       <h2 id="notebook-heading">From the notebook</h2>
@@ -96,8 +135,8 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       <button id="search-close" type="button" aria-label="Close and clear search">Close</button>
     </div>
     <p id="count" class="sr-only" aria-live="polite" aria-atomic="true"></p>
-    {lead && <div class="lead-result" hidden data-index={keywords(lead)+(speech?' full duplex speech assistant deployment optimization audio up down':'')} data-lead-topic={lead.data.topic}>
-      <a href={notePath(lead)}>{lead.data.title}</a><span>Cover story</span>
+    {lead && <div class="lead-result" data-index={keywords(lead)+(speech?' full duplex speech assistant deployment optimization audio up down':'')} data-lead-topic={lead.data.topic}>
+      <a href={notePath(lead)}>{lead.data.title}</a><span>Featured article</span>
     </div>}
     <div class="entries papers" role="group" aria-label="Papers and code" data-collection>
       {papers.map(p=>{
@@ -110,34 +149,28 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
         </article>
       })}
     </div>
-    <section class="rs-shelf" id="fp8" data-collection aria-labelledby="fp8-title">
-      <div class="section-head">
-        <h2 id="fp8-title"><a href="/fp8/">FP8 audio inference</a></h2>
-        <a class="lab-guide-link" href="/fp8/">Series guide and data <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="entries dx-index">
-        {audio.map(({note:p,number,label})=>
-          <article data-topic={p.data.topic} data-index={keywords(p)+' '+label}>
-            <div class="meta"><span>{number}</span><span>{label}</span></div>
-            <h3><a href={notePath(p)}>{p.data.title}</a></h3>
-            <span class="dx-time">{minutes(p)} min</span>
-          </article>)}
-      </div>
-    </section>
-    <section class="rs-shelf" id="duplex" data-collection aria-labelledby="duplex-title">
-      <div class="section-head">
-        <h2 id="duplex-title"><a href="/duplex/">Full-duplex speech</a></h2>
-        <a class="lab-guide-link" href="/duplex/">Series guide and data <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="entries dx-index">
-        {duplex.map(({note:p,number,label,finding})=>
-          <article data-topic={p.data.topic} data-index={keywords(p)+' '+label+' '+finding}>
-            <div class="meta"><span>{number}</span><span>{label}</span></div>
-            <h3><a href={notePath(p)}>{p.data.title}</a></h3>
-            <span class="dx-time">{minutes(p)} min</span>
-          </article>)}
-      </div>
-    </section>
+    {[
+      {slug:'voice-agents',name:'Voice agent reliability',rows:agents,subject:'Agents'},
+      {slug:'fp8',name:'FP8 audio inference',rows:audio,subject:'Inference'},
+      {slug:'duplex',name:'Full-duplex speech',rows:duplex,subject:'Speech'}
+    ].map(({slug,name,rows,subject})=>
+      <section class="rs-shelf" id={slug} data-collection aria-labelledby={slug+'-title'}>
+        <div class="section-head">
+          <h2 id={slug+'-title'}><a href={'/'+slug+'/'}>{name}</a></h2>
+          <a class="lab-guide-link" href={'/'+slug+'/#evidence'} aria-label={'Data and checks for '+name}>Data and checks <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="entries dx-index">
+          {rows.map(row=>{
+            const {note:p,number,label}=row;
+            return <article data-topic={p.data.topic} data-series-topic={subject} data-index={[keywords(p),name,label,'finding' in row ? row.finding:''].join(' ')}>
+              <div class="meta"><span>{number}</span><span>{label}</span></div>
+              <h3><a href={notePath(p)}>{p.data.title}</a></h3>
+              <span class="dx-time">{minutes(p)} min</span>
+            </article>
+          })}
+        </div>
+      </section>
+    )}
     <section class="rs-shelf" id="rsi" data-collection aria-labelledby="series-name">
       <div class="section-head">
         <h2 id="series-name"><a href="/rsi/">Recursive self-improvement</a></h2>
@@ -145,7 +178,7 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       </div>
       <div class="entries rs-index">
         {series.map(({note:p,number,label,finding})=>
-          <article data-topic={p.data.topic} data-index={keywords(p)+' '+label+' '+finding}>
+          <article data-topic={p.data.topic} data-index={keywords(p)+' recursive self improvement '+label+' '+finding}>
             <div class="meta"><span>{number}</span><span>{label}</span></div>
             <h3><a href={notePath(p)}>{p.data.title}</a></h3>
             <p>{finding}</p>
@@ -180,12 +213,12 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
     </section>
     <div class="empty-index" hidden><p>No notes match this search.</p><button type="button">Clear search and filters</button></div>
   </section>
-  <section class="bio-strip" aria-labelledby="author-name">
+  <section class="bio-strip" aria-labelledby="reach">
     <div>
-      <h2 id="author-name">About Jiaqi Guo</h2>
-      <p>I’ve worked on training speech models and aligning speech with text. I led streaming inference and deployment work for full-duplex voice assistants. My earlier research was in computer vision.</p>
+      <h2 id="reach">Get in touch</h2>
+      <p>I welcome research collaborations and engineering conversations about speech, inference and evaluation. My email is in my <a href={links.github}>GitHub bio</a>.</p>
     </div>
-    <div class="bio-links"><a href="/about/">Background and contact →</a><a href="/research/">Research and code →</a><a href={links.orcid}>ORCID ↗</a></div>
+    <div class="bio-links"><a href="/about/">Background</a><a href="/research/">Research and code</a><a href={links.orcid}>ORCID</a></div>
   </section>
   <script is:inline>
     (() => {
@@ -199,6 +232,7 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
           demo.querySelector('span').textContent=show?'Show illustration':'Try the demo';
           sim.hidden=!show;
           picture.hidden=show;
+
           (show?sim:demo).focus({preventScroll:true});
           const viewer=show?sim:picture;
           if(viewer.getBoundingClientRect().top<0) viewer.scrollIntoView({block:'start'});
@@ -213,16 +247,18 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       const fold=shelf.querySelectorAll('[data-collection]');
       const foldText=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
       const rows=Array.from(shelf.querySelectorAll('[data-index]'),el=>({
-        el,topic:el.dataset.topic || el.dataset.leadTopic,text:foldText(el.dataset.index),cover:el.classList.contains('lead-result')
+        el,topics:[el.dataset.topic || el.dataset.leadTopic,el.dataset.seriesTopic],text:foldText(el.dataset.index)
       }));
       let topic='All';
+      const reset=document.querySelectorAll('a[href="#notebook"]');
+      reset.forEach(link=>link.addEventListener('click',()=>{topic='All';toggle(false,false)}));
       function update() {
         const value=input.value.trim(), query=foldText(value);
         const terms=query.split(' ').filter(Boolean);
         buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===topic)));
         let matches=0;
         rows.forEach(row=>{
-          const visible=(!row.cover||!!value) && (topic==='All'||row.topic===topic) &&
+          const visible=(topic==='All'||row.topics.includes(topic)) &&
             (!value||(terms.length>0&&terms.every(t=>row.text.includes(t))));
           row.el.hidden=!visible;
           if(visible)matches++;
@@ -259,7 +295,7 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
         lab.focus({preventScroll:true});
         lab.scrollIntoView({block:'start'});
       }
-      document.querySelector('.front a[href="#open-lab"]')?.addEventListener('click',openLab);
+      document.querySelector('.selected a[href="#open-lab"]')?.addEventListener('click',openLab);
       window.addEventListener('hashchange',()=>{if(location.hash==='#open-lab')openLab()});
       update();
     })();

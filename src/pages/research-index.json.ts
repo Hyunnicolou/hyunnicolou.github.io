@@ -2,6 +2,7 @@ import type {APIRoute} from 'astro';
 import {visibleNotes,notePath,siteTitle,minutes} from '../lib/posts';
 import {chapters} from '../lib/duplex.mjs';
 import {parts} from '../lib/rsi';
+import {chapters as agents} from '../lib/voice-agents';
 import {chapters as fp8} from '../lib/fp8';
 
 // Reuse the visible archive and the editorial sequences. Do not export
@@ -11,7 +12,8 @@ export const GET:APIRoute=async ({site})=>{
   const topics=[
     {id:'duplex',title:'Full-duplex speech',chapters},
     {id:'rsi',title:'Recursive self-improvement',chapters:parts},
-    {id:'fp8',title:'FP8 audio inference',chapters:fp8}
+    {id:'fp8',title:'FP8 audio inference',chapters:fp8},
+    {id:'voice-agents',title:'Voice agent reliability',chapters:agents}
   ];
   const notes=(await visibleNotes()).filter(n=>!n.data.draft&&n.data.date);
   const index={

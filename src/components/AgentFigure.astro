@@ -1,0 +1,102 @@
+---
+import {results as data, fits, type VoiceChapter} from '../lib/voice-agents';
+import '../styles/voice-agents.css';
+
+interface Props { chapter:VoiceChapter|'overview' }
+const {chapter}=Astro.props;
+const panels = {
+  overview: ['What happened to the Friday booking?', 'Choose the result of a status check', ['Found','Absent','Unknown']],
+  timeout: ['Two ways to handle the same timeout', 'Compare the outcomes after a correction', ['Absent','Found','Unknown']],
+  playback: ['One late packet at 140 ms', 'Inspect the simulated output', ['Cancel only','Flush','Guard','Late reply']],
+  confirmation: ['How often was “done” right?', 'Change the scoring rule', ['True','Supported','Strict']],
+  lora: ['Two answers must be right', 'Choose a model and training seed', fits.map(x=>x[1])]
+} as const;
+const [heading,legend,choices]=panels[chapter];
+const branches:Record<string,string[]> = {
+  Found:['Update','The original request committed. Change that record to Saturday.','Friday and Saturday','The new record duplicates a booking that already exists.','Saturday'],
+  Absent:['Create','The original request was never applied. It is safe to create Saturday’s booking.','Saturday','The blind retry got lucky. It went out without a status check.','Saturday'],
+  Unknown:['Wait','The status check was inconclusive. Keep the record untouched and say the outcome is unknown.','Friday and Saturday','In this fixture the first write committed. The controller cannot see that yet.','Unchanged']
+};
+const markers=[
+  ['AAABB..A........','The queued frame and a late copy of the old answer both play.'],
+  ['AABB...A........','Clearing the queue removes one old frame. A late packet still gets through.'],
+  ['AABB............','The player clears the queue and rejects the old packet when it arrives.'],
+  ['AAB............B','A regression test moves the second reply frame to 300 ms. The old tail and both frame counts stay unchanged.']
+];
+const {timeoutBreakdown:t,ackBreakdown:a}=data.pilot;
+const cohorts=[
+  ['Timeout · committed', t.changedRequestedRecord, true, false, false],
+  ['Timeout · unresolved', t.unknownStatusChangedRecord, true, false, false],
+  ['Timeout · absent', t.noRecordToChange, false, false, false],
+  ['Ack · backchannel', a.backchannel, true, true, false],
+  ['Ack · correction', a.correction, true, true, true]
+] as const;
+const explain=[
+  'The new value was present in the store. Two of those changes followed a backchannel, when the user had asked for no change.',
+  'The trace had evidence for the claim under the scorer’s correlation rule. That rule tests the receipt separately from the user’s intent.',
+  'Only two acknowledged corrections passed the whole contract. No pair passed both cases.'
+];
+const short=['Edit','Cancel','Stop','Ack','Ask','Clarify'];
+const display=(x:number)=>x===0?'0 (tie)':(x>0?'+':'−')+Math.abs(x).toString();
+---
+<figure class:list={['va-figure',{'va-snapshot':chapter==='overview'}]} id={chapter==='overview'?'try-it':'experiment'} data-voice={chapter} aria-labelledby="va-heading">
+  <figcaption id="va-heading">{heading}</figcaption>
+  {chapter==='overview' && <p class="va-scenario">The tool timed out. The user says, “Make it Saturday instead.”</p>}
+  <fieldset class="va-choice" style={'--options:'+choices.length}>
+    <legend>{legend}</legend>
+    {choices.map((choice,i)=><>
+      <input type="radio" class="sr-only" name="va-choice" id={'va-'+i} aria-controls={'va-panel-'+i} checked={chapter==='playback'?i===1:i===0}/>
+      <label for={'va-'+i}>{choice}</label>
+    </>)}
+    {choices.map((choice,i)=>{
+      const branch=branches[choice];
+      const values=chapter==='confirmation'?cohorts.reduce((total,row)=>total+(row[i+2]?row[1]:0),0):0;
+      const run=chapter==='lora'?data.intent[fits[i][0]].final:null;
+      const sig=chapter==='playback'?markers[i][0]:'';
+      return <div class="va-state" data-state={i} id={'va-panel-'+i} role="group" aria-label={choice}>
+        {chapter==='overview' && <>
+          <div class="va-next"><span>Next action</span><strong>{branch[0]}</strong></div>
+          <p>{branch[1]}</p>
+        </>}
+        {chapter==='timeout' && <>
+          <div class="va-comparison">
+            <div><span>Check first</span><b>{branch[0]}</b><span>{branch[4]}</span><strong>Pass</strong></div>
+            <div><span>Retry immediately</span><b>Create</b><span>{branch[2]}</span><strong>Fail</strong></div>
+          </div>
+          <p>{branch[3]} {branch[1]}</p>
+        </>}
+        {chapter==='playback' && <>
+          <div class="va-signal" role="img" aria-label={'Sixteen 20 millisecond frames. Old frames start at '+Array.from(sig).flatMap((v,i)=>v==='A'?[i*20]:[]).join(', ')+' ms. Reply frames start at '+Array.from(sig).flatMap((v,i)=>v==='B'?[i*20]:[]).join(', ')+' ms.'}>
+            {Array.from(sig).map((v,k)=><span class={'sample-'+(v==='.'?'silent':v)} title={k*20+' ms'}>{v==='.'?'':v}</span>)}
+          </div>
+          <div class="va-scale" aria-hidden="true"><span>0</span><span>80</span><span>160</span><span>240</span><span>320 ms</span></div>
+          <div class="va-facts"><span>Last A ends <b>{(sig.lastIndexOf('A')+1)*20} ms</b></span><span>Last B ends <b>{(sig.lastIndexOf('B')+1)*20} ms</b></span></div>
+          <p>{markers[i][1]}</p>
+        </>}
+        {chapter==='confirmation' && <>
+          <div class="va-next"><span>{['Claim matches the store','Evidence supports the claim','All requirements met'][i]}</span><strong>{values}/16</strong></div>
+          <div class="va-cohorts">
+            {cohorts.map(row=><div><span>{row[0]}</span><div class="va-boxes" aria-hidden="true">{Array.from({length:row[1]},()=><i class:list={[{good:row[i+2]}]}></i>)}</div><b>{row[i+2]?row[1]:0}/{row[1]}</b></div>)}
+          </div>
+          <p>{explain[i]}</p>
+        </>}
+        {run && <>
+          <div class="va-facts"><span>Items <b>{run.correct}/48</b></span><span>Both correct <b>{run.pairHistogram[2]}/24</b></span><span>Ask − Ack <b>{display(run.choiceMargin)}</b></span></div>
+          <div class="va-pairs" aria-hidden="true">{run.pairHistogram.flatMap((n:number,v:number)=>Array.from({length:n},()=><span class={'pair-'+v}></span>))}</div>
+          <p>{run.pairHistogram[0]} pairs with neither right, {run.pairHistogram[1]} with one right, {run.pairHistogram[2]} with both right.</p>
+          <table class="va-matrix">
+            <caption>Gold intent by predicted intent, in items</caption>
+            <thead><tr><th scope="col">Gold</th>{short.map(x=><th scope="col">{x}</th>)}</tr></thead>
+            <tbody>{run.confusion.map((cells:number[],y:number)=><tr><th scope="row">{short[y]}</th>
+              {cells.map((n,x)=><td class:list={[{correct:x===y,risky:x<2&&y>=2&&n>0}]}>{n}</td>)}
+            </tr>)}</tbody>
+          </table>
+        </>}
+      </div>
+    })}
+  </fieldset>
+  {chapter==='overview' && <a class="va-further" href="/notes/voice-timeout/#experiment">Compare with a blind retry</a>}
+  {chapter==='playback' && <p class="va-foot">A is old audio. B marks the reply. Each cell spans 20 ms. The last view is an additional unit test.</p>}
+  {chapter==='lora' && <p class="va-foot">Edit means correction, Ack means backchannel and Ask means inquiry. The margin tracks the single item whose predicted intent changed. Orange cells count false write intents.</p>}
+  {chapter==='confirmation' && <p class="va-foot">One square per development case. Filled squares pass the selected check. The 16 cases form eight scripted pairs.</p>}
+</figure>

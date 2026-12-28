@@ -14,7 +14,7 @@ const notes = defineCollection({
     date: z.coerce.date().optional(),
     featured: z.boolean().default(false),
     cover: z.string().optional(),
-    dataFigure: z.enum(['voxtral','duplex','control','citations','speechlab','pairedEcho','rsi','duplexNote','fp8Note']).optional(),
+    dataFigure: z.enum(['voxtral','duplex','control','citations','speechlab','pairedEcho','rsi','duplexNote','fp8Note','agentNote']).optional(),
     order: z.number().default(100)
   }).refine(d => d.draft || d.date, { message: 'Add a publication date before setting draft to false.' })
 });

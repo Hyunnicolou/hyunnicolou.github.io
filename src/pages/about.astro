@@ -2,23 +2,30 @@
 import Journal from '../layouts/Journal.astro';
 import links from '../data/links.json';
 ---
-<Journal title="About Jiaqi Guo" active="About" summary="Jiaqi Guo (Geo), an AI engineer who works on real-time speech, multimodal models and evidence-grounded research agents.">
+<Journal title="About Jiaqi Guo" active="About" summary="Jiaqi Guo (Geo) builds speech systems. Read about his work in streaming inference, speech model training and evaluation, or get in touch.">
   <article class="reader about">
-    <header><div class="rubric">About the author</div><h1>Jiaqi Guo <em>(Geo)</em></h1></header>
+    <header>
+      <div class="rubric">About the author</div>
+      <h1 id="jiaqi-guo">Jiaqi Guo <em>(Geo)</em></h1>
+    </header>
     <div class="prose">
-      <p class="standfirst">I’m an AI engineer. I build systems that can listen while they speak, and I study what happens when multimodal models meet real workloads.</p>
-      <p>I started out in computer vision. Could a model learn to recognize new species without losing the details that distinguish the ones it already knew? That led to my first-author <a href={links.doi}>paper on fine-grained class-incremental learning</a>.</p>
-      <p>With speech, I could hear what a slow model felt like. I worked on training data, speech-text alignment and supervised fine-tuning, then led streaming inference and deployment work for full-duplex voice interaction. I’ve adapted multimodal models to vLLM and worked with PyTorch, LoRA, DeepSpeed and GPU inference. In <a href="/notes/full-duplex-speech/">a hands-on account of that work</a>, I use public audio to show how those choices affect what a voice assistant hears. My <a href="/duplex/">seven notes on full-duplex speech</a> follow a reply from its training targets to its last playable sample.</p>
-      <p>In <a href="/fp8/">my work on FP8 audio inference</a>, I study when a smaller cache footprint actually saves someone time. I also track how often two systems with the same <a href="/notes/fp8-calibration/">word error rate</a> disagree about what was said.</p>
-      <p>I build tools for investigating documents. I’m particularly interested in whether a reader can follow an answer back to a passage that supports it, and what a system does when that passage is missing.</p>
-      <p>My <a href="/rsi/">research on recursive self-improvement</a> grew out of a training result. I could get a model to write more usable visual puzzles. I couldn’t show that its student learned more than one taught by the original model.</p>
-      <p>In the <a href="/research/#open-lab">open lab</a>, I let language models propose changes to experiments. I keep a record of what each model predicted before the test, including <a href="/notes/detecting-playback-delay-jumps/">a proposed fix that lost more cases than it saved</a>.</p>
+      <p class="standfirst">I’m an AI engineer. I work on voice assistants that can listen while they speak, and on the inference systems that make that possible.</p>
+      <div class="mini-actions"><a href="/research/">Selected work</a><a href="/jiaqi-guo-research.pdf">Profile PDF</a><a href="#contact">Contact</a></div>
+      <h2>From a training target to a loudspeaker</h2>
+      <p>In a voice system, I can stop a model from generating and still leave someone listening to an answer they interrupted. I like problems like this because I can follow one mistake from the model to the last sample in the playback queue.</p>
+      <p>I worked on training data, cross-modal alignment and supervised fine-tuning for speech models. I then led streaming inference and service deployment for full-duplex interaction, including adapting a multimodal model to vLLM. I’ve used PyTorch, LoRA and DeepSpeed to train and evaluate models.</p>
+      <p>For my <a href="/duplex/">full-duplex series</a>, I built <a href="/notes/full-duplex-speech/#mixture">an offline experiment</a> with public recordings. My <a href="/voice-agents/">voice agent benchmark</a> takes a different route. A mock tool and a simulated player let me ask whether a system that says “done” actually had enough evidence to act.</p>
+      <h2>How I evaluate a result</h2>
+      <p>In <a href="/fp8/">my work on FP8 audio inference</a>, I asked whether smaller keys and values help requests start sooner. In a separate test, I followed <a href="/notes/fp8-calibration/">77 changed transcripts</a> that left a corpus score unchanged.</p>
+      <p>My <a href="/rsi/">recursive self-improvement studies</a> began with a teacher that generated more usable puzzles. Its student improved over the base model. A student of the original teacher did just as well. That comparison made me more interested in the controls than the headline score.</p>
+      <p>I also build research tools that retrieve and rerank documents. In the <a href="/research/#open-lab">open lab</a>, I use AI to propose changes to experiments and help review the work. I publish the original prediction alongside the outcome, including <a href="/notes/detecting-playback-delay-jumps/">a proposed fix that lost more cases than it saved</a>.</p>
       <h2>Background</h2>
-      <p>I earned a Master of Information Technology with a focus on AI at UNSW Sydney and a bachelor’s degree in electronic information engineering at South-Central Minzu University.</p>
-      <p>My capstone team won the Outstanding Project Idea Award at Coding Fest 2024 for SpotFinder. I’ve also led teams working on multi-task time series and renewable energy forecasting.</p>
-      <h2>Get in touch</h2>
-      <p>If you work on speech interaction, inference or model evaluation, I’d love to hear about a measurement that changed how you built your system. You can find my public contact details on <a href={links.github}>GitHub</a>.</p>
-      <div class="mini-actions"><a href="/research/">Selected work</a><a href={links.orcid}>ORCID ↗</a><a href="/jiaqi-guo-research.pdf">One-page PDF</a></div>
+      <p>My first research question came from computer vision. Could a model learn to recognize a new bird species and still remember what distinguished the others? Our <a href={links.doi}>2021 paper in <em>Electronics</em></a>, which I led as first author, explored this problem in fine-grained class-incremental learning.</p>
+      <p>I earned a Master of Information Technology with a focus on AI at UNSW Sydney and a bachelor’s degree in electronic information engineering at South-Central Minzu University. My capstone team won the Outstanding Project Idea Award at Coding Fest 2024 for SpotFinder.</p>
+      <h2 id="contact">Get in touch</h2>
+      <p>For research collaborations or engineering roles, <a href={links.github}>my email is in my GitHub bio</a>. I’m especially interested in speech interaction, efficient multimodal inference and agent evaluation.</p>
+      <p>To report a reproducible error, <a href="https://github.com/Hyunnicolou/hyunnicolou.github.io/issues/new">open a public issue</a> with the note and a minimal example. Please keep private data out of the example.</p>
+      <div class="mini-actions"><a href="/research/">Selected work</a><a href={links.orcid}>ORCID</a><a href="/jiaqi-guo-research.pdf">Profile PDF</a><a href="/rss.xml">RSS</a></div>
     </div>
   </article>
 </Journal>

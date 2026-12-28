@@ -60,7 +60,7 @@ const pos=(value:number)=>Math.max(0.4, value * 70);
     <div><span>Model input · RMS</span><span>1 second</span></div>
   </div>
   <div class="listen" hidden>
-    <button type="button" data-audition data-state="idle" aria-label="Listen to the model input">
+    <button type="button" data-audition data-state="idle" aria-label="Listen to input from this trial">
       <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path class="play" d="M3 1.4v13.2L14 8Z"/><path class="halt" d="M3 3h10v10H3z"/>
       </svg><span>Listen to input</span>
@@ -101,13 +101,11 @@ const pos=(value:number)=>Math.max(0.4, value * 70);
         const title=preview && active ? (mode==='loading'?'Loading…':'Stop') :
           preview && mode==='error' ? 'Retry audio' : 'Hear the mix';
         cover.querySelector<HTMLElement>('[data-listen-label]')!.textContent=title;
-        cover.setAttribute('aria-label',preview && active ? 'Stop playback' :
-          preview && mode==='error' ? 'Audio unavailable. Try again' : 'Hear the two voices together, one second');
       }
       if(preview && mode!=='idle') return;
       play.dataset.state=mode;
       set('[data-audition] span',active?'Stop':'Listen to input');
-      play.setAttribute('aria-label',active?'Stop playback':'Listen to the model input');
+      play.setAttribute('aria-label',active?'Stop playback':'Listen to input from this trial');
       set('[data-audio-note]',mode==='error'?'Audio unavailable. Try again.':
         mode==='loading'?'Loading…':mode==='playing'?'Playing model input':'One second of speech');
     }

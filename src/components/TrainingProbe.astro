@@ -51,7 +51,7 @@ const panes = seeds.map(seed=>groups.map(([name,runs])=>{
     {panes.map((rows,i)=>
       <div id={'fits-'+seeds[i]} class="plot" data-fit-seed={seeds[i]}>
         {rows.map(r=><section data-objective={r.name}>
-          <h4>{r.name}</h4>
+          <h3>{r.name}</h3>
           <svg viewBox="0 0 220 96" role="img" aria-label={r.name+' validation copy accuracy. First maximum at epoch '+r.epoch+', '+r.correct+' of '+valid+'.'}>
             <path d="M8 6H212M8 46H212M8 86H212" stroke="var(--rule)" fill="none"/>
             <line x1={r.x} y1={r.y} x2={r.x} y2="86" stroke="var(--orange)" stroke-dasharray="3 3"/>
@@ -80,7 +80,7 @@ const panes = seeds.map(seed=>groups.map(([name,runs])=>{
   input:focus-visible+label{outline:2px solid var(--blue);outline-offset:3px}
   .plot{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(11px,3vw,25px);margin:21px 0 16px}
   #fit-11:checked~#fits-11,#fit-29:checked~#fits-29,#fit-47:checked~#fits-47{display:grid}
-  h4{font:500 17px/1.2 var(--sans);margin:0 0 8px}
+  h3{font:500 17px/1.2 var(--sans);margin:0 0 8px}
   svg{width:100%;height:auto;display:block;overflow:visible}
   .peak,.pair>div{display:flex;align-items:baseline;justify-content:space-between}
   .peak{color:var(--orange);font-size:14px}
@@ -92,7 +92,7 @@ const panes = seeds.map(seed=>groups.map(([name,runs])=>{
   @media(max-width:620px){
     .plot{grid-template-columns:1fr;gap:15px;margin:17px 0}
     section{border-top:1px solid var(--rule);padding-top:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(10px,5vw,24px)}
-    h4{grid-column:1/-1;margin-bottom:5px;font-size:16px}
+    h3{grid-column:1/-1;margin-bottom:5px;font-size:16px}
     svg{align-self:center}
     .peak{grid-column:1;grid-row:3;font-size:13px}
     .pair{grid-column:2;grid-row:2/4;align-self:center;margin:0;border:0;padding:0}

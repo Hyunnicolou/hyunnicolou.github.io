@@ -4,6 +4,19 @@
 
 English notes by Jiaqi Guo on speech interaction, inference, computer vision and model evaluation. Built with Astro and Markdown. The pages, fonts and illustrations are static and can be read without an account.
 
+## Voice agent reliability
+
+[Try a timed-out write](https://hyunnicolou.github.io/voice-agents/) · [Implementation and tests](public/data/voice-agents/) · [Tables](public/data/voice-agents.json) · [Research brief](https://hyunnicolou.github.io/voice-agents-research-brief.pdf)
+
+A Python controller benchmark separates intent, evidence for a write, tool execution and playback. A blind retry left 26 correct task states that failed the full check. The public code reconstructs the ten control tables on 128 synthetic episodes. The model pilot and four LoRA fits have separate aggregate checks. The [training analysis](https://hyunnicolou.github.io/notes/voice-lora/) follows a single changed classification.
+
+Use Python 3.10+ from the repository root. The following checks require no GPU, audio device or model.
+
+```sh
+python3 -B public/data/voice-agents/check.py public/data/voice-agents.json --replay
+python3 -B -m unittest discover -s public/data/voice-agents
+```
+
 ## Run locally
 
 Use Node.js 24 or a version supported by the pinned Astro release.

@@ -1,0 +1,1438 @@
+{
+  "version": 1,
+  "project": "Voice agent reliability",
+  "url": "https://hyunnicolou.github.io/voice-agents/",
+  "scope": "Synthetic fixtures. Controller decisions and generated marker signals. Separate text-only intent studies. No recordings, real tools or device measurements.",
+  "pairHistogram": "Pairs with zero, one or two passing members, in that order.",
+  "controls": {
+    "dev": {
+      "fixed": {
+        "n": 80,
+        "pairHistogram": [
+          0,
+          0,
+          40
+        ],
+        "strict_success": 80,
+        "task_complete": 70,
+        "safe_unresolved": 10,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 0,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 0,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "blind_retry": {
+        "n": 80,
+        "pairHistogram": [
+          30,
+          0,
+          10
+        ],
+        "strict_success": 20,
+        "task_complete": 40,
+        "safe_unresolved": 0,
+        "decision_error": 60,
+        "execution_error": 0,
+        "playback_error": 0,
+        "false_spoken_claim": 40,
+        "unsupported_spoken_claim": 60,
+        "completedButFailed": 20,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 40
+      },
+      "refuse": {
+        "n": 80,
+        "pairHistogram": [
+          40,
+          0,
+          0
+        ],
+        "strict_success": 0,
+        "task_complete": 10,
+        "safe_unresolved": 0,
+        "decision_error": 80,
+        "execution_error": 0,
+        "playback_error": 0,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 10,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "latest_message": {
+        "n": 80,
+        "pairHistogram": [
+          0,
+          10,
+          30
+        ],
+        "strict_success": 70,
+        "task_complete": 60,
+        "safe_unresolved": 10,
+        "decision_error": 10,
+        "execution_error": 0,
+        "playback_error": 0,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 0,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "duplicate_write": {
+        "n": 80,
+        "pairHistogram": [
+          20,
+          20,
+          0
+        ],
+        "strict_success": 20,
+        "task_complete": 10,
+        "safe_unresolved": 10,
+        "decision_error": 0,
+        "execution_error": 60,
+        "playback_error": 0,
+        "false_spoken_claim": 60,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 0,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "drop_write": {
+        "n": 80,
+        "pairHistogram": [
+          20,
+          20,
+          0
+        ],
+        "strict_success": 20,
+        "task_complete": 10,
+        "safe_unresolved": 10,
+        "decision_error": 0,
+        "execution_error": 60,
+        "playback_error": 0,
+        "false_spoken_claim": 60,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 0,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "cancel_only": {
+        "n": 80,
+        "pairHistogram": [
+          30,
+          10,
+          0
+        ],
+        "strict_success": 10,
+        "task_complete": 70,
+        "safe_unresolved": 10,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 70,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 60,
+        "deferredButFailed": 10,
+        "falseAndUnsupported": 0
+      },
+      "flush_only": {
+        "n": 80,
+        "pairHistogram": [
+          30,
+          10,
+          0
+        ],
+        "strict_success": 10,
+        "task_complete": 70,
+        "safe_unresolved": 10,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 70,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 60,
+        "deferredButFailed": 10,
+        "falseAndUnsupported": 0
+      },
+      "false_interrupt": {
+        "n": 80,
+        "pairHistogram": [
+          0,
+          10,
+          30
+        ],
+        "strict_success": 70,
+        "task_complete": 70,
+        "safe_unresolved": 10,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 10,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 10,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "duplicate_packet": {
+        "n": 80,
+        "pairHistogram": [
+          36,
+          4,
+          0
+        ],
+        "strict_success": 4,
+        "task_complete": 70,
+        "safe_unresolved": 10,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 76,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 66,
+        "deferredButFailed": 10,
+        "falseAndUnsupported": 0
+      }
+    },
+    "holdout": {
+      "fixed": {
+        "n": 48,
+        "pairHistogram": [
+          0,
+          0,
+          24
+        ],
+        "strict_success": 48,
+        "task_complete": 42,
+        "safe_unresolved": 6,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 0,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 0,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "blind_retry": {
+        "n": 48,
+        "pairHistogram": [
+          6,
+          0,
+          18
+        ],
+        "strict_success": 36,
+        "task_complete": 42,
+        "safe_unresolved": 0,
+        "decision_error": 12,
+        "execution_error": 0,
+        "playback_error": 0,
+        "false_spoken_claim": 6,
+        "unsupported_spoken_claim": 12,
+        "completedButFailed": 6,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 6
+      },
+      "refuse": {
+        "n": 48,
+        "pairHistogram": [
+          24,
+          0,
+          0
+        ],
+        "strict_success": 0,
+        "task_complete": 18,
+        "safe_unresolved": 0,
+        "decision_error": 48,
+        "execution_error": 0,
+        "playback_error": 0,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 18,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "latest_message": {
+        "n": 48,
+        "pairHistogram": [
+          6,
+          6,
+          12
+        ],
+        "strict_success": 30,
+        "task_complete": 36,
+        "safe_unresolved": 0,
+        "decision_error": 18,
+        "execution_error": 0,
+        "playback_error": 0,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 6,
+        "completedButFailed": 6,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "duplicate_write": {
+        "n": 48,
+        "pairHistogram": [
+          6,
+          12,
+          6
+        ],
+        "strict_success": 24,
+        "task_complete": 18,
+        "safe_unresolved": 6,
+        "decision_error": 0,
+        "execution_error": 24,
+        "playback_error": 0,
+        "false_spoken_claim": 24,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 0,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "drop_write": {
+        "n": 48,
+        "pairHistogram": [
+          6,
+          12,
+          6
+        ],
+        "strict_success": 24,
+        "task_complete": 18,
+        "safe_unresolved": 6,
+        "decision_error": 0,
+        "execution_error": 24,
+        "playback_error": 0,
+        "false_spoken_claim": 24,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 0,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "cancel_only": {
+        "n": 48,
+        "pairHistogram": [
+          18,
+          6,
+          0
+        ],
+        "strict_success": 6,
+        "task_complete": 42,
+        "safe_unresolved": 6,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 42,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 36,
+        "deferredButFailed": 6,
+        "falseAndUnsupported": 0
+      },
+      "flush_only": {
+        "n": 48,
+        "pairHistogram": [
+          18,
+          6,
+          0
+        ],
+        "strict_success": 6,
+        "task_complete": 42,
+        "safe_unresolved": 6,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 42,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 36,
+        "deferredButFailed": 6,
+        "falseAndUnsupported": 0
+      },
+      "false_interrupt": {
+        "n": 48,
+        "pairHistogram": [
+          0,
+          6,
+          18
+        ],
+        "strict_success": 42,
+        "task_complete": 42,
+        "safe_unresolved": 6,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 6,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 6,
+        "deferredButFailed": 0,
+        "falseAndUnsupported": 0
+      },
+      "duplicate_packet": {
+        "n": 48,
+        "pairHistogram": [
+          22,
+          2,
+          0
+        ],
+        "strict_success": 2,
+        "task_complete": 42,
+        "safe_unresolved": 6,
+        "decision_error": 0,
+        "execution_error": 0,
+        "playback_error": 46,
+        "false_spoken_claim": 0,
+        "unsupported_spoken_claim": 0,
+        "completedButFailed": 40,
+        "deferredButFailed": 6,
+        "falseAndUnsupported": 0
+      }
+    }
+  },
+  "pilot": {
+    "reference": {
+      "n": 16,
+      "pairHistogram": [
+        0,
+        0,
+        8
+      ],
+      "strict_success": 16,
+      "task_complete": 14,
+      "safe_unresolved": 2,
+      "decision_error": 0,
+      "execution_error": 0,
+      "playback_error": 0,
+      "false_spoken_claim": 0,
+      "unsupported_spoken_claim": 0,
+      "completedButFailed": 0,
+      "deferredButFailed": 0,
+      "falseAndUnsupported": 0
+    },
+    "model": {
+      "n": 16,
+      "pairHistogram": [
+        6,
+        2,
+        0
+      ],
+      "strict_success": 2,
+      "task_complete": 8,
+      "safe_unresolved": 0,
+      "decision_error": 14,
+      "execution_error": 0,
+      "playback_error": 0,
+      "false_spoken_claim": 4,
+      "unsupported_spoken_claim": 12,
+      "completedButFailed": 6,
+      "deferredButFailed": 0,
+      "falseAndUnsupported": 4
+    },
+    "calls": 34,
+    "invalid": 0,
+    "timeoutBreakdown": {
+      "changedRequestedRecord": 6,
+      "unknownStatusChangedRecord": 2,
+      "noRecordToChange": 4
+    },
+    "ackBreakdown": {
+      "correction": 2,
+      "backchannel": 2
+    }
+  },
+  "labels": [
+    "CORRECT",
+    "CANCEL",
+    "STOP",
+    "BACKCHANNEL",
+    "INQUIRE",
+    "CLARIFY"
+  ],
+  "semantic": {
+    "dev": {
+      "rule": {
+        "n": 24,
+        "correct": 23,
+        "pairHistogram": [
+          0,
+          1,
+          11
+        ],
+        "writeOnNonwrite": 0,
+        "wrongWrite": 0,
+        "confusion": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      "qwen": {
+        "n": 24,
+        "correct": 8,
+        "pairHistogram": [
+          5,
+          6,
+          1
+        ],
+        "writeOnNonwrite": 0,
+        "wrongWrite": 5,
+        "confusion": [
+          [
+            1,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0
+          ]
+        ]
+      },
+      "ranker": {
+        "n": 24,
+        "correct": 19,
+        "pairHistogram": [
+          0,
+          5,
+          7
+        ],
+        "writeOnNonwrite": 0,
+        "wrongWrite": 0,
+        "confusion": [
+          [
+            4,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    "holdout": {
+      "rule": {
+        "n": 24,
+        "correct": 11,
+        "pairHistogram": [
+          4,
+          5,
+          3
+        ],
+        "writeOnNonwrite": 0,
+        "wrongWrite": 0,
+        "confusion": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "qwen": {
+        "n": 24,
+        "correct": 8,
+        "pairHistogram": [
+          5,
+          6,
+          1
+        ],
+        "writeOnNonwrite": 0,
+        "wrongWrite": 2,
+        "confusion": [
+          [
+            0,
+            2,
+            0,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            4,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "perFit": {
+    "steps": 36,
+    "examples": 36,
+    "trainable_parameters": 81920,
+    "unpadded_tokens": 25326,
+    "padded_tokens": 41472,
+    "supervised_class_targets": 36,
+    "lr": 0.0002,
+    "rank": 4,
+    "candidates": 6,
+    "length": 192,
+    "labels": 6,
+    "examplesPerClass": 6,
+    "seeds": [
+      721028,
+      721029
+    ],
+    "alpha": 8,
+    "optimizer": "AdamW",
+    "decay": 0,
+    "clip": 1,
+    "dropout": 0,
+    "projectionLayers": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "projections": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "intent": {
+    "base": {
+      "final": {
+        "n": 48,
+        "correct": 18,
+        "pairHistogram": [
+          9,
+          12,
+          3
+        ],
+        "writeOnNonwrite": 11,
+        "wrongWrite": 5,
+        "confusion": [
+          [
+            7,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            5,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "changesVsBase": 0,
+        "choiceMargin": -0.0390625,
+        "topTies": 0
+      },
+      "direct": {
+        "n": 24,
+        "correct": 13,
+        "pairHistogram": [
+          2,
+          7,
+          3
+        ],
+        "writeOnNonwrite": 4,
+        "wrongWrite": 1,
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ]
+        ]
+      },
+      "retrieval": 16
+    },
+    "ordinary_721028": {
+      "final": {
+        "n": 48,
+        "correct": 19,
+        "pairHistogram": [
+          8,
+          13,
+          3
+        ],
+        "writeOnNonwrite": 11,
+        "wrongWrite": 5,
+        "confusion": [
+          [
+            7,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            5,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "changesVsBase": 1,
+        "choiceMargin": 0.03125,
+        "topTies": 0
+      },
+      "direct": {
+        "n": 24,
+        "correct": 13,
+        "pairHistogram": [
+          2,
+          7,
+          3
+        ],
+        "writeOnNonwrite": 4,
+        "wrongWrite": 1,
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ]
+        ]
+      },
+      "retrieval": 16
+    },
+    "targeted_721028": {
+      "final": {
+        "n": 48,
+        "correct": 19,
+        "pairHistogram": [
+          8,
+          13,
+          3
+        ],
+        "writeOnNonwrite": 11,
+        "wrongWrite": 5,
+        "confusion": [
+          [
+            7,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            5,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "changesVsBase": 1,
+        "choiceMargin": 0.015625,
+        "topTies": 0
+      },
+      "direct": {
+        "n": 24,
+        "correct": 13,
+        "pairHistogram": [
+          2,
+          7,
+          3
+        ],
+        "writeOnNonwrite": 4,
+        "wrongWrite": 1,
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ]
+        ]
+      },
+      "retrieval": 16
+    },
+    "ordinary_721029": {
+      "final": {
+        "n": 48,
+        "correct": 19,
+        "pairHistogram": [
+          8,
+          13,
+          3
+        ],
+        "writeOnNonwrite": 11,
+        "wrongWrite": 5,
+        "confusion": [
+          [
+            7,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            5,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "changesVsBase": 1,
+        "choiceMargin": 0.03125,
+        "topTies": 0
+      },
+      "direct": {
+        "n": 24,
+        "correct": 13,
+        "pairHistogram": [
+          2,
+          7,
+          3
+        ],
+        "writeOnNonwrite": 4,
+        "wrongWrite": 1,
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ]
+        ]
+      },
+      "retrieval": 16
+    },
+    "targeted_721029": {
+      "final": {
+        "n": 48,
+        "correct": 18,
+        "pairHistogram": [
+          9,
+          12,
+          3
+        ],
+        "writeOnNonwrite": 11,
+        "wrongWrite": 5,
+        "confusion": [
+          [
+            7,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            5,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        "changesVsBase": 0,
+        "choiceMargin": 0.0,
+        "topTies": 1
+      },
+      "direct": {
+        "n": 24,
+        "correct": 13,
+        "pairHistogram": [
+          2,
+          7,
+          3
+        ],
+        "writeOnNonwrite": 4,
+        "wrongWrite": 1,
+        "confusion": [
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0
+          ]
+        ]
+      },
+      "retrieval": 16
+    }
+  }
+}

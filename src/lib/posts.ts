@@ -13,4 +13,4 @@ export async function visibleNotes(){
       || a.data.order - b.data.order || a.id.localeCompare(b.id));
 }
 export const siteTitle = 'Geo’s Research Notes';
-export const siteSummary = 'I’m Jiaqi Guo, an AI engineer working on full-duplex speech, multimodal inference and model evaluation. These are my research notes.';
+export const siteSummary = 'Jiaqi Guo’s research and engineering portfolio. Full-duplex speech, voice agent reliability, FP8 audio inference and model evaluation, with code and experiments.';

@@ -1,4 +1,6 @@
 ---
+import AgentFigure from '../../components/AgentFigure.astro';
+import {chapters as agentChapters,voiceOrder,studyLinks} from '../../lib/voice-agents';
 import Journal from '../../layouts/Journal.astro';
 import Timing from '../../components/Timing.astro';
 import SpeechLab from '../../components/SpeechLab.astro';
@@ -25,6 +27,8 @@ export async function getStaticPaths(){
   }
   const order=duplexOrder(notes);
   const nextInSeries=new Map(order.map((p,i)=>[p.id,order[i+1]?.note??main]));
+  const reliability=voiceOrder(notes);
+  reliability.forEach((p,i)=>nextInSeries.set(p.id,reliability[i+1]?.note??notes.find(n=>n.id==='voice-interruptions')));
   const audio=fp8Order(notes);
   const earlier=notes.find(n=>n.id==='fp8-voxtral');
   audio.forEach((p,i)=>nextInSeries.set(p.id,audio[i+1]?.note??earlier));
@@ -35,6 +39,8 @@ interface Props {post: Note;next?: Note}
 const {post,next}=Astro.props;
 const d=post.data;
 const figure=d.dataFigure;
+const agent=agentChapters.find(p=>p.id===post.id);
+if(!!agent!==(figure==='agentNote'))throw Error('Unexpected agent chapter '+post.id);
 const chapter=series.find(p=>p.id===post.id);
 const audio=fpChapters.find(p=>p.id===post.id);
 if(!!audio!==(figure==='fp8Note'))throw Error('Unexpected FP8 chapter '+post.id);
@@ -49,10 +55,10 @@ if(intro.length!==(figure==='speechlab'?2:1))throw new Error('Unexpected trainin
 const followUp=parts[1]?.split(/<!--\s*replay\s*-->/) ?? [];
 if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Error('Unexpected replay in '+post.id);
 ---
-<Journal title={d.title} active={audio||post.id==='fp8-voxtral'?"FP8":voice?"Duplex":chapter?"RSI":"Writing"} summary={d.description} article date={d.date}>
+<Journal title={d.title} active={agent?"Agents":audio||post.id==='fp8-voxtral'?"FP8":voice?"Duplex":chapter?"RSI":"Writing"} summary={d.description} article date={d.date}>
   <article class="reader">
     <header>
-      <div class="rubric">{audio ? <a class="rs-back" href="/fp8/">FP8 · {audio.number} / {String(fpChapters.length).padStart(2,'0')} · {audio.label}</a> : voice ? <a class="rs-back" href="/duplex/">Duplex · {voice.number} / {String(chapters.length).padStart(2,'0')} · {voice.label}</a> : chapter ? <a class="rs-back" href="/rsi/">RSI · {chapter.number} / {String(series.length).padStart(2,'0')} · {chapter.label}</a> : d.topic}</div>
+      <div class="rubric">{agent ? <a class="rs-back" href="/voice-agents/">Voice agent reliability · {agent.number} / 04 · {agent.label}</a> : audio ? <a class="rs-back" href="/fp8/">FP8 · {audio.number} / {String(fpChapters.length).padStart(2,'0')} · {audio.label}</a> : voice ? <a class="rs-back" href="/duplex/">Duplex · {voice.number} / {String(chapters.length).padStart(2,'0')} · {voice.label}</a> : chapter ? <a class="rs-back" href="/rsi/">RSI · {chapter.number} / {String(series.length).padStart(2,'0')} · {chapter.label}</a> : d.topic}</div>
       <h1>{d.title}</h1>
       <div class="byline"><a href="/about/">{d.author}</a>{d.date && <time datetime={d.date.toISOString()}>{humanDate(d.date)}</time>}<span>{minutes(post)} min read</span></div>
     </header>
@@ -64,6 +70,7 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       {figure==='speechlab' && <SpeechLab />}
       {figure==='pairedEcho' && post.id==='same-energy-different-echo' && <PairedEcho />}
       {figure==='voxtral' && <Throughput />}
+      {agent && <AgentFigure chapter={agent.key}/>}
       {audio && <Fp8Figure chapter={audio.key}/>}
       {voice && <DuplexFigure chapter={voice.key}/>}
       {figure==='rsi' && <RsiFigure id={post.id}/>}
@@ -76,6 +83,16 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
     {post.id==='fp8-voxtral' && <div class="rs-sources">
       <a href="/fp8/">Nine notes on FP8 audio inference →</a>
       <a href="/notes/fp8-capacity/">What happened when I gave BF16 twice the memory</a>
+    </div>}
+    {agent && <div class="rs-sources">
+      <a href="/voice-agents/#notes">All four notes</a>
+      <a href={studyLinks.source}>Python source</a>
+      <a href={studyLinks.data}>Tables (JSON)</a>
+      <a href="/voice-agents/#evidence">Run the checks</a>
+      <a href={studyLinks.pdf}>Brief (PDF)</a>
+    </div>}
+    {['voice-interruptions','duplex-cut'].includes(post.id) && <div class="rs-sources">
+      <a href="/voice-agents/">Follow an interruption through a tool call and playback</a>
     </div>}
     {audio && <div class="rs-sources">
       <a href="/fp8/#notes">All nine notes</a>

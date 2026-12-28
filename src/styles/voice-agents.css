@@ -1,0 +1,112 @@
+/* All figures are server-rendered. Native radio groups work offline and without JS. */
+.va-figure {font:15px/1.45 var(--sans);color:var(--text);background:var(--wash);border-radius:8px;
+  padding:25px 28px;margin:34px 0;scroll-margin-top:22px;font-variant-numeric:tabular-nums;min-width:0}
+.va-figure figcaption{font:400 30px/1.15 var(--display);color:var(--ink);letter-spacing:-.018em;text-wrap:pretty}
+.va-choice{margin:16px 0 0;padding:0;min-width:0;border:none;display:grid;align-items:stretch;
+  grid-template-columns:repeat(var(--options),minmax(0,1fr));gap:5px}
+.va-choice legend{font:14px/1.35 var(--sans);padding:0 0 10px;color:var(--muted)}
+.va-choice label{display:flex;align-items:center;justify-content:center;grid-row:1;cursor:pointer;
+  font:500 14px/1.28 var(--sans);text-align:center;background:var(--paper);color:var(--ink);
+  border:1px solid #b9c5d9;border-radius:5px;min-height:42px;padding:6px 4px;text-wrap:balance}
+.va-choice label:hover{border-color:var(--blue)}
+.va-choice input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
+.va-choice input:checked+label{color:white;background:var(--blue);border-color:var(--blue)}
+.va-state{display:none;grid-column:1/-1}
+.va-choice input:nth-of-type(1):checked ~ [data-state="0"],
+.va-choice input:nth-of-type(2):checked ~ [data-state="1"],
+.va-choice input:nth-of-type(3):checked ~ [data-state="2"],
+.va-choice input:nth-of-type(4):checked ~ [data-state="3"],
+.va-choice input:nth-of-type(5):checked ~ [data-state="4"]{display:block}
+.va-figure .va-state p,.va-figure p.va-scenario{font:16px/1.48 var(--serif);margin:14px 0 0;letter-spacing:0}
+.va-figure p.va-foot{border-top:1px solid var(--rule);margin:16px 0 0;padding-top:13px;font:14px/1.48 var(--sans);color:var(--muted)}
+.va-snapshot{margin:0;padding:24px}
+.va-snapshot figcaption{font-size:27px}
+.va-snapshot .va-choice{margin-top:15px}
+.va-next,.va-facts,.va-scale{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.va-next{margin:14px 0 6px}
+.va-next strong,.va-facts b{font:400 26px/1.24 var(--serif);color:var(--blue);letter-spacing:-.025em}
+.va-further{display:inline-flex;padding:15px 0 0;font-size:14px;font-weight:500}
+.va-comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.va-comparison>div{display:grid;grid-template-rows:auto auto 1fr auto;gap:4px;align-items:start}
+.va-comparison b{font:400 26px/1.35 var(--serif);color:var(--ink)}
+.va-comparison strong{font-weight:500;color:var(--blue)}
+.va-comparison>div+div strong{color:#a33e21}
+.va-signal,.va-pairs{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));margin:20px 0 7px;gap:3px}
+.va-signal span{min-width:0;display:grid;place-items:center;background:#dfe4ed;border-radius:3px;height:46px;color:white}
+.va-signal .sample-A{background:#a83e20}
+.va-signal .sample-B,.va-pairs span.pair-2{background:var(--blue)}
+.va-scale{position:relative;font:13px/1.4 var(--sans);color:var(--muted)}
+.va-scale span:not(:first-child,:last-child){position:absolute;translate:-50% 0}
+.va-scale span:nth-child(2){left:25%}
+.va-scale span:nth-child(3){left:50%}
+.va-scale span:nth-child(4){left:75%}
+.va-facts{flex-wrap:wrap;margin:16px 0 0;gap:8px 12px;align-items:start}
+.va-facts span{font-size:14px}
+.va-facts b{display:block;margin-top:2px;font-size:23px}
+.va-cohorts>div{display:grid;grid-template-columns:minmax(0,1fr) 35% 34px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
+.va-cohorts b{font-weight:500;text-align:right}
+.va-boxes{display:grid;grid-template-columns:repeat(6, minmax(0,1fr));gap:4px}
+.va-boxes i{display:block;width:100%;max-width:22px;aspect-ratio:1/1;border:1px solid #93a4c3;border-radius:3px}
+.va-boxes i.good{background:var(--blue);border-color:var(--blue)}
+.va-pairs{grid-template-columns:repeat(24,minmax(0,1fr));margin:15px 0 0}
+.va-pairs span{height:20px;border-radius:2px;background:#d1dbeb}
+.va-pairs .pair-1{background:linear-gradient(to top,var(--blue) 50%,#d1dbeb 50%)}
+.va-figure .va-matrix{table-layout:fixed;width:100%;border-spacing:3px;border-collapse:separate;margin:16px 0 0;font:14px/1.38 var(--sans)}
+.va-matrix caption{text-align:left;font:14px/1.5 var(--sans);color:var(--muted);margin-bottom:6px}
+.va-figure .va-matrix th,.va-figure .va-matrix td{text-align:center;padding:7px 0;background:transparent;border:0}
+.va-figure .va-matrix td{background:var(--paper);border-radius:3px}
+.va-figure .va-matrix td.correct{color:#fff;background:var(--blue)}
+.va-figure .va-matrix td.risky{color:#923311;background:#f5ded3;font-weight:600}
+.va-guide .va-top{display:grid;align-items:center;gap:6%;grid-template-columns:1.2fr minmax(365px,1fr);margin-bottom:48px}
+.va-top h1{font:400 clamp(54px,5.8vw,78px)/1.04 var(--display);margin:13px 0 22px;letter-spacing:-.035em;text-wrap:balance}
+.va-top>div>p{font:22px/1.48 var(--serif);color:var(--text);max-width:39ch}
+.va-guide .va-top .mini-actions{gap:11px 20px}
+.va-guide .va-rows{width:100%;margin:24px 0 8px;border-collapse:collapse;font:15px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.va-rows th,.va-rows td{text-align:right;border-bottom:1px solid var(--rule);padding:10px 12px;font-weight:400}
+.va-rows th:first-child{text-align:left;padding-left:0}
+.va-rows thead th,.va-rows tbody tr:first-child{color:var(--blue);font-weight:500}
+.va-guide .va-rows caption{text-align:left;margin:0 0 7px;color:var(--muted);font-size:14px}
+.va-guide .va-table{min-width:0}
+@media(max-width:880px){
+  .va-guide .va-top{grid-template-columns:1fr minmax(312px,1fr);gap:4%}
+  .va-snapshot{padding:19px}
+  .va-top h1{font-size:48px}
+  .va-top>div>p{font-size:20px}
+}
+@media(max-width:760px){
+  .va-guide .va-top{grid-template-columns:minmax(0,1fr);gap:25px;margin-bottom:24px}
+  .va-top h1{font-size:clamp(41px,10vw,59px);margin:10px 0 17px}
+  .va-top>div>p{font-size:19px}
+}
+@media(max-width:590px){
+  .va-figure{padding:18px;margin:26px 0}
+  .va-figure figcaption{font-size:25px}
+  .va-figure.va-snapshot{margin:0}
+  .va-figure .va-choice label{font-size:13px}
+  .va-signal{gap:2px}
+  .va-signal span{height:36px;font-size:12px}
+  .va-facts b{font-size:19px}
+  .va-figure[data-voice="lora"] .va-choice{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .va-figure[data-voice="lora"] .va-choice label{grid-row:auto;min-height:37px}
+  .va-figure[data-voice="lora"] label:first-of-type{grid-column:1/-1}
+  .va-figure .va-matrix{display:table;text-indent:0;font-size:12px;border-spacing:2px}
+  .va-figure .va-matrix th{font-size:11px;font-weight:500;white-space:normal}
+  .va-facts span,.va-next,.va-comparison{font-size:13px}
+  .va-cohorts>div{grid-template-columns:1fr 31% 27px;gap:6px;font-size:13px}
+  .va-boxes{gap:2px}
+  .va-guide .va-rows{font-size:13px}
+  .va-rows th,.va-rows td{padding:10px 6px}
+}
+@media(max-width:420px){
+  .prose .va-figure{margin-inline:-10px;padding:17px 13px}
+  .va-guide .va-snapshot{padding:16px}
+  .va-pairs{gap:2px}
+  .va-figure .va-matrix{font-size:12px;border-spacing:1px;min-width:0}
+  .va-figure .va-matrix th{font-size:11px}
+  .va-figure .va-choice label{padding:5px 3px}
+  .va-guide .va-rows th,.va-guide .va-rows td{padding-left:3px;padding-right:3px}
+}
+@media print{
+  .va-choice label,.va-choice legend,.va-further{display:none}
+  .va-figure{break-inside:avoid}
+}

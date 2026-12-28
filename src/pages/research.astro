@@ -1,4 +1,5 @@
 ---
+import {studyLinks} from '../lib/voice-agents';
 import Journal from '../layouts/Journal.astro';
 import links from '../data/links.json';
 import {visibleNotes} from '../lib/posts';
@@ -12,14 +13,26 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
   return {...n,study};
 });
 ---
-<Journal title="Research and engineering" active="Research" summary="Jiaqi Guo’s work in full-duplex speech, audio language model inference, computer vision and evaluation. Papers, code, and runnable examples.">
+<Journal title="Research and engineering" active="Research" summary="Jiaqi Guo’s research in full-duplex speech, voice agents, FP8 inference, computer vision and model evaluation. Authorship, contributions, code and data.">
 <div class="folio">
   <header class="folio-intro">
-    <div class="rubric">Selected work</div>
+    <div class="rubric"><a href="/about/">Jiaqi Guo</a></div>
     <h1>Research and engineering</h1>
-    <p>I work on the path from model training to the behavior a person actually experiences. In speech, a good example is the gap between the time a server cancels an answer and the moment a listener hears silence.</p>
-    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">Research profile (PDF)</a><a href="#audio-inference">Audio inference</a><a href="#computer-vision">Vision</a><a href="#research-agents">Agents</a><a href="#rsi">RSI</a>{reports.length>0 && <a href="#open-lab">Open lab ↓</a>}<a href={links.orcid}>ORCID ↗</a></div>
+    <p>I work on speech models and the systems that serve them. Two places to start are a <a href="/notes/fp8-capacity/">cache capacity experiment</a> on inference and a <a href="/voice-agents/#try-it">tool timeout</a> you can investigate in your browser.</p>
+    <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">One-page profile (PDF)</a><a href={links.orcid}>ORCID</a><a href="/about/#contact">Contact</a></div>
+    <div class="work-map" aria-label="Research sections" role="group">
+      <a href="#voice-agents">Voice agents</a><a href="#speech">Speech systems</a><a href="#audio-inference">FP8</a><a href="#computer-vision">Vision</a><a href="#rsi">RSI</a><a href="#research-agents">Retrieval</a>{reports.length>0 && <a href="#open-lab">Open lab</a>}
+    </div>
   </header>
+  <section class="work" id="voice-agents">
+    <aside>Evaluation software</aside>
+    <div>
+      <h2><a href="/voice-agents/">What can a voice agent safely confirm?</a></h2>
+      <p>I built a Python simulator that separates a controller’s decisions from tool writes and audio playback. On 64 pairs of scripted cases, blind retry reached the desired state in 26 episodes that failed the stricter test. The controller had acted before it knew whether a previous write had committed.</p>
+      <p>The reference rule completed 112 tasks and correctly deferred 16. A separate text-only study tested two LoRA training sets under matched budgets. All four fits and the base model got both examples right in just 3 of 24 pairs.</p>
+      <div class="mini-actions"><a href={studyLinks.source}>Source and tests</a><a href="/voice-agents/#evidence">Reproduce the controls</a><a href="/notes/voice-playback/">Scorer review</a><a href="/notes/voice-lora/">Training analysis</a><a href={studyLinks.pdf}>Brief (PDF)</a></div>
+    </div>
+  </section>
   <section class="work" id="speech">
     <aside>Speech systems</aside>
     <div><h2><a href="/duplex/">Listening while speaking</a></h2>
@@ -27,7 +40,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <div class="mini-actions"><a href="/duplex/">Seven duplex notes</a><a href="/duplex-research-brief.pdf">Speech brief (PDF)</a><a href="/notes/duplex-selection/">Alignment results</a><a href="/notes/duplex-cut/">Deployment</a></div>
     {published.has('full-duplex-speech') && <div class="speech-study">
       <h3><a href="/notes/full-duplex-speech/">Building a Full-Duplex Voice Assistant</a></h3>
-      <p>I trained a small speech encoder, then swapped the person and the loudspeaker without changing a single microphone sample. On 392 pairs of different words, the model got both roles right 89.6% of the time with an exact playback reference. Delaying the reference by 10 ms dropped that average to 1.0% in this offline mixer.</p>
+      <p>In a separate offline study, I trained a small speech encoder, then swapped the person and the loudspeaker without changing a single microphone sample. With an exact playback reference, paired accuracy on 392 different-word pairs averaged 89.6% across three seeds. Delaying the reference by 10 ms dropped that average to 1.0% in the mixer.</p>
       <div class="mini-actions"><a href="/notes/full-duplex-speech/#mixture">Try the role swap</a><a href="/examples/duplex_lab.py" download>Training code</a><a href="/experiments/full-duplex-speech/results.json">Results by seed</a></div>
     </div>}
     <p>For interruptions, I built a timing model and a packet replay test to measure the last frame of a cancelled answer, even if the audio resumes after a gap.</p>
@@ -38,8 +51,8 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <div><h2>FP8 KV Cache Quantization for Audio LLM Serving</h2>
     <p class="credits">Guo Jiaqi, Sun Ying, Wu Yue and Guo Fengyi</p>
     <p>As first author, I studied how storing the key-value cache at lower precision affects audio language models. We evaluated transcription quality across four models and measured cache capacity and request throughput separately for Voxtral.</p>
-    <p>The startup log showed twice as many token slots. In a separate short-audio benchmark, the extra capacity brought no throughput gain. The public data make it possible to check every reported mean in that sweep.</p>
-    <p>My follow-up on an A100 asked what happens when the cache fills. In bursts of six three-minute clips, giving BF16 twice the memory brought its first-token latency close to FP8’s. I also looked at where <a href="/notes/fp8-first-token/">that explanation falls short</a>.</p>
+    <p>The startup log showed twice as many token slots. In a separate H100 test with 32 concurrent short requests, Voxtral served 12.24 requests per second with BF16 and 11.43 with FP8.</p>
+    <p>In A100 tests with six three-minute clips per batch, I matched the cache capacity by giving BF16 twice the memory. The p95 wait for first scheduling fell from 19.423 seconds to 0.061 seconds, matching FP8. With mixed durations, I found where <a href="/notes/fp8-first-token/">that explanation falls short</a>.</p>
     <div class="mini-actions"><a href="/fp8/">Nine FP8 notes</a><a href="/fp8-research-brief.pdf">Inference brief (PDF)</a><a href="/notes/fp8-capacity/">Capacity controls</a>{published.has('fp8-voxtral') && <a href="/notes/fp8-voxtral/">Read the analysis</a>}<a href={links.repo}>Manuscript and code ↗</a><a href={links.dataset}>Data ↗</a></div></div>
   </section>
   <section class="work" id="computer-vision">
@@ -49,18 +62,18 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <p>I led the work on TBAL-Net, a classifier that combines a global view with attention to local regions. We studied what happens as new categories arrive in three fine-grained recognition datasets covering birds, aircraft and cars.</p>
     <div class="mini-actions">{published.has('birds') && <a href="/notes/birds/">Research note</a>}<a href={links.doi}>Peer-reviewed paper ↗</a><a href={links.tb}>Code ↗</a></div></div>
   </section>
-  <section class="work" id="research-agents">
-    <aside>Applied AI</aside><div><h2>Can a reader check the answer?</h2>
-    <p>I’ve built research agents that plan searches, retrieve and rerank passages, and produce reports with citations. I’ve also worked on OCR, structured extraction and document retrieval, where a number or date can lose its meaning when a table is split across pages.</p>
-    <p>A useful test is to change one condition in a source and check whether the answer changes with it. A second test asks whether a simpler procedure could explain an apparent gain.</p>
-    <div class="mini-actions">{published.has('citation-test') && <a href="/notes/citation-test/">Try the citation test</a>}{published.has('feedback-control') && <a href="/notes/feedback-control/">Compare two update rules</a>}</div></div>
-  </section>
   <section class="work" id="rsi">
     <aside>Recursive self-improvement</aside>
     <div><h2><a href="/rsi/">What improved between generations?</a></h2>
-      <p>I trained a 4B model to write visual puzzles, tested how a frozen 8B model chose questions, and built controls for memory and program inheritance. In one sandbox a fixed editor reproduced all 72 selected programs. In a separate transfer pilot, keeping the old predictions beat the model’s corrections on all three projects.</p>
-      <div class="mini-actions"><a href="/rsi/">Six research notes</a><a href="/notes/rsi-teacher/">Training results</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/rsi/#evidence">Data and checks</a></div>
+      <p>I trained a 4B model to write visual puzzles and tested whether its student improved. Changing the baseline from an untuned model to the original teacher’s student moved the difference from +0.78 to −0.04 percentage points. Training lengths differed. In a separate sandbox, a fixed editor I wrote after seeing the task reproduced all 72 selected programs across 12 histories.</p>
+      <div class="mini-actions"><a href="/rsi/">Six research notes</a><a href="/notes/rsi-teacher/">Training results</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/notes/rsi-fixed-editor/">The fixed editor</a><a href="/rsi/#evidence">Data and checks</a></div>
     </div>
+  </section>
+  <section class="work" id="research-agents">
+    <aside>Retrieval</aside><div><h2>Can a reader check the answer?</h2>
+    <p>I’ve built research agents that plan searches, retrieve and rerank passages, and produce reports with citations. I’ve also worked on OCR, structured extraction and document retrieval, where a number or date can lose its meaning when a table is split across pages.</p>
+    <p>A useful test is to change one condition in a source and check whether the answer changes with it. A second test asks whether a simpler procedure could explain an apparent gain.</p>
+    <div class="mini-actions">{published.has('citation-test') && <a href="/notes/citation-test/">Try the citation test</a>}{published.has('feedback-control') && <a href="/notes/feedback-control/">Compare two update rules</a>}</div></div>
   </section>
   {reports.length>0 && <section class="work" id="open-lab">
     <aside>Open lab</aside>
@@ -75,7 +88,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
           <div class="lab-files">
             <a href={n.study.plan} aria-label={'Protocol for '+n.data.title}>Protocol</a>
             <a href={n.study.code} aria-label={'Python code for '+n.data.title}>Python</a>
-            <a href={n.study.results} aria-label={'Data for '+n.data.title}>Results</a>
+            <a href={n.study.results} aria-label={'Results for '+n.data.title}>Results</a>
           </div>
         </li>)}
       </ol>

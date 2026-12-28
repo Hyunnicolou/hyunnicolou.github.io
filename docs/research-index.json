@@ -54,9 +54,116 @@
         "fp8-scoring",
         "fp8-tails"
       ]
+    },
+    {
+      "id": "voice-agents",
+      "title": "Voice agent reliability",
+      "url": "https://hyunnicolou.github.io/voice-agents/",
+      "brief": "https://hyunnicolou.github.io/voice-agents-research-brief.pdf",
+      "tables": "https://hyunnicolou.github.io/data/voice-agents.json",
+      "notes": [
+        "voice-timeout",
+        "voice-playback",
+        "voice-confirmation",
+        "voice-lora"
+      ]
     }
   ],
   "notes": [
+    {
+      "slug": "voice-timeout",
+      "title": "The booking was right. The retry was still wrong.",
+      "summary": "A blind retry produced 26 correct end states that failed a stricter test. I replay the moment when the controller had to decide whether to write.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/voice-timeout/",
+      "topic": "Agents",
+      "tags": [
+        "voice agents",
+        "tool use",
+        "controller",
+        "transaction",
+        "timeout",
+        "lost acknowledgement",
+        "idempotency",
+        "paired benchmark",
+        "Python"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "voice-agents"
+    },
+    {
+      "slug": "voice-playback",
+      "title": "What the scorer missed in a 320 ms reply",
+      "summary": "An empty audio queue can fill again. A frame counter can also pass a reply with a 240 ms gap. I used both failures to test the evaluator.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/voice-playback/",
+      "topic": "Evaluation",
+      "tags": [
+        "voice agents",
+        "PCM",
+        "playback",
+        "late packets",
+        "streaming inference",
+        "queue",
+        "interruption",
+        "scorer",
+        "fault injection",
+        "regression tests",
+        "full-duplex speech"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "voice-agents"
+    },
+    {
+      "slug": "voice-confirmation",
+      "title": "Twelve true confirmations, two strict passes",
+      "summary": "A small model returned valid choices on all 34 calls. I followed each confirmation back to the evidence available when the agent acted.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/voice-confirmation/",
+      "topic": "Agents",
+      "tags": [
+        "voice agents",
+        "tool calling",
+        "Qwen2.5",
+        "controller",
+        "model evaluation",
+        "grounding",
+        "structured output",
+        "failure analysis",
+        "uncertainty"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "voice-agents"
+    },
+    {
+      "slug": "voice-lora",
+      "title": "Four LoRA runs and one fragile answer",
+      "summary": "Three runs fixed the same question. The fourth tied on it. None improved the paired score or reduced false write intents.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/voice-lora/",
+      "topic": "Evaluation",
+      "tags": [
+        "voice agents",
+        "intent classification",
+        "Qwen3-Reranker",
+        "LoRA",
+        "negative result",
+        "matched budget",
+        "supervised fine-tuning",
+        "paired evaluation",
+        "confusion matrix"
+      ],
+      "minutes": 5,
+      "featured": false,
+      "series": "voice-agents"
+    },
     {
       "slug": "duplex-loss",
       "title": "How much should a one-word reply count?",

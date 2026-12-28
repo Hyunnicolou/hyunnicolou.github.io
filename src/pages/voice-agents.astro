@@ -1,0 +1,75 @@
+---
+import Journal from '../layouts/Journal.astro';
+import AgentFigure from '../components/AgentFigure.astro';
+import {visibleNotes, notePath, minutes} from '../lib/posts';
+import {studyLinks as link, names, policies, results, voiceOrder} from '../lib/voice-agents';
+import '../styles/rsi.css';
+import '../styles/voice-agents.css';
+const series=voiceOrder(await visibleNotes());
+const {dev,holdout}=results.controls;
+---
+<Journal title="Voice agent reliability" active="Agents" summary="Jiaqi Guo’s diagnostic for voice agents. Try a timed-out write, replay a late audio packet, and inspect a matched LoRA pilot that failed to improve paired accuracy.">
+  <article class="rs-guide va-guide">
+    <header class="va-top">
+      <div>
+        <div class="rubric">A benchmark by Jiaqi Guo</div>
+        <h1>Voice agent reliability</h1>
+        <p>The user changes a booking just as the tool times out. The assistant says “done.” How do we tell whether it had enough evidence to act?</p>
+        <div class="mini-actions"><a href="#notes">Four notes</a><a href={link.source}>Python source</a><a href={link.pdf}>Brief (PDF)</a><a href="#evidence">Data and checks</a></div>
+      </div>
+      <AgentFigure chapter="overview"/>
+    </header>
+    <section class="rs-intro" aria-labelledby="where">
+      <h2 id="where">Where I would intervene</h2>
+      <div>
+        <p>I built a simulator for three parts of a voice assistant. The controller chooses an action, a mock tool changes a record, and the player decides which audio reaches the listener.</p>
+        <p>In <a href="#controls">64 pairs of scripted cases</a>, the reference rule completed 112 tasks and correctly deferred 16. A blind retry sometimes worked by accident. It reached the right final state in 26 cases where it still failed the full test.</p>
+        <p>Those cases supply the intent. I moved upstream to ask whether a model could tell a question from a request to act. Four LoRA fits all matched the base model on the primary measure, <a href="/notes/voice-lora/#experiment">3 of 24 pairs</a>. I stopped training there.</p>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="va-list">
+      <h2 id="va-list">Inside the benchmark</h2>
+      <ol>
+        {series.map(({number,label,note})=><li>
+          <span class="rs-number">{number}</span>
+          <div>
+            <div class="rs-type">{label}<span>·</span>{minutes(note)} min read</div>
+            <h3><a href={notePath(note)}>{note.data.title}</a></h3>
+            <p>{note.data.description}</p>
+          </div>
+          <a class="rs-file" href={notePath(note)+'#experiment'} aria-label={'Interactive figure for '+note.data.title}>Figure</a>
+        </li>)}
+      </ol>
+    </section>
+    <section class="rs-intro" id="controls" aria-labelledby="va-controls">
+      <h2 id="va-controls">Faults by component</h2>
+      <div class="va-table">
+        <p>A strict pass requires the right action history, tool effects, supported report and playback. Either both cases in a pair pass or the pair scores zero. Here I show both the episode and pair counts.</p>
+        <table class="va-rows">
+          <caption>Strict passes in the two splits and intact pairs across both</caption>
+          <thead><tr><th scope="col">Control</th><th scope="col">Dev<br/>/80</th><th scope="col">Held out<br/>/48</th><th scope="col">Pairs<br/>/64</th></tr></thead>
+          <tbody>{policies.map(k=><tr><th scope="row">{names[k]}</th><td>{dev[k].strict_success}</td><td>{holdout[k].strict_success}</td><td>{dev[k].pairHistogram[2]+holdout[k].pairHistogram[2]}</td></tr>)}</tbody>
+        </table>
+        <p>The last player combines several faults. The 16-case <a href="/notes/voice-confirmation/">model pilot</a> reuses development cases and has its own denominator. The six-label <a href="/notes/voice-lora/">text study</a> uses different examples.</p>
+      </div>
+    </section>
+    <section class="rs-intro" id="evidence" aria-labelledby="va-evidence">
+      <h2 id="va-evidence">Reproduce the controls</h2>
+      <div>
+        <p>Save <a href={link.code} download>benchmark.py</a>, <a href={link.check} download>check.py</a>, <a href={link.test} download>test_benchmark.py</a> and <a href={link.data} download>voice-agents.json</a> in one folder. With Python 3.10 or later, run these commands there.</p>
+        <pre><code>python3 -B check.py voice-agents.json --replay{'\n'}python3 -B -m unittest -v test_benchmark</code></pre>
+        <p>The scripts reconstruct the ten deterministic controls using only the standard library. The <a href={link.source}>implementation guide</a> shows how to plug in a different policy. The model tables support arithmetic checks. The scripts make no model calls and do not reproduce training.</p>
+        <p>The public scorer adds a check on the exact positions of new audio frames. Across 1,280 control traces and 32 pilot traces, its decisions agreed with the archived grades. A <a href="/notes/voice-playback/#experiment">deliberately delayed frame</a> shows where the check matters.</p>
+        <div class="mini-actions"><a href={link.pdf}>Brief (PDF)</a><a href={link.data}>Aggregate tables (JSON)</a><a href="/duplex/">Full-duplex speech</a></div>
+      </div>
+    </section>
+    <section class="rs-intro" aria-labelledby="va-boundaries">
+      <h2 id="va-boundaries">Scope and credit</h2>
+      <div>
+        <p>The project uses synthetic events, symbolic writes and marker tones. A lookup can establish that a write definitively failed. A real service may offer weaker evidence. The experiment measures neither speech recognition nor acoustic quality, device latency or production reliability.</p>
+        <p>I used AI coding agents to help design synthetic cases, implement tests, audit results and prepare these notes. A separate agent wrote the final text examples using the label contract. No human annotators adjudicated the labels. The structured holdout now serves as a public regression suite.</p>
+        <p>For other approaches, <a href="https://arxiv.org/abs/2603.13686">τ-Voice</a> combines spoken interaction with grounded tasks. <a href="https://arxiv.org/abs/2612.32416">DuplexCUA-Bench</a> tests voice interventions during computer use. <a href="https://arxiv.org/abs/2611.12118">Joi-Bench-Task</a> studies task coordination, and <a href="https://arxiv.org/abs/2612.04598">AudioAgentBench</a> traces errors across turns. My smaller setup lets me change one assumption while holding the initial observation fixed.</p>
+      </div>
+    </section>
+  </article>
+</Journal>

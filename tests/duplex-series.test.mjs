@@ -22,7 +22,7 @@ test('The public index follows the feed, note routes and all reading orders',()=
   assert.equal(pub.notes.filter(n=>n.featured).length,1);
   const feed=read('rss.xml');
   assert.deepEqual(pub.notes.map(n=>n.url),[...feed.matchAll(/<item>\s*<title>[\s\S]*?<link>([^<>]+)<\/link>/g)].map(m=>m[1]));
-  assert.deepEqual(pub.series.map(s=>s.id),['duplex','rsi','fp8']);
+  assert.deepEqual(pub.series.map(s=>s.id),['duplex','rsi','fp8','voice-agents']);
   for(const item of pub.notes){
     assert.equal(item.url,host+url(item.slug));
     assert(item.title&&item.summary&&item.date&&item.author&&item.topic&&item.minutes>0);
