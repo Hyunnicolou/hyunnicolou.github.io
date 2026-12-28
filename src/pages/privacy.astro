@@ -1,0 +1,23 @@
+---
+import Journal from '../layouts/Journal.astro';
+---
+<Journal title="Reader privacy" active="" summary="How Geo’s Research Notes measures readership, what the monthly reports contain and how to opt out.">
+  <article class="reader about">
+    <header>
+      <div class="rubric">About this site</div>
+      <h1>Reader privacy</h1>
+    </header>
+    <div class="prose">
+      <p class="standfirst">I use page counts to decide which research questions to revisit. You can read every note and use the interactive examples with analytics blocked.</p>
+      <h2>What I keep</h2>
+      <p>My private monthly reports count views by article. They summarize referring websites and countries or regions separately. I don’t keep visitor profiles, click histories, search terms or a list of readers. A page view tells me that a page loaded. It cannot tell me who read it or whether they finished it.</p>
+      <h2>What reaches Cloudflare</h2>
+      <p>On eligible pages, <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> receives the page address, referring origin when available, and browser and performance information. It uses no analytics cookies or browser fingerprinting. Cloudflare estimates location from the connection and <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">discards the IP address at its edge</a>.</p>
+      <p>The journal skips analytics on this page, error pages, addresses with a query string and visits where the referrer includes more than an origin. Links on this site send at most the origin as a referrer. Traffic charts therefore cover only part of the readership.</p>
+      <h2>How to opt out</h2>
+      <p>Enable Global Privacy Control or Do Not Track in your browser, or block the analytics script. This site checks those signals before loading it. No sign-in or opt-out cookie is required.</p>
+      <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a> hosts this site and separately logs IP addresses for security, even when analytics is off.</p>
+      <p>Questions about these practices? <a href="/about/#contact">Contact me</a>.</p>
+    </div>
+  </article>
+</Journal>

@@ -1,0 +1,34 @@
+<script is:inline data-readership>
+  (() => {
+    // Only measure a public, canonical page. A preview, query or detailed
+    // incoming referrer might contain information the sender did not mean to share.
+    function load() {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (location.origin !== 'https://hyunnicolou.github.io' ||
+          canonical?.href !== location.origin + location.pathname ||
+          location.search || window.top !== window.self ||
+          navigator.globalPrivacyControl === true ||
+          [navigator.doNotTrack, window.doNotTrack].some(v => v === '1' || v === 'yes') ||
+          document.querySelector('script[data-cf-beacon]')) return;
+
+      if (document.referrer) {
+        try {
+          const source = new URL(document.referrer);
+          if (!['https:', 'http:'].includes(source.protocol) ||
+              document.referrer !== source.origin + '/') return;
+        } catch { return; }
+      }
+
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.async = true;
+      script.referrerPolicy = 'strict-origin';
+      script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      // Public site identifier from the installation snippet. This journal uses full page loads.
+      script.dataset.cfBeacon = JSON.stringify({token: '3c36445f13b4492aae64b61d442bb98f', spa: false});
+      document.body.appendChild(script);
+    }
+    if (document.prerendering) document.addEventListener('prerenderingchange', load, {once: true});
+    else load();
+  })();
+</script>

@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { siteTitle, siteSummary } from '../lib/posts';
 import links from '../data/links.json';
+import Readership from '../components/Readership.astro';
 interface Props { title?:string; summary?:string; active?:string; article?:boolean; date?:Date; }
 const {title, summary=siteSummary, active='Writing', article=false, date}=Astro.props;
 const home=!title;
@@ -39,7 +40,7 @@ const seriesActive=collections.some(([name])=>name===active);
   <meta name="description" content={summary} />
   <meta name="author" content="Jiaqi Guo" />
   <meta name="theme-color" content="#fffefa" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="referrer" content="strict-origin" />
   <link rel="canonical" href={address} />
   {isError && <meta name="robots" content="noindex,follow" />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -94,8 +95,9 @@ const seriesActive=collections.some(([name])=>name===active);
   <footer>
     <div class="foot-brand"><a href="/">{siteTitle}</a><span lang="zh-Hans">相空研究笔记</span></div>
     <p>By <a href="/about/">Jiaqi Guo</a>. <a href="/about/#contact">Contact</a> · <a href="/jiaqi-guo-research.pdf">Profile (PDF)</a></p>
-    <div class="foot-links"><a href={links.orcid}>ORCID</a><a href={links.github}>GitHub</a><a href="/rss.xml">RSS</a><a href="#top" aria-label="Back to top">Top ↑</a></div>
+    <div class="foot-links"><a href={links.orcid}>ORCID</a><a href={links.github}>GitHub</a><a href="/rss.xml">RSS</a><a href="/privacy/">Privacy</a><a href="#top" aria-label="Back to top">Top ↑</a></div>
   </footer>
 </div>
+{!isError && address.pathname !== '/privacy/' && import.meta.env.PROD && import.meta.env.MODE !== 'demo' && <Readership />}
 </body>
 </html>
