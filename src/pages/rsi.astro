@@ -1,5 +1,7 @@
 ---
 import Journal from '../layouts/Journal.astro';
+import ReplayProject from '../components/ReplayProject.astro';
+import {projects} from '../lib/public-projects';
 import {visibleNotes,notePath,minutes} from '../lib/posts';
 import {readingOrder,readTable,mean,delta} from '../lib/rsi';
 import '../styles/rsi.css';
@@ -17,7 +19,7 @@ const comparisons=[['base','Untuned model'],['static','Original teacher’s stud
         <h1>Recursive <span>self-improvement</span></h1>
         <p>I trained a model to write visual puzzles. Its student outscored the base model. Would the original teacher have done just as well?</p>
         <div class="mini-actions">
-          <a href="#notes">Six studies ↓</a><a href="/rsi-research-brief.pdf">Three-page brief (PDF)</a><a href="#evidence">Data and checks ↓</a>
+          <a href="#notes">Six studies ↓</a><a href="/rsi-research-brief.pdf">Three-page brief (PDF)</a><a href={projects.rsi.source}>GitHub ↗</a><a href="#evidence">Reproduce ↓</a>
         </div>
       </div>
       <figure aria-labelledby="rs-baseline">
@@ -51,6 +53,10 @@ const comparisons=[['base','Untuned model'],['static','Original teacher’s stud
       </ol>
     </section>
     <section id="evidence" class="rs-intro">
+      <h2>Reproduce the results</h2>
+      <ReplayProject study="rsi">The second traces rule 0111 through four possible histories. Try 0000 to keep the old answer every time. The replay computes all sixteen rules exactly from the published counts.</ReplayProject>
+    </section>
+    <section class="rs-intro" id="checks">
       <h2>Check the numbers</h2>
       <div>
         <p>These are retrospective notes on pilot runs and controls, written with AI assistance. I used AI tools for programming, review and drafting. The figures show saved observations and calculations from those observations. Each article identifies the model or program under test.</p>

@@ -2,7 +2,8 @@ import type {APIRoute} from 'astro';
 import {visibleNotes,notePath,siteTitle,minutes} from '../lib/posts';
 import {chapters} from '../lib/duplex.mjs';
 import {parts} from '../lib/rsi';
-import {chapters as agents,studyLinks} from '../lib/voice-agents';
+import {projects} from '../lib/public-projects';
+import {chapters as agents} from '../lib/voice-agents';
 import {chapters as fp8} from '../lib/fp8';
 
 // Reuse the visible archive and the editorial sequences. Do not export
@@ -14,7 +15,7 @@ export const GET:APIRoute=async ({site})=>{
     {id:'rsi',title:'Recursive self-improvement',chapters:parts},
     {id:'fp8',title:'FP8 audio inference',chapters:fp8},
     {id:'voice-agents',title:'Voice agent reliability',chapters:agents}
-  ];
+  ] as const;
   const notes=(await visibleNotes()).filter(n=>!n.data.draft&&n.data.date);
   const index={
     version:1,title:siteTitle,home:absolute('/'),research:absolute('/research/'),
@@ -22,10 +23,9 @@ export const GET:APIRoute=async ({site})=>{
     series:topics.map(({id,title,chapters})=>({
       id,title,url:absolute('/'+id+'/'),brief:absolute('/'+id+'-research-brief.pdf'),
       tables:absolute('/data/'+id+'.json'),notes:chapters.map(c=>c.id),
-      ...(id==='voice-agents'?{
-        repository:studyLinks.source,release:studyLinks.release,results:studyLinks.results,
-        reproduction:studyLinks.reproduction
-      }:{})
+      repository:projects[id].source,release:projects[id].release,results:projects[id].results,
+      reproduction:projects[id].reproduction,protocol:projects[id].protocol,
+      version:projects[id].version,sourceZip:projects[id].zip
     })),
     notes:notes.map(n=>{
       const d=n.data;

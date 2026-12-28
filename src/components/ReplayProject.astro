@@ -1,0 +1,20 @@
+---
+import {projects, type ProjectId} from '../lib/public-projects';
+interface Props { study: Exclude<ProjectId,'voice-agents'> }
+const {study}=Astro.props;
+const project=projects[study];
+---
+<div class="project-replay">
+  <p>Download the <a href={project.zip}>{project.version} source ZIP</a> from <a href={project.source}>GitHub</a>. Run these commands in the extracted folder with Python 3.10 or later. They work offline with the standard library.</p>
+  <pre><code><span>{project.replay}</span>{'\n'}<span>{project.example}</span>{'\n'}<span>python3 -m unittest discover -s tests -v</span></code></pre>
+  <p>The first command checks <a href={project.results}>{project.files} CSV tables</a>.{' '}<slot />{' '}The last runs {project.tests} tests.</p>
+  <div class="mini-actions">
+    <a href={project.reproduction}>Reproduction guide ↗</a>
+    <a href={project.protocol}>Methods ↗</a>
+    <a href={project.release}>Release {project.version} ↗</a>
+  </div>
+</div>
+<style>
+  code{display:grid;gap:.45em;white-space:normal}
+  code span{min-width:0;white-space:pre-wrap;padding-left:2ch;text-indent:-2ch}
+</style>

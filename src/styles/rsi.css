@@ -18,6 +18,8 @@
 .rs-intro p,.rs-guide li p{font:20px/1.55 var(--serif);color:var(--text)}
 .rs-intro p+p,.rs-intro div+p{margin-top:18px}
 .rs-intro pre{background:var(--wash);font:15px/1.6 Menlo,monospace;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 17px;margin:20px 0}
+/* Keep command options together on narrow screens. */
+.rs-guide .rs-intro pre code span{text-wrap:balance}
 .rs-guide ol{list-style:none;margin:8px 0 0;padding:0}
 .rs-guide li{display:grid;grid-template-columns:70px 1fr auto;column-gap:20px;padding:25px 0}
 .rs-guide li+li{border-top:1px solid var(--rule)}

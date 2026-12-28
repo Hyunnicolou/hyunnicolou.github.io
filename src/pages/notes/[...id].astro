@@ -1,4 +1,5 @@
 ---
+import {projects} from '../../lib/public-projects';
 import AgentFigure from '../../components/AgentFigure.astro';
 import {chapters as agentChapters,voiceOrder,studyLinks} from '../../lib/voice-agents';
 import Journal from '../../layouts/Journal.astro';
@@ -82,6 +83,8 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
     </div>
     {post.id==='fp8-voxtral' && <div class="rs-sources">
       <a href="/fp8/">Nine notes on FP8 audio inference →</a>
+      <a href={projects.fp8.source}>Code and manuscript ↗</a>
+      <a href={projects.fp8.results}>Results by workload</a>
       <a href="/notes/fp8-capacity/">What happened when I gave BF16 twice the memory</a>
     </div>}
     {agent && <div class="rs-sources">
@@ -97,18 +100,24 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
     </div>}
     {audio && <div class="rs-sources">
       <a href="/fp8/#notes">All nine notes</a>
+      <a href={projects.fp8.source}>GitHub repository ↗</a>
+      <a href={projects.fp8.results}>Results by workload</a>
       <a href="/data/fp8.json">Series tables (JSON)</a>
       <a href="/fp8/#evidence">Check the numbers</a>
       <a href="/fp8-research-brief.pdf">Brief (PDF)</a>
     </div>}
     {voice && <div class="rs-sources">
       <a href="/duplex/#notes">All seven notes</a>
+      <a href={projects.duplex.source}>GitHub repository ↗</a>
+      <a href={projects.duplex.results}>Lab results</a>
       <a href="/data/duplex.json">Series tables (JSON)</a>
       <a href="/duplex/#evidence">Check the numbers</a>
       <a href="/duplex-research-brief.pdf">Brief (PDF)</a>
     </div>}
-    {post.id==='full-duplex-speech' && <div class="rs-sources"><a href="/duplex/">Continue with seven full-duplex notes →</a></div>}
+    {post.id==='full-duplex-speech' && <div class="rs-sources"><a href="/duplex/">Continue with seven full-duplex notes →</a><a href={projects.duplex.source}>Speech lab on GitHub ↗</a><a href={projects.duplex.results}>Results and bounds</a></div>}
     {chapter && <div class="rs-sources">
+      <a href={projects.rsi.source}>GitHub repository ↗</a>
+      <a href={projects.rsi.results}>Results by study</a>
       <a href={chapter.url}>Results (JSON)</a>
       <a href="/rsi/#evidence">Check the numbers</a>
       <a href="/rsi/#notes">All six notes</a>

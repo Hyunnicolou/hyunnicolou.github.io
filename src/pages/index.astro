@@ -1,4 +1,5 @@
 ---
+import {projects} from '../lib/public-projects';
 import Journal from '../layouts/Journal.astro';
 import Timing from '../components/Timing.astro';
 import SpeechLab from '../components/SpeechLab.astro';
@@ -103,17 +104,17 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       <li>
         <h3><a href="/duplex/">Full-duplex speech</a></h3>
         <p>I swapped the user and loudspeaker roles in an offline mixer. A 10 ms delay in the playback reference cut paired accuracy from 89.6% to 1.0%.</p>
-        <div class="paths"><a href="/notes/full-duplex-speech/#mixture">Role swap</a><a href="/examples/duplex_lab.py">Training code</a></div>
+        <div class="paths"><a href="/notes/full-duplex-speech/#mixture">Role swap</a><a href={projects.duplex.source} aria-label="GitHub repository for Full-Duplex Speech Lab">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
       <li>
         <h3><a href="/fp8/">FP8 audio inference</a></h3>
-        <p>Doubling the KV cache capacity gave no speedup on short Voxtral inputs. On long clips, I traced a shorter wait to the number of requests that fit.</p>
-        <div class="paths"><a href={links.repo}>Manuscript</a><a href="/fp8/#evidence">Data</a></div>
+        <p>FP8 doubled cache capacity but cut short-clip throughput by 6.6% at 32 clients. With longer recordings, I could match its shorter queue wait by giving BF16 twice the memory.</p>
+        <div class="paths"><a href="/fp8/#evidence">Reproduce</a><a href={projects.fp8.source} aria-label="GitHub repository for FP8 Audio Inference">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
       <li>
         <h3><a href="/rsi/">Recursive self-improvement</a></h3>
         <p>Could a fixed rule explain an apparent gain? An editor I wrote after inspecting the task reproduced all 72 selected programs in a small sandbox.</p>
-        <div class="paths"><a href="/rsi/#notes">Six studies</a><a href="/rsi/#evidence">Checks</a></div>
+        <div class="paths"><a href="/rsi/#notes">Six studies</a><a href={projects.rsi.source} aria-label="GitHub repository for RSI Controls">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
     </ul>
   </section>

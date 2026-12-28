@@ -1,5 +1,7 @@
 ---
 import Journal from '../layouts/Journal.astro';
+import ReplayProject from '../components/ReplayProject.astro';
+import {projects} from '../lib/public-projects';
 import {visibleNotes,notePath,minutes} from '../lib/posts';
 import {fp8,fp8Order} from '../lib/fp8';
 import '../styles/rsi.css';
@@ -21,7 +23,7 @@ const choices=[60,180,300].map(duration=>{
         <h1>FP8 audio inference</h1>
         <p>At startup, Voxtral could cache twice as many tokens. Our short clips finished no faster. What happens when six long recordings share one GiB?</p>
         <div class="mini-actions">
-          <a href="#notes">Nine notes ↓</a><a href="/fp8-research-brief.pdf">Research brief (PDF)</a><a href="#evidence">Data and checks ↓</a>
+          <a href="#notes">Nine notes ↓</a><a href="/fp8-research-brief.pdf">Research brief (PDF)</a><a href={projects.fp8.source}>GitHub ↗</a><a href="#evidence">Reproduce ↓</a>
         </div>
       </div>
       <figure aria-labelledby="fp-snapshot" class="fp-snapshot">
@@ -69,6 +71,10 @@ const choices=[60,180,300].map(duration=>{
       </ol>
     </section>
     <section class="rs-intro" id="evidence">
+      <h2>Reproduce the results</h2>
+      <ReplayProject study="fp8">The second compares six cache allocations for three-minute clips. Change 180 to 60 or 300 to see when the six prompts fit. The <a href={projects.fp8.source+`/blob/`+projects.fp8.version+`/code/tools/README.md`}>paper build</a> has separate dependencies.</ReplayProject>
+    </section>
+    <section class="rs-intro" id="checks">
       <h2>Check the numbers</h2>
       <div>
         <p>I revisited saved measurements from experiments on <a href="https://www.openslr.org/12/">LibriSpeech</a> and <a href="https://arxiv.org/abs/1805.04699">TED-LIUM 3</a>. The tables keep the H100 and A100 runs separate. In particular, a kernel replay, a Transformers cache simulation and a timed vLLM call answer different questions.</p>

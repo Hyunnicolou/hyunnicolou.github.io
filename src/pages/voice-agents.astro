@@ -57,8 +57,8 @@ const {dev,holdout}=results.controls;
       <h2 id="va-evidence">Reproduce the controls</h2>
       <div>
         <p>I released the benchmark on <a href={link.source}>GitHub</a> under the MIT license. Download <a href={link.zip}>the {link.version} source ZIP</a> and open the extracted folder. These commands run offline with Python 3.10 or later and the standard library.</p>
-        <pre class="va-commands"><code><span>python3 -m voice_agent_reliability reproduce --check results</span>{'\n'}<span>python3 -m voice_agent_reliability explain --pair 9</span>{'\n'}<span>python3 -m unittest discover -s tests -v</span></code></pre>
-        <p>The first command replays ten controls and reports <code>Verified 5 CSV files.</code> if every table matches. The second shows both histories behind the Friday booking. In arm 1, the two policies make the same write. Only one checks the first request. The last command runs 36 tests.</p>
+        <pre class="va-commands"><code><span>{link.replay}</span>{'\n'}<span>{link.example}</span>{'\n'}<span>python3 -m unittest discover -s tests -v</span></code></pre>
+        <p>The first command replays ten controls. When the tables match the <a href={link.results}>released results</a>, it reports <code>Verified {link.files} CSV files.</code> The second shows both histories behind the Friday booking. In arm 1, the two policies make the same write. Only one checks the first request. The last command runs {link.tests} tests.</p>
         <p>See the <a href={link.protocol}>scoring protocol</a> to try your own policy or the <a href={link.reproduction}>reproduction guide</a> for an offline wheel. The model tables support arithmetic checks. The code makes no model calls and does not reproduce training.</p>
         <p>The public scorer adds a check on the exact positions of new audio frames. Across 1,280 control traces and 32 pilot traces, its decisions agreed with the archived grades. A <a href="/notes/voice-playback/#experiment">deliberately delayed frame</a> shows where the check matters.</p>
         <details class="va-downloads">

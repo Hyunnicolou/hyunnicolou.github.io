@@ -1,5 +1,7 @@
 ---
 import Journal from '../layouts/Journal.astro';
+import ReplayProject from '../components/ReplayProject.astro';
+import {projects} from '../lib/public-projects';
 import {visibleNotes,notePath,minutes} from '../lib/posts';
 import {duplexOrder,duplexTables} from '../lib/duplex.mjs';
 import '../styles/rsi.css';
@@ -18,7 +20,7 @@ const row=conditions.find(c=>c.reference==='late_10ms')!.totals;
         <h1>Full-duplex speech</h1>
         <p>A voice assistant is still talking when you start to speak. Whose words does it hear? What does it remember after you cut in?</p>
         <div class="mini-actions">
-          <a href="#notes">Seven notes ↓</a><a href="/duplex-research-brief.pdf">Research brief (PDF)</a><a href="#evidence">Data and checks ↓</a>
+          <a href="#notes">Seven notes ↓</a><a href="/duplex-research-brief.pdf">Research brief (PDF)</a><a href={projects.duplex.source}>GitHub ↗</a><a href="#evidence">Reproduce ↓</a>
         </div>
       </div>
       <figure aria-labelledby="dx-finding">
@@ -52,6 +54,10 @@ const row=conditions.find(c=>c.reference==='late_10ms')!.totals;
       </ol>
     </section>
     <section class="rs-intro" id="evidence">
+      <h2>Reproduce the results</h2>
+      <ReplayProject study="duplex">The second follows a packet that arrives 200 ms after cancellation. You can also <a href={`https://colab.research.google.com/github/Hyunnicolou/full-duplex-speech-lab/blob/`+projects.duplex.version+`/training/colab.ipynb`}>open the lab in Colab</a>. Training is off by default.</ReplayProject>
+    </section>
+    <section class="rs-intro" id="checks">
       <h2>Check the numbers</h2>
       <div>
         <p>I revisited the saved results of my public speech experiments. The checkpoint comparison and playback error bounds are retrospective analyses. The short and long replies, latency schedules and phrase boundaries are worked examples. The numbers describe public tests and illustrations only. I used AI tools to help write, code and review this series.</p>

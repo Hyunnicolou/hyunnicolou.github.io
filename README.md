@@ -34,6 +34,10 @@ Articles live in `src/notes/`. A note needs a title, description, topic, ISO dat
 
 ## FP8 audio inference
 
+[Manuscript and code](https://github.com/Hyunnicolou/fp8-kv-audio-llm) · [Release v1.0.0](https://github.com/Hyunnicolou/fp8-kv-audio-llm/releases/tag/v1.0.0) · [Results](https://github.com/Hyunnicolou/fp8-kv-audio-llm/blob/v1.0.0/results/README.md) · [Reproduction guide](https://github.com/Hyunnicolou/fp8-kv-audio-llm/blob/v1.0.0/docs/reproduction.md)
+
+A block calculator and 17 result tables separate H100 throughput, A100 capacity controls and word error sensitivity.
+
 The [nine English notes](https://hyunnicolou.github.io/fp8/) start with the corrected H100 throughput sweep. Follow the separate A100 runs through matched cache budgets, prefill delays, numerical controls, calibration and transcription scoring. The [four-page brief](https://hyunnicolou.github.io/fp8-research-brief.pdf) links to each note. All interactive comparisons work with scripts off.
 
 [Download the tables](https://hyunnicolou.github.io/data/fp8.json) and the [offline verifier](https://hyunnicolou.github.io/data/fp8/check.py). With Python 3.10 or newer, use `python3 -B check.py fp8.json` in the download folder. From a built checkout use the following command.
@@ -46,6 +50,10 @@ The verifier checks arithmetic on aggregate data. Reconstructing the request tra
 
 ## Full-duplex speech
 
+[Full-Duplex Speech Lab](https://github.com/Hyunnicolou/full-duplex-speech-lab) · [Release v1.0.0](https://github.com/Hyunnicolou/full-duplex-speech-lab/releases/tag/v1.0.0) · [Results](https://github.com/Hyunnicolou/full-duplex-speech-lab/blob/v1.0.0/results/README.md) · [Reproduction guide](https://github.com/Hyunnicolou/full-duplex-speech-lab/blob/v1.0.0/docs/reproduction.md)
+
+Replay late packets, inspect nine adapter fits and check bounds on errors that match the playback word.
+
 The [seven-part series](https://hyunnicolou.github.io/duplex/) links the [original listening example](https://hyunnicolou.github.io/notes/full-duplex-speech/#mixture) to training, alignment, inference, synthesis and deployment. The [four-page brief](https://hyunnicolou.github.io/duplex-research-brief.pdf) is a short reading route. The derived tables combine existing public measurements and explicitly labeled arithmetic examples. The offline checker reads the build output without a model or audio.
 
 ```sh
@@ -54,9 +62,15 @@ python3 -B docs/data/duplex/check.py docs/data/duplex.json
 
 ## Public research index
 
+Each series includes a GitHub repository, pinned release, source ZIP, results, protocol and reproduction guide. The series order and article slugs are stable across these links.
+
 [research-index.json](https://hyunnicolou.github.io/research-index.json) lists the published notes, canonical links, topics, summaries, series order and downloadable briefs. It is generated from the same collection as RSS. Version 1 uses a string slug as the key for each note. Read its canonical URL for the full argument and references.
 
 ## Recursive self-improvement
+
+[RSI Controls](https://github.com/Hyunnicolou/rsi-controls) · [Release v1.0.0](https://github.com/Hyunnicolou/rsi-controls/releases/tag/v1.0.0) · [Results](https://github.com/Hyunnicolou/rsi-controls/blob/v1.0.0/results/README.md) · [Reproduction guide](https://github.com/Hyunnicolou/rsi-controls/blob/v1.0.0/docs/reproduction.md)
+
+Enumerate all 16 rules in the two-probe task and check controls from six studies, including the negative results.
 
 The [six research notes](https://hyunnicolou.github.io/rsi/) include pilot comparisons that lost to a simpler method. The [three-page brief](https://hyunnicolou.github.io/rsi-research-brief.pdf) links to the notes and the evidence tables. These are retrospective analyses. The [aggregate data](public/data/rsi/) omit unpublished test materials, model transcripts and raw logs.
 

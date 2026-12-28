@@ -20,7 +20,14 @@
         "duplex-synthesis",
         "duplex-roles",
         "duplex-cut"
-      ]
+      ],
+      "repository": "https://github.com/Hyunnicolou/full-duplex-speech-lab",
+      "release": "https://github.com/Hyunnicolou/full-duplex-speech-lab/releases/tag/v1.0.0",
+      "results": "https://github.com/Hyunnicolou/full-duplex-speech-lab/blob/v1.0.0/results/README.md",
+      "reproduction": "https://github.com/Hyunnicolou/full-duplex-speech-lab/blob/v1.0.0/docs/reproduction.md",
+      "protocol": "https://github.com/Hyunnicolou/full-duplex-speech-lab/blob/v1.0.0/docs/protocol.md",
+      "version": "v1.0.0",
+      "sourceZip": "https://github.com/Hyunnicolou/full-duplex-speech-lab/archive/refs/tags/v1.0.0.zip"
     },
     {
       "id": "rsi",
@@ -35,7 +42,14 @@
         "rsi-memory",
         "rsi-two-bits",
         "rsi-when-to-edit"
-      ]
+      ],
+      "repository": "https://github.com/Hyunnicolou/rsi-controls",
+      "release": "https://github.com/Hyunnicolou/rsi-controls/releases/tag/v1.0.0",
+      "results": "https://github.com/Hyunnicolou/rsi-controls/blob/v1.0.0/results/README.md",
+      "reproduction": "https://github.com/Hyunnicolou/rsi-controls/blob/v1.0.0/docs/reproduction.md",
+      "protocol": "https://github.com/Hyunnicolou/rsi-controls/blob/v1.0.0/docs/protocol.md",
+      "version": "v1.0.0",
+      "sourceZip": "https://github.com/Hyunnicolou/rsi-controls/archive/refs/tags/v1.0.0.zip"
     },
     {
       "id": "fp8",
@@ -53,7 +67,14 @@
         "fp8-calibration",
         "fp8-scoring",
         "fp8-tails"
-      ]
+      ],
+      "repository": "https://github.com/Hyunnicolou/fp8-kv-audio-llm",
+      "release": "https://github.com/Hyunnicolou/fp8-kv-audio-llm/releases/tag/v1.0.0",
+      "results": "https://github.com/Hyunnicolou/fp8-kv-audio-llm/blob/v1.0.0/results/README.md",
+      "reproduction": "https://github.com/Hyunnicolou/fp8-kv-audio-llm/blob/v1.0.0/docs/reproduction.md",
+      "protocol": "https://github.com/Hyunnicolou/fp8-kv-audio-llm/blob/v1.0.0/docs/protocol.md",
+      "version": "v1.0.0",
+      "sourceZip": "https://github.com/Hyunnicolou/fp8-kv-audio-llm/archive/refs/tags/v1.0.0.zip"
     },
     {
       "id": "voice-agents",
@@ -70,7 +91,10 @@
       "repository": "https://github.com/Hyunnicolou/voice-agent-reliability",
       "release": "https://github.com/Hyunnicolou/voice-agent-reliability/releases/tag/v1.0.0",
       "results": "https://github.com/Hyunnicolou/voice-agent-reliability/blob/v1.0.0/results/README.md",
-      "reproduction": "https://github.com/Hyunnicolou/voice-agent-reliability/blob/v1.0.0/docs/reproduction.md"
+      "reproduction": "https://github.com/Hyunnicolou/voice-agent-reliability/blob/v1.0.0/docs/reproduction.md",
+      "protocol": "https://github.com/Hyunnicolou/voice-agent-reliability/blob/v1.0.0/docs/protocol.md",
+      "version": "v1.0.0",
+      "sourceZip": "https://github.com/Hyunnicolou/voice-agent-reliability/archive/refs/tags/v1.0.0.zip"
     }
   ],
   "notes": [
