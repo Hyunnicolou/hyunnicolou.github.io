@@ -2,13 +2,20 @@ import type {Note} from './posts';
 import tables from '../../public/data/voice-agents.json';
 
 export const results = tables;
+const repository = 'https://github.com/Hyunnicolou/voice-agent-reliability';
+const version = 'v1.0.0';
 export const studyLinks = {
   guide:'/voice-agents/',
   data:'/data/voice-agents.json',
   code:'/data/voice-agents/benchmark.py',
   check:'/data/voice-agents/check.py',
   test:'/data/voice-agents/test_benchmark.py',
-  source:'https://github.com/Hyunnicolou/hyunnicolou.github.io/tree/main/public/data/voice-agents',
+  source:repository, version,
+  release:repository+'/releases/tag/'+version,
+  zip:repository+'/archive/refs/tags/'+version+'.zip',
+  reproduction:repository+'/blob/'+version+'/docs/reproduction.md',
+  protocol:repository+'/blob/'+version+'/docs/protocol.md',
+  results:repository+'/blob/'+version+'/results/README.md',
   pdf:'/voice-agents-research-brief.pdf'
 };
 export const chapters = [

@@ -15,7 +15,7 @@ const {dev,holdout}=results.controls;
         <div class="rubric">A benchmark by Jiaqi Guo</div>
         <h1>Voice agent reliability</h1>
         <p>The user changes a booking just as the tool times out. The assistant says “done.” How do we tell whether it had enough evidence to act?</p>
-        <div class="mini-actions"><a href="#notes">Four notes</a><a href={link.source}>Python source</a><a href={link.pdf}>Brief (PDF)</a><a href="#evidence">Data and checks</a></div>
+        <div class="mini-actions"><a href="#notes">Four notes</a><a href={link.source}>GitHub ↗</a><a href={link.pdf}>Brief (PDF)</a><a href="#evidence">Reproduce</a></div>
       </div>
       <AgentFigure chapter="overview"/>
     </header>
@@ -50,17 +50,23 @@ const {dev,holdout}=results.controls;
           <thead><tr><th scope="col">Control</th><th scope="col">Dev<br/>/80</th><th scope="col">Held out<br/>/48</th><th scope="col">Pairs<br/>/64</th></tr></thead>
           <tbody>{policies.map(k=><tr><th scope="row">{names[k]}</th><td>{dev[k].strict_success}</td><td>{holdout[k].strict_success}</td><td>{dev[k].pairHistogram[2]+holdout[k].pairHistogram[2]}</td></tr>)}</tbody>
         </table>
-        <p>The last player combines several faults. The 16-case <a href="/notes/voice-confirmation/">model pilot</a> reuses development cases and has its own denominator. The six-label <a href="/notes/voice-lora/">text study</a> uses different examples.</p>
+        <p>The last player combines several faults. The <a href={link.results}>full results</a> separate decision, execution and playback errors for each control. The 16-case <a href="/notes/voice-confirmation/">model pilot</a> reuses development cases and has its own denominator. The six-label <a href="/notes/voice-lora/">text study</a> uses different examples.</p>
       </div>
     </section>
     <section class="rs-intro" id="evidence" aria-labelledby="va-evidence">
       <h2 id="va-evidence">Reproduce the controls</h2>
       <div>
-        <p>Save <a href={link.code} download>benchmark.py</a>, <a href={link.check} download>check.py</a>, <a href={link.test} download>test_benchmark.py</a> and <a href={link.data} download>voice-agents.json</a> in one folder. With Python 3.10 or later, run these commands there.</p>
-        <pre><code>python3 -B check.py voice-agents.json --replay{'\n'}python3 -B -m unittest -v test_benchmark</code></pre>
-        <p>The scripts reconstruct the ten deterministic controls using only the standard library. The <a href={link.source}>implementation guide</a> shows how to plug in a different policy. The model tables support arithmetic checks. The scripts make no model calls and do not reproduce training.</p>
+        <p>I released the benchmark on <a href={link.source}>GitHub</a> under the MIT license. Download <a href={link.zip}>the {link.version} source ZIP</a> and open the extracted folder. These commands run offline with Python 3.10 or later and the standard library.</p>
+        <pre class="va-commands"><code><span>python3 -m voice_agent_reliability reproduce --check results</span>{'\n'}<span>python3 -m voice_agent_reliability explain --pair 9</span>{'\n'}<span>python3 -m unittest discover -s tests -v</span></code></pre>
+        <p>The first command replays ten controls and reports <code>Verified 5 CSV files.</code> if every table matches. The second shows both histories behind the Friday booking. In arm 1, the two policies make the same write. Only one checks the first request. The last command runs 36 tests.</p>
+        <p>See the <a href={link.protocol}>scoring protocol</a> to try your own policy or the <a href={link.reproduction}>reproduction guide</a> for an offline wheel. The model tables support arithmetic checks. The code makes no model calls and does not reproduce training.</p>
         <p>The public scorer adds a check on the exact positions of new audio frames. Across 1,280 control traces and 32 pilot traces, its decisions agreed with the archived grades. A <a href="/notes/voice-playback/#experiment">deliberately delayed frame</a> shows where the check matters.</p>
-        <div class="mini-actions"><a href={link.pdf}>Brief (PDF)</a><a href={link.data}>Aggregate tables (JSON)</a><a href="/duplex/">Full-duplex speech</a></div>
+        <details class="va-downloads">
+          <summary>Original single-file downloads</summary>
+          <p>For the earlier version, save <a href={link.code} download>benchmark.py</a>, <a href={link.check} download>check.py</a>, <a href={link.test} download>test_benchmark.py</a> and <a href={link.data} download>voice-agents.json</a> together. Run these commands in that folder.</p>
+          <pre><code>python3 -B check.py voice-agents.json --replay{'\n'}python3 -B -m unittest -v test_benchmark</code></pre>
+        </details>
+        <div class="mini-actions"><a href={link.release}>Release {link.version}</a><a href={link.pdf}>Brief (PDF)</a><a href={link.data}>Aggregate tables (JSON)</a><a href="/duplex/">Full-duplex speech</a></div>
       </div>
     </section>
     <section class="rs-intro" aria-labelledby="va-boundaries">

@@ -67,6 +67,12 @@
 .va-rows thead th,.va-rows tbody tr:first-child{color:var(--blue);font-weight:500}
 .va-guide .va-rows caption{text-align:left;margin:0 0 7px;color:var(--muted);font-size:14px}
 .va-guide .va-table{min-width:0}
+.va-commands code{display:grid;gap:.4em;white-space:normal}
+.va-commands code span{min-width:0;white-space:pre-wrap;padding-left:2ch;text-indent:-2ch}
+.va-downloads{margin:20px 0;border-block:1px solid var(--rule);font:500 16px/1.45 var(--sans)}
+.va-downloads summary{cursor:pointer;padding:13px 0;color:var(--blue)}
+.va-downloads summary:hover{text-decoration:underline;text-underline-offset:4px}
+.va-guide .va-downloads p{font-size:17px}
 @media(max-width:880px){
   .va-guide .va-top{grid-template-columns:1fr minmax(312px,1fr);gap:4%}
   .va-snapshot{padding:19px}

@@ -42,8 +42,8 @@ test('All four studies keep a continuous reading order, guide, feed, sitemap and
   link(guide,'/data/voice-agents.json');
   link(guide,'/voice-agents-research-brief.pdf');
   for(const name of ['benchmark','check','test_benchmark'])link(guide,'/data/voice-agents/'+name+'.py');
-  for (const doc of [home,guide,research,...chapters.map(html)])
-    link(doc,'https://github.com/Hyunnicolou/hyunnicolou.github.io/tree/main/public/data/voice-agents');
+  for (const doc of [home,guide,research,about,...chapters.map(html)])
+    link(doc,'https://github.com/Hyunnicolou/voice-agent-reliability');
   for (const [i,slug] of chapters.entries()){
     const doc=html(slug), path='/notes/'+slug+'/';
     link(guide,path); link(guide,path+'#experiment');
@@ -54,6 +54,24 @@ test('All four studies keep a continuous reading order, guide, feed, sitemap and
     assert.equal(feed.split('<link>'+host+path+'</link>').length,2);
     assert.equal(map.split('<loc>'+host+path+'</loc>').length,2);
   }
+});
+
+test('Independent release links, pinned results and original downloads coexist',()=>{
+  const repo='https://github.com/Hyunnicolou/voice-agent-reliability';
+  assert.equal(series.repository,repo);
+  assert.equal(series.release,repo+'/releases/tag/v1.0.0');
+  assert.equal(series.results,repo+'/blob/v1.0.0/results/README.md');
+  assert.equal(series.reproduction,repo+'/blob/v1.0.0/docs/reproduction.md');
+  for (const path of [series.release,series.results,series.reproduction,
+    repo+'/archive/refs/tags/v1.0.0.zip',repo+'/blob/v1.0.0/docs/protocol.md'])link(guide,path);
+  for (const doc of [research,...chapters.map(html)])link(doc,series.results);
+  assert(guide.includes('python3 -m voice_agent_reliability reproduce --check results'));
+  assert(guide.includes('python3 -m voice_agent_reliability explain --pair 9'));
+  assert(guide.includes('Verified 5 CSV files.'));
+  assert(guide.includes('python3 -m unittest discover -s tests -v'));
+  assert(guide.includes('python3 -B check.py voice-agents.json --replay'));
+  assert(read('data/voice-agents/README.md').includes(repo+'/issues/new'));
+  assert(home.split('id="notebook"')[0].includes('href="'+repo+'"'));
 });
 
 test('Each figure has native labeled controls and every state is delivered in the HTML',()=>{

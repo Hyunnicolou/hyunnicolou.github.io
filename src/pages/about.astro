@@ -1,6 +1,7 @@
 ---
 import Journal from '../layouts/Journal.astro';
 import links from '../data/links.json';
+import {studyLinks} from '../lib/voice-agents';
 ---
 <Journal title="About Jiaqi Guo" active="About" summary="Jiaqi Guo (Geo) builds speech systems. Read about his work in streaming inference, speech model training and evaluation, or get in touch.">
   <article class="reader about">
@@ -14,7 +15,7 @@ import links from '../data/links.json';
       <h2>From a training target to a loudspeaker</h2>
       <p>In a voice system, I can stop a model from generating and still leave someone listening to an answer they interrupted. I like problems like this because I can follow one mistake from the model to the last sample in the playback queue.</p>
       <p>I worked on training data, cross-modal alignment and supervised fine-tuning for speech models. I then led streaming inference and service deployment for full-duplex interaction, including adapting a multimodal model to vLLM. I’ve used PyTorch, LoRA and DeepSpeed to train and evaluate models.</p>
-      <p>For my <a href="/duplex/">full-duplex series</a>, I built <a href="/notes/full-duplex-speech/#mixture">an offline experiment</a> with public recordings. My <a href="/voice-agents/">voice agent benchmark</a> takes a different route. A mock tool and a simulated player let me ask whether a system that says “done” actually had enough evidence to act.</p>
+      <p>For my <a href="/duplex/">full-duplex series</a>, I built <a href="/notes/full-duplex-speech/#mixture">an offline experiment</a> with public recordings. My <a href="/voice-agents/">voice agent benchmark</a> takes a different route. I use a mock tool and a simulated player to check whether a system that says “done” had enough evidence to act. You can <a href={studyLinks.source}>run the benchmark from GitHub</a> with just Python.</p>
       <h2>How I evaluate a result</h2>
       <p>In <a href="/fp8/">my work on FP8 audio inference</a>, I asked whether smaller keys and values help requests start sooner. In a separate test, I followed <a href="/notes/fp8-calibration/">77 changed transcripts</a> that left a corpus score unchanged.</p>
       <p>My <a href="/rsi/">recursive self-improvement studies</a> began with a teacher that generated more usable puzzles. Its student improved over the base model. A student of the original teacher did just as well. That comparison made me more interested in the controls than the headline score.</p>

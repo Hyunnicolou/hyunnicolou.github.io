@@ -1,5 +1,7 @@
 # Voice agent reliability
 
+The [standalone GitHub repository](https://github.com/Hyunnicolou/voice-agent-reliability) contains the current CLI, results by scenario and release downloads. The instructions below apply to the original single-file edition kept here for existing readers.
+
 [Project and interactive figures](https://hyunnicolou.github.io/voice-agents/) · [Research brief](https://hyunnicolou.github.io/voice-agents-research-brief.pdf) · [Aggregate tables](https://hyunnicolou.github.io/data/voice-agents.json)
 
 A write times out. A user changes the request. Should the assistant create a new record, update an existing one or wait? This small diagnostic tests what the controller could know at the time. It separately checks the executor's mutations, confirmation and simulated playback.
@@ -48,4 +50,4 @@ The 16-example controller pilot reuses development cases. The text studies have 
 
 This is a reduced public implementation cross-checked against stored decisions, mutations, final values, synthetic audio and grades. The 1,280 deterministic evaluations can be reproduced from the code. Model and training tables support arithmetic checks only. The download omits model weights, individual inputs, outputs and original logs. AI tools assisted with fixtures, implementation, checks and editorial work. There was no human listening or annotation study.
 
-[Jiaqi Guo](https://hyunnicolou.github.io/about/) · [Report a reproducible issue](https://github.com/Hyunnicolou/hyunnicolou.github.io/issues/new)
+[Jiaqi Guo](https://hyunnicolou.github.io/about/) · [Report a reproducible issue](https://github.com/Hyunnicolou/voice-agent-reliability/issues/new)

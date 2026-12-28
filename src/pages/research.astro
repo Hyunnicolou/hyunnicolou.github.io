@@ -30,7 +30,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
       <h2><a href="/voice-agents/">What can a voice agent safely confirm?</a></h2>
       <p>I built a Python simulator that separates a controller’s decisions from tool writes and audio playback. On 64 pairs of scripted cases, blind retry reached the desired state in 26 episodes that failed the stricter test. The controller had acted before it knew whether a previous write had committed.</p>
       <p>The reference rule completed 112 tasks and correctly deferred 16. A separate text-only study tested two LoRA training sets under matched budgets. All four fits and the base model got both examples right in just 3 of 24 pairs.</p>
-      <div class="mini-actions"><a href={studyLinks.source}>Source and tests</a><a href="/voice-agents/#evidence">Reproduce the controls</a><a href="/notes/voice-playback/">Scorer review</a><a href="/notes/voice-lora/">Training analysis</a><a href={studyLinks.pdf}>Brief (PDF)</a></div>
+      <div class="mini-actions"><a href={studyLinks.source}>GitHub repository ↗</a><a href="/voice-agents/#evidence">Reproduce the controls</a><a href={studyLinks.results}>Results by scenario</a><a href="/notes/voice-playback/">Scorer review</a><a href="/notes/voice-lora/">Training analysis</a><a href={studyLinks.pdf}>Brief (PDF)</a></div>
     </div>
   </section>
   <section class="work" id="speech">

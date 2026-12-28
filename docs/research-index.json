@@ -66,7 +66,11 @@
         "voice-playback",
         "voice-confirmation",
         "voice-lora"
-      ]
+      ],
+      "repository": "https://github.com/Hyunnicolou/voice-agent-reliability",
+      "release": "https://github.com/Hyunnicolou/voice-agent-reliability/releases/tag/v1.0.0",
+      "results": "https://github.com/Hyunnicolou/voice-agent-reliability/blob/v1.0.0/results/README.md",
+      "reproduction": "https://github.com/Hyunnicolou/voice-agent-reliability/blob/v1.0.0/docs/reproduction.md"
     }
   ],
   "notes": [

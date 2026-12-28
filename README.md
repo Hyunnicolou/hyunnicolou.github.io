@@ -6,11 +6,13 @@ English notes by Jiaqi Guo on speech interaction, inference, computer vision and
 
 ## Voice agent reliability
 
-[Try a timed-out write](https://hyunnicolou.github.io/voice-agents/) · [Implementation and tests](public/data/voice-agents/) · [Tables](public/data/voice-agents.json) · [Research brief](https://hyunnicolou.github.io/voice-agents-research-brief.pdf)
+[Try a timed-out write](https://hyunnicolou.github.io/voice-agents/) · [Standalone GitHub project](https://github.com/Hyunnicolou/voice-agent-reliability) · [Release v1.0.0](https://github.com/Hyunnicolou/voice-agent-reliability/releases/tag/v1.0.0) · [Tables](public/data/voice-agents.json) · [Research brief](https://hyunnicolou.github.io/voice-agents-research-brief.pdf)
 
 A Python controller benchmark separates intent, evidence for a write, tool execution and playback. A blind retry left 26 correct task states that failed the full check. The public code reconstructs the ten control tables on 128 synthetic episodes. The model pilot and four LoRA fits have separate aggregate checks. The [training analysis](https://hyunnicolou.github.io/notes/voice-lora/) follows a single changed classification.
 
-Use Python 3.10+ from the repository root. The following checks require no GPU, audio device or model.
+The [standalone project](https://github.com/Hyunnicolou/voice-agent-reliability) includes the Python CLI, an inspection tool for paired histories, the protocol, and CSV results by scenario. The [reproduction guide](https://github.com/Hyunnicolou/voice-agent-reliability/blob/v1.0.0/docs/reproduction.md) covers the source release and offline wheel.
+
+The earlier [single-file version](public/data/voice-agents/) remains available for existing readers. From this journal checkout, use Python 3.10+ to check those downloads.
 
 ```sh
 python3 -B public/data/voice-agents/check.py public/data/voice-agents.json --replay
