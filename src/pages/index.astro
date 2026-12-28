@@ -23,7 +23,7 @@ const rest=notes.filter(p=>p.id!==lead?.id);
 const studies=records();
 const essays=rest.filter(p=>!p.data.tags.includes('public experiment'));
 const available=new Set(notes.map(p=>p.data.topic));
-const topics=['All',...['Speech','Inference','Agents','Evaluation','RSI','Vision','Forecasting'].filter(n=>available.has(n as Note['data']['topic']))];
+const topics=['All',...['Speech','Inference','Agents','Evaluation','RSI','Vision','Forecasting','Quant Research'].filter(n=>available.has(n as Note['data']['topic']))];
 const papers=['fp8-voxtral','birds'].flatMap(id=>essays.filter(p=>p.id===id));
 const series=readingOrder(notes);
 const duplex=duplexOrder(notes);
@@ -116,6 +116,11 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
         <p>Could a fixed rule explain an apparent gain? An editor I wrote after inspecting the task reproduced all 72 selected programs in a small sandbox.</p>
         <div class="paths"><a href="/rsi/#notes">Six studies</a><a href={projects.rsi.source} aria-label="GitHub repository for RSI Controls">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
+      {notes.some(p=>p.id==='automated-factor-research') && <li>
+        <h3><a href="/notes/automated-factor-research/">Automated factor research</a></h3>
+        <p>I built a lab that proposes signals, compares simulated portfolios and decides what to test next. Its planner can learn from past failures while a separate verifier keeps new evidence out of the search.</p>
+        <div class="paths"><a href="/notes/automated-factor-research/#system-map">System map</a><a href="/factor-research-design.pdf">Design brief (PDF)</a></div>
+      </li>}
     </ul>
   </section>
   <section class="notebook" id="notebook" aria-labelledby="notebook-heading">

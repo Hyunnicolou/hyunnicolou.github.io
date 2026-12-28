@@ -3,6 +3,7 @@ import {projects} from '../../lib/public-projects';
 import AgentFigure from '../../components/AgentFigure.astro';
 import {chapters as agentChapters,voiceOrder,studyLinks} from '../../lib/voice-agents';
 import Journal from '../../layouts/Journal.astro';
+import ResearchSystem from '../../components/ResearchSystem.astro';
 import Timing from '../../components/Timing.astro';
 import SpeechLab from '../../components/SpeechLab.astro';
 import PairedEcho from '../../components/PairedEcho.astro';
@@ -40,6 +41,7 @@ interface Props {post: Note;next?: Note}
 const {post,next}=Astro.props;
 const d=post.data;
 const figure=d.dataFigure;
+if ((post.id==='automated-factor-research') !== (figure==='researchSystem')) throw Error('Unexpected system diagram '+post.id);
 const agent=agentChapters.find(p=>p.id===post.id);
 if(!!agent!==(figure==='agentNote'))throw Error('Unexpected agent chapter '+post.id);
 const chapter=series.find(p=>p.id===post.id);
@@ -75,6 +77,7 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       {audio && <Fp8Figure chapter={audio.key}/>}
       {voice && <DuplexFigure chapter={voice.key}/>}
       {figure==='rsi' && <RsiFigure id={post.id}/>}
+      {figure==='researchSystem' && <ResearchSystem />}
       {figure==='control' && <Control />}
       {figure==='citations' && <CheckClaim />}
       {followUp[0] && <Fragment set:html={followUp[0]}/>}

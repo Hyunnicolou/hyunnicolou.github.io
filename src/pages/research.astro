@@ -22,7 +22,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <p>I work on speech models and the systems that serve them. Two places to start are a <a href="/notes/fp8-capacity/">cache capacity experiment</a> on inference and a <a href="/voice-agents/#try-it">tool timeout</a> you can investigate in your browser.</p>
     <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">One-page profile (PDF)</a><a href={links.orcid}>ORCID</a><a href="/about/#contact">Contact</a></div>
     <div class="work-map" aria-label="Research sections" role="group">
-      <a href="#voice-agents">Voice agents</a><a href="#speech">Speech systems</a><a href="#audio-inference">FP8</a><a href="#computer-vision">Vision</a><a href="#rsi">RSI</a><a href="#research-agents">Retrieval</a>{reports.length>0 && <a href="#open-lab">Open lab</a>}
+      <a href="#voice-agents">Voice agents</a><a href="#speech">Speech systems</a><a href="#audio-inference">FP8</a><a href="#computer-vision">Vision</a><a href="#rsi">RSI</a><a href="#research-agents">Retrieval</a>{published.has('automated-factor-research') && <a href="#factor-research">Factor research</a>}{reports.length>0 && <a href="#open-lab">Open lab</a>}
     </div>
   </header>
   <section class="work" id="voice-agents">
@@ -76,6 +76,14 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <p>A useful test is to change one condition in a source and check whether the answer changes with it. A second test asks whether a simpler procedure could explain an apparent gain.</p>
     <div class="mini-actions">{published.has('citation-test') && <a href="/notes/citation-test/">Try the citation test</a>}{published.has('feedback-control') && <a href="/notes/feedback-control/">Compare two update rules</a>}</div></div>
   </section>
+  {published.has('automated-factor-research') && <section class="work" id="factor-research">
+    <aside>Research systems</aside>
+    <div><h2><a href="/notes/automated-factor-research/">How I built an autonomous factor research lab</a></h2>
+      <p>I split the work between a model that proposes experiments, an evaluator that compares portfolios and a controller that allocates research time. A separate verifier keeps fresh evidence away from the learner.</p>
+      <p>One scheduling problem changed how I measure progress. In a review of 40 completed tasks, 11 reused an earlier portfolio result. I moved the check for a duplicate comparison ahead of the queue.</p>
+      <div class="mini-actions"><a href="/notes/automated-factor-research/">System design</a><a href="/notes/automated-factor-research/#system-map">Explore the three loops</a><a href="/factor-research-design.pdf">Design brief (PDF)</a></div>
+    </div>
+  </section>}
   {reports.length>0 && <section class="work" id="open-lab">
     <aside>Open lab</aside>
     <div><h2>Can an agent improve an experiment?</h2>

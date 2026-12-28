@@ -214,6 +214,27 @@
       "series": "duplex"
     },
     {
+      "slug": "automated-factor-research",
+      "title": "How I built an autonomous factor research lab",
+      "summary": "I designed three feedback loops for finding signals, testing their effect on a portfolio and deciding what to investigate next. A separate verifier protects the evidence those loops must never learn from.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-28",
+      "url": "https://hyunnicolou.github.io/notes/automated-factor-research/",
+      "topic": "Quant Research",
+      "tags": [
+        "research systems",
+        "factor research",
+        "automated discovery",
+        "research agents",
+        "experiment design",
+        "distributed systems",
+        "evaluation"
+      ],
+      "minutes": 7,
+      "featured": false,
+      "series": null
+    },
+    {
       "slug": "duplex-selection",
       "title": "The checkpoint I would have picked for the wrong task",
       "summary": "A model learned to repeat a word. Could it follow a second instruction? I revisited nine saved fits and asked what would happen if I picked a winner on repetition alone.",
