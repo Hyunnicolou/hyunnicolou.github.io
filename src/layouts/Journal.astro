@@ -9,10 +9,10 @@ const {title, summary=siteSummary, active='Writing', article=false, date}=Astro.
 const fullTitle=title?title+' | '+siteTitle:siteTitle+' | Jiaqi Guo';
 const isError=Astro.url.pathname==='/404/' || Astro.url.pathname==='/404.html';
 const address=new URL(isError?'/404.html':Astro.url.pathname,Astro.site);
-const key=article?Astro.url.pathname.split('/').filter(Boolean).at(-1):Astro.url.pathname==='/rsi/'?'rsi':Astro.url.pathname==='/duplex/'?'duplex':'journal';
+const key=article?Astro.url.pathname.split('/').filter(Boolean).at(-1):Astro.url.pathname==='/rsi/'?'rsi':Astro.url.pathname==='/duplex/'?'duplex':Astro.url.pathname==='/fp8/'?'fp8':'journal';
 const shareKey=key && /^[a-z0-9-]+$/.test(key) && existsSync(join(process.cwd(),'public','share',key+'.jpg')) ? key : 'journal';
 const portrait = new URL('/share/'+shareKey+'.jpg', Astro.site);
-const pages = [['Writing','/'],['Research','/research/'],['Duplex','/duplex/'],['RSI','/rsi/'],['About','/about/']];
+const pages = [['Writing','/'],['Research','/research/'],['Duplex','/duplex/'],['FP8','/fp8/'],['RSI','/rsi/'],['About','/about/']];
 const person = {'@context':'https://schema.org','@type':'Person',name:'Jiaqi Guo',alternateName:'Geo',url:new URL('/about/',Astro.site).href,sameAs:[links.orcid,links.github],jobTitle:'AI engineer'};
 const structured=article?{'@context':'https://schema.org','@type':'BlogPosting',headline:title,description:summary,datePublished:date?.toISOString(),author:person,url:address.href,mainEntityOfPage:address.href,image:portrait.href,inLanguage:'en'}:active==='About'?person:{'@context':'https://schema.org','@type':'WebSite',name:siteTitle,url:Astro.site?.href,author:person};
 ---
@@ -56,7 +56,7 @@ const structured=article?{'@context':'https://schema.org','@type':'BlogPosting',
           </a>
         </div>}
       <nav aria-label="Main">
-        {(title ? pages : [...pages.slice(0,-1),['Open lab','#open-lab'],pages.at(-1)!]).map(([name,href])=><a href={href} title={name==='RSI'?'Recursive self-improvement':name==='Duplex'?'Full-duplex speech':undefined} aria-current={name===active?'page':undefined}>{name}</a>)}
+        {(title ? pages : [...pages.slice(0,-1),['Open lab','#open-lab'],pages.at(-1)!]).map(([name,href])=><a href={href} title={name==='RSI'?'Recursive self-improvement':name==='Duplex'?'Full-duplex speech':name==='FP8'?'FP8 audio inference':undefined} aria-current={name===active?'page':undefined} aria-label={name==='Open lab'?name:undefined}>{name==='Open lab'?<><span class="open-text">{name}</span><span class="lab-text">Lab</span></>:name}</a>)}
         <a href={links.github} class="github">GitHub <span aria-hidden="true">↗</span></a>
         <a href="/rss.xml" class="rss" aria-label="RSS feed" title="Subscribe via RSS">
           <svg viewBox="0 0 18 18" aria-hidden="true" width="16" height="16"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.5 2.5a13 13 0 0 1 13 13M2.5 8a7.5 7.5 0 0 1 7.5 7.5"/></g><circle cx="3.2" cy="14.8" fill="currentColor" r="1.6"/></svg><span>RSS</span>

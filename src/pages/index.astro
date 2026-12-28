@@ -3,6 +3,7 @@ import Journal from '../layouts/Journal.astro';
 import Timing from '../components/Timing.astro';
 import SpeechLab from '../components/SpeechLab.astro';
 import {visibleNotes,notePath,minutes,type Note} from '../lib/posts';
+import {fp8Order} from '../lib/fp8';
 import {duplexOrder} from '../lib/duplex.mjs';
 import {readingOrder} from '../lib/rsi';
 import {records} from '../lib/experiments.mjs';
@@ -23,7 +24,8 @@ const topics=['All',...new Set([...essays,...rest].map(p=>p.data.topic))];
 const papers=['fp8-voxtral','birds'].flatMap(id=>essays.filter(p=>p.id===id));
 const series=readingOrder(notes);
 const duplex=duplexOrder(notes);
-const writing=essays.filter(p=>!papers.includes(p)&&![...series,...duplex].some(s=>s.id===p.id));
+const audio=fp8Order(notes);
+const writing=essays.filter(p=>!papers.includes(p)&&![...series,...duplex,...audio].some(s=>s.id===p.id));
 const reports=rest.filter(p=>p.data.tags.includes('public experiment')).map(p=>{
   const study=studies.get(p.id);
   if(!study) throw Error('Missing study data for '+p.id);
@@ -33,7 +35,7 @@ const paperInfo:Record<string,{venue:string,summary:string,resources:string[][]}
   'fp8-voxtral':{
     venue:'First-author manuscript',
     summary:'In our short-audio benchmark, doubling the KV cache capacity didn’t improve throughput. What could the scheduler actually use?',
-    resources:[['Manuscript & code',links.repo],['Benchmark data',links.dataset]]
+    resources:[['Manuscript & code',links.repo],['Benchmark data',links.dataset],['FP8 series','/fp8/']]
   },
   'birds':{
     venue:'First author · Electronics, 2021',
@@ -108,6 +110,20 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
         </article>
       })}
     </div>
+    <section class="rs-shelf" id="fp8" data-collection aria-labelledby="fp8-title">
+      <div class="section-head">
+        <h2 id="fp8-title"><a href="/fp8/">FP8 audio inference</a></h2>
+        <a class="lab-guide-link" href="/fp8/">Series guide and data <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="entries dx-index">
+        {audio.map(({note:p,number,label})=>
+          <article data-topic={p.data.topic} data-index={keywords(p)+' '+label}>
+            <div class="meta"><span>{number}</span><span>{label}</span></div>
+            <h3><a href={notePath(p)}>{p.data.title}</a></h3>
+            <span class="dx-time">{minutes(p)} min</span>
+          </article>)}
+      </div>
+    </section>
     <section class="rs-shelf" id="duplex" data-collection aria-labelledby="duplex-title">
       <div class="section-head">
         <h2 id="duplex-title"><a href="/duplex/">Full-duplex speech</a></h2>

@@ -6,6 +6,8 @@ import PairedEcho from '../../components/PairedEcho.astro';
 import TrainingProbe from '../../components/TrainingProbe.astro';
 import PacketReplay from '../../components/PacketReplay.astro';
 import Throughput from '../../components/Throughput.astro';
+import Fp8Figure from '../../components/Fp8Figure.astro';
+import {chapters as fpChapters,fp8Order} from '../../lib/fp8';
 import DuplexFigure from '../../components/DuplexFigure.astro';
 import {chapters,duplexOrder} from '../../lib/duplex.mjs';
 import RsiFigure from '../../components/RsiFigure.astro';
@@ -23,6 +25,10 @@ export async function getStaticPaths(){
   }
   const order=duplexOrder(notes);
   const nextInSeries=new Map(order.map((p,i)=>[p.id,order[i+1]?.note??main]));
+  const audio=fp8Order(notes);
+  const earlier=notes.find(n=>n.id==='fp8-voxtral');
+  audio.forEach((p,i)=>nextInSeries.set(p.id,audio[i+1]?.note??earlier));
+  if(earlier) nextInSeries.set(earlier.id,audio[0].note);
   return notes.map((post,i)=>({params:{id:post.id},props:{post,next:nextInSeries.get(post.id)??(notes.length>1?notes[(i+1)%notes.length]:undefined)}}))
 }
 interface Props {post: Note;next?: Note}
@@ -30,6 +36,8 @@ const {post,next}=Astro.props;
 const d=post.data;
 const figure=d.dataFigure;
 const chapter=series.find(p=>p.id===post.id);
+const audio=fpChapters.find(p=>p.id===post.id);
+if(!!audio!==(figure==='fp8Note'))throw Error('Unexpected FP8 chapter '+post.id);
 const voice=chapters.find(p=>p.id===post.id);
 if(!!voice!==(figure==='duplexNote'))throw Error('Unexpected duplex chapter '+post.id);
 const body=post.rendered?.html ?? '';
@@ -41,10 +49,10 @@ if(intro.length!==(figure==='speechlab'?2:1))throw new Error('Unexpected trainin
 const followUp=parts[1]?.split(/<!--\s*replay\s*-->/) ?? [];
 if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Error('Unexpected replay in '+post.id);
 ---
-<Journal title={d.title} active={voice?"Duplex":chapter?"RSI":"Writing"} summary={d.description} article date={d.date}>
+<Journal title={d.title} active={audio||post.id==='fp8-voxtral'?"FP8":voice?"Duplex":chapter?"RSI":"Writing"} summary={d.description} article date={d.date}>
   <article class="reader">
     <header>
-      <div class="rubric">{voice ? <a class="rs-back" href="/duplex/">Duplex · {voice.number} / {String(chapters.length).padStart(2,'0')} · {voice.label}</a> : chapter ? <a class="rs-back" href="/rsi/">RSI · {chapter.number} / {String(series.length).padStart(2,'0')} · {chapter.label}</a> : d.topic}</div>
+      <div class="rubric">{audio ? <a class="rs-back" href="/fp8/">FP8 · {audio.number} / {String(fpChapters.length).padStart(2,'0')} · {audio.label}</a> : voice ? <a class="rs-back" href="/duplex/">Duplex · {voice.number} / {String(chapters.length).padStart(2,'0')} · {voice.label}</a> : chapter ? <a class="rs-back" href="/rsi/">RSI · {chapter.number} / {String(series.length).padStart(2,'0')} · {chapter.label}</a> : d.topic}</div>
       <h1>{d.title}</h1>
       <div class="byline"><a href="/about/">{d.author}</a>{d.date && <time datetime={d.date.toISOString()}>{humanDate(d.date)}</time>}<span>{minutes(post)} min read</span></div>
     </header>
@@ -56,6 +64,7 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       {figure==='speechlab' && <SpeechLab />}
       {figure==='pairedEcho' && post.id==='same-energy-different-echo' && <PairedEcho />}
       {figure==='voxtral' && <Throughput />}
+      {audio && <Fp8Figure chapter={audio.key}/>}
       {voice && <DuplexFigure chapter={voice.key}/>}
       {figure==='rsi' && <RsiFigure id={post.id}/>}
       {figure==='control' && <Control />}
@@ -64,6 +73,16 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       {followUp.length===2 && <PacketReplay/>}
       {followUp[1] && <Fragment set:html={followUp[1]}/>}
     </div>
+    {post.id==='fp8-voxtral' && <div class="rs-sources">
+      <a href="/fp8/">Nine notes on FP8 audio inference →</a>
+      <a href="/notes/fp8-capacity/">What happened when I gave BF16 twice the memory</a>
+    </div>}
+    {audio && <div class="rs-sources">
+      <a href="/fp8/#notes">All nine notes</a>
+      <a href="/data/fp8.json">Series tables (JSON)</a>
+      <a href="/fp8/#evidence">Check the numbers</a>
+      <a href="/fp8-research-brief.pdf">Brief (PDF)</a>
+    </div>}
     {voice && <div class="rs-sources">
       <a href="/duplex/#notes">All seven notes</a>
       <a href="/data/duplex.json">Series tables (JSON)</a>

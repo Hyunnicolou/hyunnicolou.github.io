@@ -1,0 +1,90 @@
+---
+import Journal from '../layouts/Journal.astro';
+import {visibleNotes,notePath,minutes} from '../lib/posts';
+import {fp8,fp8Order} from '../lib/fp8';
+import '../styles/rsi.css';
+import '../styles/fp8.css';
+
+const series=fp8Order(await visibleNotes());
+const choices=[60,180,300].map(duration=>{
+  const rows=fp8.capacity.natural.filter(x=>x.round==='repeat'&&x.duration===duration);
+  return {duration,blocks:rows[0].inputBlocks!,arms:['B1024','F1024','B2048'].map((id,i)=>({
+    label:['BF16 · 1 GiB','FP8 · 1 GiB','BF16 · 2 GiB'][i],time:rows.find(x=>x.mode===id)!.wait95
+  }))};
+});
+---
+<Journal title="FP8 audio inference" active="FP8" summary="Nine notes by Jiaqi Guo on Voxtral, memory pressure, attention precision and word error rate. Explore the measured controls and the predictions that failed.">
+  <article class="rs-guide fp-guide">
+    <header class="rs-opening">
+      <div>
+        <div class="rubric">Research series · Jiaqi Guo</div>
+        <h1>FP8 audio inference</h1>
+        <p>At startup, Voxtral could cache twice as many tokens. Our short clips finished no faster. What happens when six long recordings share one GiB?</p>
+        <div class="mini-actions">
+          <a href="#notes">Nine notes ↓</a><a href="/fp8-research-brief.pdf">Research brief (PDF)</a><a href="#evidence">Data and checks ↓</a>
+        </div>
+      </div>
+      <figure aria-labelledby="fp-snapshot" class="fp-snapshot">
+        <figcaption id="fp-snapshot">How long until the scheduler starts?</figcaption>
+        <fieldset>
+          <legend>Choose a recording length</legend>
+          {choices.map(({duration},i)=><Fragment>
+            <input type="radio" class="sr-only" name="duration" id={'dur-'+duration} checked={i===1} aria-controls={'times-'+duration}/>
+            <label for={'dur-'+duration}>{duration/60} min</label>
+          </Fragment>)}
+          <section class="fp-times" aria-live="polite" aria-atomic="true">
+            {choices.map(({duration,blocks,arms},i)=><div id={'times-'+duration}>
+              {arms.map(a=><div><span>{a.label}</span><strong>{a.time.toFixed(3)} s</strong></div>)}
+              <p>{blocks.toLocaleString('en-US')} input blocks per burst. {[
+                'All three pools can hold the prompts.',
+                'Only the two larger pools can hold all six prompts.',
+                'Even the larger pools have to process the prompts in stages.'
+              ][i]}</p>
+            </div>)}
+          </section>
+        </fieldset>
+        <p>Initial wait at p95 · 18 clips per length · A100 · three bursts of six. First text can arrive much later.</p>
+        <a href="/notes/fp8-capacity/#figure">Compare time to first token →</a>
+      </figure>
+    </header>
+    <section class="rs-intro">
+      <h2>Where to start</h2>
+      <div>
+        <p>I’m the first author of a <a href="https://github.com/Hyunnicolou/fp8-kv-audio-llm">public manuscript on audio language models</a>. Our <a href="/notes/fp8-voxtral/">short H100 sweep</a> measured completed requests per second. In a separate A100 study I looked at when work starts, when text appears and when each batch finishes.</p>
+        <p>For inference engineering, start with <a href="/notes/fp8-capacity/">the memory control</a> and <a href="/notes/fp8-first-token/">the prediction it missed</a>. For numerical precision, try <a href="/notes/fp8-keys/">the random channel selection</a>. For evaluation, see how <a href="/notes/fp8-calibration/">77 transcripts changed without moving word error rate</a>.</p>
+      </div>
+    </section>
+    <section id="notes" aria-labelledby="fp-notes">
+      <h2 id="fp-notes">From a throughput claim to a transcript</h2>
+      <ol>
+        {series.map(({note,number,label})=><li>
+          <span class="rs-number" aria-hidden="true">{number}</span>
+          <div>
+            <div class="rs-type">{label} <span>·</span> {minutes(note)} min read</div>
+            <h3><a href={notePath(note)}>{note.data.title}</a></h3>
+            <p>{note.data.description}</p>
+          </div>
+          <a class="rs-file" href={notePath(note)+'#figure'} aria-label={'Figure for '+note.data.title}>Figure ↗</a>
+        </li>)}
+      </ol>
+    </section>
+    <section class="rs-intro" id="evidence">
+      <h2>Check the numbers</h2>
+      <div>
+        <p>I revisited saved measurements from experiments on <a href="https://www.openslr.org/12/">LibriSpeech</a> and <a href="https://arxiv.org/abs/1805.04699">TED-LIUM 3</a>. The tables keep the H100 and A100 runs separate. In particular, a kernel replay, a Transformers cache simulation and a timed vLLM call answer different questions.</p>
+        <div class="mini-actions"><a href="/data/fp8.json" download="fp8.json">Nine tables (JSON) ↓</a><a href="/data/fp8/check.py" download="check.py">Python checker ↓</a><a href="/fp8-research-brief.pdf">Brief (PDF)</a></div>
+        <p>Save both data and checker in the same folder. Run this command with Python 3.10 or later. It needs no packages, network connection or GPU.</p>
+        <pre><code>python3 -B check.py fp8.json</code></pre>
+        <p>The checker recomputes rates, capacity, contrasts and edit counts from the published aggregates. Individual timestamps, audio and predictions are excluded. The checker cannot rerun inference, recover request percentiles or rebuild the archived bootstrap intervals.</p>
+      </div>
+    </section>
+    <section class="rs-intro">
+      <h2>Sources and scope</h2>
+      <div>
+        <p>The <a href={fp8.credit.source}>public study data</a> are by Guo Jiaqi, Sun Ying, Wu Yue, and Guo Fengyi, under <a href={fp8.credit.license}>CC BY 4.0</a>. I selected and reanalyzed the H100 tables. The A100 comparisons are separate follow-up measurements. These are my research notes. The manuscript is linked in its public form.</p>
+        <p>I used AI tools to help organize records, write code, check calculations and edit the English. The series reports measured timings and numerical comparisons. It contains no human listening ratings or estimates of live service performance.</p>
+        <div class="mini-actions"><a href="/research/#audio-inference">Research and code →</a><a href="/duplex/">Full-duplex speech →</a><a href="/rsi/">Recursive self-improvement →</a></div>
+      </div>
+    </section>
+  </article>
+</Journal>

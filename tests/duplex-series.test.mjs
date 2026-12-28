@@ -14,7 +14,7 @@ const url=id=>'/notes/'+id+'/';
 const html=id=>read('notes/'+id+'/index.html');
 const keys=['loss','selection','port','latency','synthesis','roles','cut'];
 
-test('The public index follows the feed, note routes and both reading orders',()=>{
+test('The public index follows the feed, note routes and all reading orders',()=>{
   assert.equal(pub.version,1);
   const ids=pub.notes.map(n=>n.slug);
   assert.deepEqual([...ids].sort(),readdirSync('docs/notes').sort());
@@ -22,7 +22,7 @@ test('The public index follows the feed, note routes and both reading orders',()
   assert.equal(pub.notes.filter(n=>n.featured).length,1);
   const feed=read('rss.xml');
   assert.deepEqual(pub.notes.map(n=>n.url),[...feed.matchAll(/<item>\s*<title>[\s\S]*?<link>([^<>]+)<\/link>/g)].map(m=>m[1]));
-  assert.deepEqual(pub.series.map(s=>s.id),['duplex','rsi']);
+  assert.deepEqual(pub.series.map(s=>s.id),['duplex','rsi','fp8']);
   for(const item of pub.notes){
     assert.equal(item.url,host+url(item.slug));
     assert(item.title&&item.summary&&item.date&&item.author&&item.topic&&item.minutes>0);

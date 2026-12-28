@@ -304,3 +304,24 @@ input[type=range]{width:100%;min-width:0;margin:0;height:33px;accent-color:var(-
 @media(max-width:345px){
   .header:not(.front) .github{display:none}
 }
+@media(min-width:661px) and (max-width:960px){
+  .header:not(.front) .topline{gap:10px}
+  .header:not(.front) nav{gap:12px}
+  .header:not(.front) .rss span{display:none}
+  .header:not(.front) .small-name{font-size:30px}
+}
+@media(min-width:661px) and (max-width:780px){
+  .header:not(.front) .github{display:none}
+  .header:not(.front) nav{gap:10px;font-size:13px}
+  .header:not(.front) .small-name{font-size:27px}
+}
+@media(min-width:521px) and (max-width:660px){
+  .header:not(.front) nav{max-width:none;gap:12px}
+}
+@media(max-width:520px){
+  .header:not(.front) .github{display:none}
+  .header:not(.front) nav{gap:6px;font-size:13px}
+}
+@media(max-width:350px){
+  .header:not(.front) nav{gap:4px;font-size:12px}
+}

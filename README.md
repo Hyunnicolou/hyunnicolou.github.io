@@ -17,6 +17,18 @@ npm run dev
 
 Articles live in `src/notes/`. A note needs a title, description, topic, ISO date and `draft: false` for publication. A single featured article leads the home page. Draft filtering controls the generated pages only. Every file committed to this repository is public.
 
+## FP8 audio inference
+
+The [nine English notes](https://hyunnicolou.github.io/fp8/) start with the corrected H100 throughput sweep. Follow the separate A100 runs through matched cache budgets, prefill delays, numerical controls, calibration and transcription scoring. The [four-page brief](https://hyunnicolou.github.io/fp8-research-brief.pdf) links to each note. All interactive comparisons work with scripts off.
+
+[Download the tables](https://hyunnicolou.github.io/data/fp8.json) and the [offline verifier](https://hyunnicolou.github.io/data/fp8/check.py). With Python 3.10 or newer, use `python3 -B check.py fp8.json` in the download folder. From a built checkout use the following command.
+
+```sh
+python3 -B docs/data/fp8/check.py docs/data/fp8.json
+```
+
+The verifier checks arithmetic on aggregate data. Reconstructing the request traces, recomputing the uncertainty intervals or generating transcripts requires data outside this release. Public H100 data by Guo Jiaqi, Sun Ying, Wu Yue, and Guo Fengyi are [licensed under CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I selected, reorganized and compared measurements from the [study archive](https://github.com/Hyunnicolou/fp8-kv-audio-llm/tree/68b236383ac23c06e650d5a5bce84ab27a2bb118/data) and reported the A100 follow-ups separately.
+
 ## Full-duplex speech
 
 The [seven-part series](https://hyunnicolou.github.io/duplex/) links the [original listening example](https://hyunnicolou.github.io/notes/full-duplex-speech/#mixture) to training, alignment, inference, synthesis and deployment. The [four-page brief](https://hyunnicolou.github.io/duplex-research-brief.pdf) is a short reading route. The derived tables combine existing public measurements and explicitly labeled arithmetic examples. The offline checker reads the build output without a model or audio.

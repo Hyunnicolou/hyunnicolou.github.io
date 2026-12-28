@@ -1,0 +1,51 @@
+---
+import {fp8,type Key} from '../lib/fp8';
+import {fp8Figure} from '../lib/fp8-figures';
+import '../styles/rsi-figures.css';
+import '../styles/fp8-figures.css';
+interface Props {chapter:Key}
+const {chapter}=Astro.props;
+const chart=fp8Figure(chapter);
+---
+<figure class="rs-figure fp-chart" id="figure" data-fp8={chapter}>
+  <fieldset>
+    <legend>{chart.title}</legend>
+    <p class="fp-method">{chart.method}</p>
+    <div class="rs-options" data-options={chart.panels.length}>
+      {chart.panels.map((p,i)=><Fragment>
+        <input class="sr-only" type="radio" name="fp8-view" id={'fp-choice-'+i} checked={i===(chart.initial??0)} aria-controls={'view-'+i}/>
+        <label for={'fp-choice-'+i}>{p.label}</label>
+      </Fragment>)}
+      <div class="rs-panels" aria-live="polite" aria-atomic="true">
+        {chart.panels.map((p,i)=><div class="rs-panel" id={'view-'+i}>
+          <strong>{p.headline}</strong>
+          {p.segments && <div class="fp-ratio">{p.segments.map((v,k)=>
+            <span style={{width:v.toFixed(2)+'%'}}>{['Rotation','Activations'][k]} {v.toFixed(1)}%</span>)}</div>}
+          {p.bars && <div class="fp-bars">{p.bars.map(t=>
+            <div>
+              <span>{t.name}</span>
+              <span class="rs-track" aria-hidden="true"><span class:list={['rs-bar',{negative:t.warm}]} style={{left:'0%',width:(t.value*100/t.max).toFixed(3)+'%'}}></span></span>
+              <span>{t.text}</span>
+            </div>)}</div>}
+          {p.header && p.rows && <table>
+            <thead><tr>{p.header.map(h=><th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{p.rows.map(row=><tr>{row.map((v,j)=>j===0&&chapter!=='calibration'?<th scope="row">{v}</th>:<td>{v}</td>)}</tr>)}</tbody>
+          </table>}
+          <p>{p.detail}</p>
+        </div>)}
+      </div>
+    </div>
+  </fieldset>
+  {chapter==='tails' && <details id="limits">
+    <summary>Vary the timing limits on the same 54 clips</summary>
+    <p>Each cell counts BF16 / FP8 passes at 1 GiB. Rows limit time to first token. Columns limit mean token spacing. All 16 rules require natural termination.</p>
+    <table>
+      <thead><tr><th scope="col">TTFT</th>{[20,30,40,50].map(ms=><th scope="col">{ms} ms</th>)}</tr></thead>
+      <tbody>{[2,4,8,16].map(s=><tr><th scope="row">{s} s</th>
+        {fp8.tails.passSensitivity.filter(x=>x.firstSeconds===s).map(x=>
+          <td class:list={[{chosen:s===8&&x.spacingMs===40}]}>{x.passes.join(' / ')}</td>)}
+      </tr>)}</tbody>
+    </table>
+    <p>The original 8 s and 40 ms rule gave 33 and 45 passes. The other choices are post hoc checks.</p>
+  </details>}
+</figure>

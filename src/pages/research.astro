@@ -39,7 +39,8 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <p class="credits">Guo Jiaqi, Sun Ying, Wu Yue and Guo Fengyi</p>
     <p>As first author, I studied how storing the key-value cache at lower precision affects audio language models. We evaluated transcription quality across four models and measured cache capacity and request throughput separately for Voxtral.</p>
     <p>The startup log showed twice as many token slots. In a separate short-audio benchmark, the extra capacity brought no throughput gain. The public data make it possible to check every reported mean in that sweep.</p>
-    <div class="mini-actions">{published.has('fp8-voxtral') && <a href="/notes/fp8-voxtral/">Read the analysis</a>}<a href={links.repo}>Manuscript and code ↗</a><a href={links.dataset}>Data ↗</a></div></div>
+    <p>My follow-up on an A100 asked what happens when the cache fills. In bursts of six three-minute clips, giving BF16 twice the memory brought its first-token latency close to FP8’s. I also looked at where <a href="/notes/fp8-first-token/">that explanation falls short</a>.</p>
+    <div class="mini-actions"><a href="/fp8/">Nine FP8 notes</a><a href="/fp8-research-brief.pdf">Inference brief (PDF)</a><a href="/notes/fp8-capacity/">Capacity controls</a>{published.has('fp8-voxtral') && <a href="/notes/fp8-voxtral/">Read the analysis</a>}<a href={links.repo}>Manuscript and code ↗</a><a href={links.dataset}>Data ↗</a></div></div>
   </section>
   <section class="work" id="computer-vision">
     <aside>Electronics, 2021</aside>

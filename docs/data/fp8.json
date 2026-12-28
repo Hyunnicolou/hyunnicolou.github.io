@@ -1,0 +1,3216 @@
+{
+  "version": 1,
+  "title": "FP8 audio inference",
+  "home": "https://hyunnicolou.github.io/fp8/",
+  "credit": {
+    "source": "https://github.com/Hyunnicolou/fp8-kv-audio-llm/tree/68b236383ac23c06e650d5a5bce84ab27a2bb118/data",
+    "authors": "Guo Jiaqi, Sun Ying, Wu Yue, and Guo Fengyi",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Selected and reaggregated the public H100 results. The A100 tables are separate summaries of follow-up observations. No speech, predictions or request logs are distributed."
+  },
+  "units": {
+    "latency": "Seconds unless marked ms. Linear percentiles. Wait runs from queue entry to first scheduling, TTFT from arrival to first token. Post measures first scheduling to first token on each request, then takes the percentile. Last starts at queue entry. Elapsed sums one duration per blocking call.",
+    "pass": "Natural stop with TTFT at most 8 s and per-request mean inter-token spacing at most 40 ms. No last-token limit.",
+    "errors": "Word substitutions + deletions + insertions. A delta in pp is 100 times (second errors minus first errors) / reference words. Intervals are archived paired 95% bootstrap intervals, not recomputed from this summary.",
+    "unitsOfAnalysis": "Load uses 64 requests per pass including four repeats. Capacity fixed uses device p95 values on the same 18 clips per duration. Natural initial and repeat cover the same 54 clips. Mixed uses nine new six-request bursts. Pass sensitivity reuses the initial 54 clips at 1 GiB.",
+    "splits": "clean and other are LibriSpeech test-clean and test-other. Natural and mixed A100 timings use TED-LIUM 3. The S, D and I counts follow the archived word normalization except for the separate sensitivity table.",
+    "a100": "Voxtral Mini 3B with vLLM 0.19.1 and FlashInfer for offline burst timing. Each pool is a KV allocation. B = BF16, F = E4M3, number = MiB. Each block stores 16 positions. Short-form calibration, channel controls and Qwen2-Audio scoring use separate HF reference paths."
+  },
+  "h100": {
+    "clips": 100,
+    "maxSequences": 4,
+    "context": 2048,
+    "outputLimit": 256,
+    "rateUnit": "Each entry is completed requests per second for one run, rounded in the source.",
+    "sweep": [
+      {
+        "clients": 1,
+        "bf16": [
+          3.13,
+          3.33,
+          3.32
+        ],
+        "fp8": [
+          2.88,
+          3.1,
+          3.1
+        ]
+      },
+      {
+        "clients": 4,
+        "bf16": [
+          11.3,
+          11.73,
+          11.89
+        ],
+        "fp8": [
+          11.03,
+          11.07,
+          11.05
+        ]
+      },
+      {
+        "clients": 8,
+        "bf16": [
+          12.68,
+          12.8,
+          12.64
+        ],
+        "fp8": [
+          11.67,
+          11.67,
+          11.7
+        ]
+      },
+      {
+        "clients": 16,
+        "bf16": [
+          12.51,
+          12.31,
+          12.47
+        ],
+        "fp8": [
+          11.61,
+          11.63,
+          11.6
+        ]
+      },
+      {
+        "clients": 32,
+        "bf16": [
+          12.16,
+          12.37,
+          12.19
+        ],
+        "fp8": [
+          11.43,
+          11.41,
+          11.44
+        ]
+      }
+    ]
+  },
+  "load": {
+    "requestsPerPass": 64,
+    "uniqueRecordings": 60,
+    "repeats": 3,
+    "poolMiB": 1024,
+    "runs": [
+      {
+        "burst": 1,
+        "format": "B",
+        "repeat": 1,
+        "wait95": 0.000024,
+        "ttft95": 0.371816,
+        "post95": 0.3525,
+        "spacing95ms": 19.288839,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 897.07099,
+        "sampledPreemptions": 0,
+        "peak": 0.943119
+      },
+      {
+        "burst": 2,
+        "format": "B",
+        "repeat": 1,
+        "wait95": 0.005888,
+        "ttft95": 0.557832,
+        "post95": 0.548884,
+        "spacing95ms": 19.395029,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 675.591497,
+        "sampledPreemptions": 1,
+        "peak": 0.998165
+      },
+      {
+        "burst": 4,
+        "format": "B",
+        "repeat": 1,
+        "wait95": 19.652763,
+        "ttft95": 19.988215,
+        "post95": 0.634861,
+        "spacing95ms": 44.730901,
+        "stops": 62,
+        "passCount": 48,
+        "passSeconds": 582.636516,
+        "sampledPreemptions": 7,
+        "peak": 0.998165
+      },
+      {
+        "burst": 8,
+        "format": "B",
+        "repeat": 1,
+        "wait95": 43.470033,
+        "ttft95": 43.900898,
+        "post95": 0.632816,
+        "spacing95ms": 40.262536,
+        "stops": 62,
+        "passCount": 25,
+        "passSeconds": 556.671088,
+        "sampledPreemptions": 9,
+        "peak": 1
+      },
+      {
+        "burst": 16,
+        "format": "B",
+        "repeat": 1,
+        "wait95": 83.807898,
+        "ttft95": 84.414345,
+        "post95": 0.634882,
+        "spacing95ms": 31.154471,
+        "stops": 62,
+        "passCount": 12,
+        "passSeconds": 543.656482,
+        "sampledPreemptions": 6,
+        "peak": 1
+      },
+      {
+        "burst": 32,
+        "format": "B",
+        "repeat": 1,
+        "wait95": 239.47084,
+        "ttft95": 240.109157,
+        "post95": 0.635879,
+        "spacing95ms": 19.498508,
+        "stops": 62,
+        "passCount": 5,
+        "passSeconds": 544.820682,
+        "sampledPreemptions": 4,
+        "peak": 1
+      },
+      {
+        "burst": 64,
+        "format": "B",
+        "repeat": 1,
+        "wait95": 494.554812,
+        "ttft95": 495.193248,
+        "post95": 0.637656,
+        "spacing95ms": 21.489431,
+        "stops": 62,
+        "passCount": 2,
+        "passSeconds": 539.277962,
+        "sampledPreemptions": 4,
+        "peak": 0.998165
+      },
+      {
+        "burst": 1,
+        "format": "B",
+        "repeat": 2,
+        "wait95": 0.000023,
+        "ttft95": 0.371263,
+        "post95": 0.352205,
+        "spacing95ms": 19.652045,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 895.962191,
+        "sampledPreemptions": 0,
+        "peak": 0.944954
+      },
+      {
+        "burst": 2,
+        "format": "B",
+        "repeat": 2,
+        "wait95": 0.005825,
+        "ttft95": 0.560074,
+        "post95": 0.551096,
+        "spacing95ms": 19.03549,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 657.996244,
+        "sampledPreemptions": 1,
+        "peak": 0.990826
+      },
+      {
+        "burst": 4,
+        "format": "B",
+        "repeat": 2,
+        "wait95": 18.981471,
+        "ttft95": 19.317778,
+        "post95": 0.636881,
+        "spacing95ms": 44.241611,
+        "stops": 62,
+        "passCount": 48,
+        "passSeconds": 568.850842,
+        "sampledPreemptions": 7,
+        "peak": 0.998165
+      },
+      {
+        "burst": 8,
+        "format": "B",
+        "repeat": 2,
+        "wait95": 42.500647,
+        "ttft95": 42.869383,
+        "post95": 0.633575,
+        "spacing95ms": 39.852414,
+        "stops": 62,
+        "passCount": 26,
+        "passSeconds": 550.938698,
+        "sampledPreemptions": 9,
+        "peak": 1
+      },
+      {
+        "burst": 16,
+        "format": "B",
+        "repeat": 2,
+        "wait95": 81.701145,
+        "ttft95": 82.335318,
+        "post95": 0.633527,
+        "spacing95ms": 30.881315,
+        "stops": 62,
+        "passCount": 12,
+        "passSeconds": 532.048747,
+        "sampledPreemptions": 6,
+        "peak": 1
+      },
+      {
+        "burst": 32,
+        "format": "B",
+        "repeat": 2,
+        "wait95": 235.074725,
+        "ttft95": 235.708962,
+        "post95": 0.633561,
+        "spacing95ms": 18.895003,
+        "stops": 62,
+        "passCount": 5,
+        "passSeconds": 531.381244,
+        "sampledPreemptions": 4,
+        "peak": 1
+      },
+      {
+        "burst": 64,
+        "format": "B",
+        "repeat": 2,
+        "wait95": 485.901357,
+        "ttft95": 486.53601,
+        "post95": 0.633114,
+        "spacing95ms": 18.96794,
+        "stops": 62,
+        "passCount": 2,
+        "passSeconds": 530.121629,
+        "sampledPreemptions": 4,
+        "peak": 0.998165
+      },
+      {
+        "burst": 1,
+        "format": "B",
+        "repeat": 3,
+        "wait95": 0.000026,
+        "ttft95": 0.372689,
+        "post95": 0.35282,
+        "spacing95ms": 19.107659,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 894.277942,
+        "sampledPreemptions": 0,
+        "peak": 0.943119
+      },
+      {
+        "burst": 2,
+        "format": "B",
+        "repeat": 3,
+        "wait95": 0.005856,
+        "ttft95": 0.561327,
+        "post95": 0.552814,
+        "spacing95ms": 19.117622,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 656.610781,
+        "sampledPreemptions": 1,
+        "peak": 0.998165
+      },
+      {
+        "burst": 4,
+        "format": "B",
+        "repeat": 3,
+        "wait95": 18.667448,
+        "ttft95": 19.005704,
+        "post95": 0.637467,
+        "spacing95ms": 44.488504,
+        "stops": 62,
+        "passCount": 48,
+        "passSeconds": 560.844279,
+        "sampledPreemptions": 7,
+        "peak": 0.998165
+      },
+      {
+        "burst": 8,
+        "format": "B",
+        "repeat": 3,
+        "wait95": 42.356031,
+        "ttft95": 42.727331,
+        "post95": 0.635659,
+        "spacing95ms": 39.562616,
+        "stops": 62,
+        "passCount": 26,
+        "passSeconds": 546.27751,
+        "sampledPreemptions": 9,
+        "peak": 0.998165
+      },
+      {
+        "burst": 16,
+        "format": "B",
+        "repeat": 3,
+        "wait95": 81.935779,
+        "ttft95": 82.574424,
+        "post95": 0.635992,
+        "spacing95ms": 30.697621,
+        "stops": 62,
+        "passCount": 12,
+        "passSeconds": 529.517367,
+        "sampledPreemptions": 6,
+        "peak": 0.998165
+      },
+      {
+        "burst": 32,
+        "format": "B",
+        "repeat": 3,
+        "wait95": 241.773274,
+        "ttft95": 242.404798,
+        "post95": 0.63498,
+        "spacing95ms": 20.667919,
+        "stops": 62,
+        "passCount": 5,
+        "passSeconds": 536.75195,
+        "sampledPreemptions": 4,
+        "peak": 0.99633
+      },
+      {
+        "burst": 64,
+        "format": "B",
+        "repeat": 3,
+        "wait95": 486.798477,
+        "ttft95": 487.434288,
+        "post95": 0.633331,
+        "spacing95ms": 18.964347,
+        "stops": 62,
+        "passCount": 2,
+        "passSeconds": 530.780127,
+        "sampledPreemptions": 4,
+        "peak": 0.998165
+      },
+      {
+        "burst": 1,
+        "format": "F",
+        "repeat": 1,
+        "wait95": 0.000025,
+        "ttft95": 0.396435,
+        "post95": 0.377159,
+        "spacing95ms": 19.215944,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 899.687757,
+        "sampledPreemptions": 0,
+        "peak": 0.472044
+      },
+      {
+        "burst": 2,
+        "format": "F",
+        "repeat": 1,
+        "wait95": 0.005942,
+        "ttft95": 0.590728,
+        "post95": 0.582991,
+        "spacing95ms": 21.959004,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 656.580429,
+        "sampledPreemptions": 0,
+        "peak": 0.593951
+      },
+      {
+        "burst": 4,
+        "format": "F",
+        "repeat": 1,
+        "wait95": 0.012335,
+        "ttft95": 1.03579,
+        "post95": 1.030271,
+        "spacing95ms": 19.592716,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 439.385242,
+        "sampledPreemptions": 0,
+        "peak": 0.907424
+      },
+      {
+        "burst": 8,
+        "format": "F",
+        "repeat": 1,
+        "wait95": 0.340482,
+        "ttft95": 14.257115,
+        "post95": 14.11486,
+        "spacing95ms": 29.033142,
+        "stops": 62,
+        "passCount": 54,
+        "passSeconds": 365.794529,
+        "sampledPreemptions": 19,
+        "peak": 1
+      },
+      {
+        "burst": 16,
+        "format": "F",
+        "repeat": 1,
+        "wait95": 23.087718,
+        "ttft95": 34.796155,
+        "post95": 34.704814,
+        "spacing95ms": 26.648271,
+        "stops": 62,
+        "passCount": 27,
+        "passSeconds": 336.599062,
+        "sampledPreemptions": 39,
+        "peak": 1
+      },
+      {
+        "burst": 32,
+        "format": "F",
+        "repeat": 1,
+        "wait95": 82.02143,
+        "ttft95": 99.405013,
+        "post95": 98.966513,
+        "spacing95ms": 24.739758,
+        "stops": 62,
+        "passCount": 13,
+        "passSeconds": 257.482168,
+        "sampledPreemptions": 41,
+        "peak": 0.999083
+      },
+      {
+        "burst": 64,
+        "format": "F",
+        "repeat": 1,
+        "wait95": 150.260255,
+        "ttft95": 211.095945,
+        "post95": 63.09504,
+        "spacing95ms": 25.53074,
+        "stops": 62,
+        "passCount": 7,
+        "passSeconds": 253.26483,
+        "sampledPreemptions": 53,
+        "peak": 1
+      },
+      {
+        "burst": 1,
+        "format": "F",
+        "repeat": 2,
+        "wait95": 0.000022,
+        "ttft95": 0.39582,
+        "post95": 0.376878,
+        "spacing95ms": 18.661958,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 867.98421,
+        "sampledPreemptions": 0,
+        "peak": 0.471127
+      },
+      {
+        "burst": 2,
+        "format": "F",
+        "repeat": 2,
+        "wait95": 0.005832,
+        "ttft95": 0.594588,
+        "post95": 0.586103,
+        "spacing95ms": 18.309732,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 625.707644,
+        "sampledPreemptions": 0,
+        "peak": 0.593951
+      },
+      {
+        "burst": 4,
+        "format": "F",
+        "repeat": 2,
+        "wait95": 0.01227,
+        "ttft95": 1.041311,
+        "post95": 1.035846,
+        "spacing95ms": 19.309889,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 430.97384,
+        "sampledPreemptions": 0,
+        "peak": 0.909258
+      },
+      {
+        "burst": 8,
+        "format": "F",
+        "repeat": 2,
+        "wait95": 0.344494,
+        "ttft95": 13.814572,
+        "post95": 13.811507,
+        "spacing95ms": 28.356443,
+        "stops": 62,
+        "passCount": 54,
+        "passSeconds": 355.826595,
+        "sampledPreemptions": 19,
+        "peak": 1
+      },
+      {
+        "burst": 16,
+        "format": "F",
+        "repeat": 2,
+        "wait95": 22.820946,
+        "ttft95": 34.729521,
+        "post95": 34.422126,
+        "spacing95ms": 26.509101,
+        "stops": 62,
+        "passCount": 27,
+        "passSeconds": 327.680333,
+        "sampledPreemptions": 39,
+        "peak": 1
+      },
+      {
+        "burst": 32,
+        "format": "F",
+        "repeat": 2,
+        "wait95": 81.014993,
+        "ttft95": 97.788127,
+        "post95": 97.298811,
+        "spacing95ms": 24.333079,
+        "stops": 62,
+        "passCount": 13,
+        "passSeconds": 252.720964,
+        "sampledPreemptions": 41,
+        "peak": 1
+      },
+      {
+        "burst": 64,
+        "format": "F",
+        "repeat": 2,
+        "wait95": 146.319787,
+        "ttft95": 206.790014,
+        "post95": 64.140892,
+        "spacing95ms": 24.556507,
+        "stops": 62,
+        "passCount": 7,
+        "passSeconds": 248.42611,
+        "sampledPreemptions": 53,
+        "peak": 0.999083
+      },
+      {
+        "burst": 1,
+        "format": "F",
+        "repeat": 3,
+        "wait95": 0.000024,
+        "ttft95": 0.394609,
+        "post95": 0.375538,
+        "spacing95ms": 19.379511,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 893.78592,
+        "sampledPreemptions": 0,
+        "peak": 0.471127
+      },
+      {
+        "burst": 2,
+        "format": "F",
+        "repeat": 3,
+        "wait95": 0.006348,
+        "ttft95": 0.591217,
+        "post95": 0.580755,
+        "spacing95ms": 19.151241,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 651.457235,
+        "sampledPreemptions": 0,
+        "peak": 0.590284
+      },
+      {
+        "burst": 4,
+        "format": "F",
+        "repeat": 3,
+        "wait95": 0.013145,
+        "ttft95": 1.032538,
+        "post95": 1.026639,
+        "spacing95ms": 20.327625,
+        "stops": 62,
+        "passCount": 62,
+        "passSeconds": 446.74277,
+        "sampledPreemptions": 0,
+        "peak": 0.905591
+      },
+      {
+        "burst": 8,
+        "format": "F",
+        "repeat": 3,
+        "wait95": 0.343952,
+        "ttft95": 14.249522,
+        "post95": 14.246214,
+        "spacing95ms": 28.707247,
+        "stops": 62,
+        "passCount": 54,
+        "passSeconds": 366.426969,
+        "sampledPreemptions": 19,
+        "peak": 1
+      },
+      {
+        "burst": 16,
+        "format": "F",
+        "repeat": 3,
+        "wait95": 23.31234,
+        "ttft95": 35.904704,
+        "post95": 35.622624,
+        "spacing95ms": 27.597549,
+        "stops": 62,
+        "passCount": 27,
+        "passSeconds": 339.065232,
+        "sampledPreemptions": 39,
+        "peak": 1
+      },
+      {
+        "burst": 32,
+        "format": "F",
+        "repeat": 3,
+        "wait95": 84.19329,
+        "ttft95": 101.726577,
+        "post95": 101.240376,
+        "spacing95ms": 25.456437,
+        "stops": 62,
+        "passCount": 13,
+        "passSeconds": 263.58084,
+        "sampledPreemptions": 41,
+        "peak": 0.999083
+      },
+      {
+        "burst": 64,
+        "format": "F",
+        "repeat": 3,
+        "wait95": 151.045905,
+        "ttft95": 213.450514,
+        "post95": 64.412975,
+        "spacing95ms": 25.730941,
+        "stops": 62,
+        "passCount": 7,
+        "passSeconds": 257.057757,
+        "sampledPreemptions": 53,
+        "peak": 1
+      }
+    ]
+  },
+  "capacity": {
+    "shape": [
+      30,
+      2,
+      16,
+      8,
+      128
+    ],
+    "scheduleBudget": 8192,
+    "context": 8448,
+    "fixedTokens": 64,
+    "fixed": [
+      {
+        "duration": 60,
+        "mode": "B1024",
+        "blocks": 546,
+        "prompt": 1133,
+        "waitByDevice": [
+          0.026502,
+          0.026316,
+          0.026111
+        ],
+        "ttftByDevice": [
+          0.543698,
+          0.55711,
+          0.567317
+        ]
+      },
+      {
+        "duration": 60,
+        "mode": "F512",
+        "blocks": 546,
+        "prompt": 1133,
+        "waitByDevice": [
+          0.026114,
+          0.025276,
+          0.026083
+        ],
+        "ttftByDevice": [
+          0.563109,
+          0.569133,
+          0.573065
+        ]
+      },
+      {
+        "duration": 60,
+        "mode": "B2048",
+        "blocks": 1092,
+        "prompt": 1133,
+        "waitByDevice": [
+          0.025852,
+          0.024921,
+          0.025572
+        ],
+        "ttftByDevice": [
+          0.547763,
+          0.55028,
+          0.560771
+        ]
+      },
+      {
+        "duration": 60,
+        "mode": "F1024",
+        "blocks": 1092,
+        "prompt": 1133,
+        "waitByDevice": [
+          0.026026,
+          0.024673,
+          0.026608
+        ],
+        "ttftByDevice": [
+          0.56124,
+          0.563523,
+          0.576766
+        ]
+      },
+      {
+        "duration": 180,
+        "mode": "B1024",
+        "blocks": 546,
+        "prompt": 2633,
+        "waitByDevice": [
+          1.816868,
+          1.823141,
+          1.848114
+        ],
+        "ttftByDevice": [
+          2.446013,
+          2.456047,
+          2.4826
+        ]
+      },
+      {
+        "duration": 180,
+        "mode": "F512",
+        "blocks": 546,
+        "prompt": 2633,
+        "waitByDevice": [
+          1.879481,
+          1.874881,
+          1.933266
+        ],
+        "ttftByDevice": [
+          2.541257,
+          2.542221,
+          2.594169
+        ]
+      },
+      {
+        "duration": 180,
+        "mode": "B2048",
+        "blocks": 1092,
+        "prompt": 2633,
+        "waitByDevice": [
+          0.058988,
+          0.060223,
+          0.058845
+        ],
+        "ttftByDevice": [
+          1.296387,
+          1.295755,
+          1.276098
+        ]
+      },
+      {
+        "duration": 180,
+        "mode": "F1024",
+        "blocks": 1092,
+        "prompt": 2633,
+        "waitByDevice": [
+          0.057722,
+          0.059572,
+          0.058075
+        ],
+        "ttftByDevice": [
+          1.346967,
+          1.345405,
+          1.344902
+        ]
+      },
+      {
+        "duration": 300,
+        "mode": "B1024",
+        "blocks": 546,
+        "prompt": 4133,
+        "waitByDevice": [
+          3.905573,
+          3.955371,
+          3.970034
+        ],
+        "ttftByDevice": [
+          4.432153,
+          4.492069,
+          4.500795
+        ]
+      },
+      {
+        "duration": 300,
+        "mode": "F512",
+        "blocks": 546,
+        "prompt": 4133,
+        "waitByDevice": [
+          4.094021,
+          4.09469,
+          3.990252
+        ],
+        "ttftByDevice": [
+          4.671293,
+          4.678551,
+          4.569476
+        ]
+      },
+      {
+        "duration": 300,
+        "mode": "B2048",
+        "blocks": 1092,
+        "prompt": 4133,
+        "waitByDevice": [
+          0.406242,
+          0.404737,
+          0.397991
+        ],
+        "ttftByDevice": [
+          3.288111,
+          3.303204,
+          3.255244
+        ]
+      },
+      {
+        "duration": 300,
+        "mode": "F1024",
+        "blocks": 1092,
+        "prompt": 4133,
+        "waitByDevice": [
+          0.402169,
+          0.406355,
+          0.399996
+        ],
+        "ttftByDevice": [
+          3.41894,
+          3.43118,
+          3.399406
+        ]
+      }
+    ],
+    "naturalLimit": 4096,
+    "natural": [
+      {
+        "round": "initial",
+        "duration": 60,
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 0.029355,
+        "ttft95": 0.571996,
+        "ttft50": 0.547508,
+        "post95": 0.542187,
+        "spacing95ms": 19.492295,
+        "last95": 5.711459,
+        "elapsed": 17.192774,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3597,
+        "errors": 446,
+        "inputBlocks": 426,
+        "durations": [
+          6.09704,
+          5.66403,
+          5.431704
+        ],
+        "terminalSums": [
+          511,
+          512,
+          517
+        ]
+      },
+      {
+        "round": "initial",
+        "duration": 180,
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 19.207269,
+        "ttft95": 19.550177,
+        "ttft50": 6.557971,
+        "post95": 0.634747,
+        "spacing95ms": 29.786673,
+        "last95": 35.905368,
+        "elapsed": 107.137193,
+        "passCount": 9,
+        "caps": 0,
+        "words": 9812,
+        "errors": 1437,
+        "inputBlocks": 990,
+        "durations": [
+          34.78908,
+          35.890673,
+          36.45744
+        ],
+        "terminalSums": [
+          1223,
+          1237,
+          1233
+        ]
+      },
+      {
+        "round": "initial",
+        "duration": 300,
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 124.094788,
+        "ttft95": 124.643544,
+        "ttft50": 29.066999,
+        "post95": 0.702124,
+        "spacing95ms": 113.534008,
+        "last95": 155.374063,
+        "elapsed": 426.885167,
+        "passCount": 6,
+        "caps": 2,
+        "words": 15032,
+        "errors": 5717,
+        "inputBlocks": 1554,
+        "durations": [
+          153.553925,
+          106.905416,
+          166.425826
+        ],
+        "terminalSums": [
+          2104,
+          1947,
+          2144
+        ]
+      },
+      {
+        "round": "initial",
+        "duration": "all",
+        "mode": "B1024",
+        "n": 54,
+        "blocks": 546,
+        "wait95": 87.162347,
+        "ttft95": 87.717492,
+        "ttft50": 0.701216,
+        "post95": 0.685296,
+        "spacing95ms": 36.570858,
+        "last95": 140.045612,
+        "elapsed": 551.215134,
+        "passCount": 33,
+        "caps": 2,
+        "words": 28441,
+        "errors": 7600
+      },
+      {
+        "round": "initial",
+        "duration": 60,
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.027385,
+        "ttft95": 0.581091,
+        "ttft50": 0.558035,
+        "post95": 0.553721,
+        "spacing95ms": 19.684303,
+        "last95": 5.796998,
+        "elapsed": 17.197028,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3597,
+        "errors": 449,
+        "inputBlocks": 426,
+        "durations": [
+          6.166376,
+          5.753103,
+          5.27755
+        ],
+        "terminalSums": [
+          511,
+          512,
+          517
+        ]
+      },
+      {
+        "round": "initial",
+        "duration": 180,
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.063582,
+        "ttft95": 1.360916,
+        "ttft50": 1.169606,
+        "post95": 1.331345,
+        "spacing95ms": 28.119352,
+        "last95": 19.678416,
+        "elapsed": 57.872037,
+        "passCount": 18,
+        "caps": 0,
+        "words": 9812,
+        "errors": 1435,
+        "inputBlocks": 990,
+        "durations": [
+          18.225472,
+          19.919779,
+          19.726786
+        ],
+        "terminalSums": [
+          1223,
+          1237,
+          1233
+        ]
+      },
+      {
+        "round": "initial",
+        "duration": 300,
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.411685,
+        "ttft95": 25.527448,
+        "ttft50": 1.398003,
+        "post95": 25.295895,
+        "spacing95ms": 36.213144,
+        "last95": 80.147464,
+        "elapsed": 214.522404,
+        "passCount": 9,
+        "caps": 2,
+        "words": 15032,
+        "errors": 5726,
+        "inputBlocks": 1554,
+        "durations": [
+          91.593047,
+          44.740825,
+          78.188531
+        ],
+        "terminalSums": [
+          2104,
+          1947,
+          2144
+        ]
+      },
+      {
+        "round": "initial",
+        "duration": "all",
+        "mode": "F1024",
+        "n": 54,
+        "blocks": 1092,
+        "wait95": 0.393329,
+        "ttft95": 22.909579,
+        "ttft50": 1.068511,
+        "post95": 22.534723,
+        "spacing95ms": 28.239156,
+        "last95": 49.632357,
+        "elapsed": 289.591469,
+        "passCount": 45,
+        "caps": 2,
+        "words": 28441,
+        "errors": 7610
+      },
+      {
+        "round": "repeat",
+        "duration": 60,
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 0.029097,
+        "ttft95": 0.571623,
+        "ttft50": 0.54824,
+        "post95": 0.542266,
+        "spacing95ms": 19.893947,
+        "last95": 5.904465,
+        "elapsed": 17.486316,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3597,
+        "errors": 446,
+        "inputBlocks": 426,
+        "durations": [
+          6.066142,
+          5.896369,
+          5.523805
+        ],
+        "terminalSums": [
+          511,
+          512,
+          517
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 180,
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 19.422909,
+        "ttft95": 19.761589,
+        "ttft50": 6.607597,
+        "post95": 0.636399,
+        "spacing95ms": 30.150509,
+        "last95": 36.105616,
+        "elapsed": 108.480256,
+        "passCount": 9,
+        "caps": 0,
+        "words": 9812,
+        "errors": 1437,
+        "inputBlocks": 990,
+        "durations": [
+          35.994317,
+          36.147352,
+          36.338587
+        ],
+        "terminalSums": [
+          1223,
+          1237,
+          1233
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 300,
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 125.349945,
+        "ttft95": 125.901652,
+        "ttft50": 29.829062,
+        "post95": 0.70886,
+        "spacing95ms": 115.196405,
+        "last95": 156.910647,
+        "elapsed": 432.772658,
+        "passCount": 6,
+        "caps": 2,
+        "words": 15032,
+        "errors": 5717,
+        "inputBlocks": 1554,
+        "durations": [
+          154.464248,
+          106.802698,
+          171.505712
+        ],
+        "terminalSums": [
+          2104,
+          1947,
+          2144
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": "all",
+        "mode": "B1024",
+        "n": 54,
+        "blocks": 546,
+        "wait95": 88.340632,
+        "ttft95": 88.897456,
+        "ttft50": 0.701067,
+        "post95": 0.688178,
+        "spacing95ms": 37.388285,
+        "last95": 142.333731,
+        "elapsed": 558.73923,
+        "passCount": 33,
+        "caps": 2,
+        "words": 28441,
+        "errors": 7600
+      },
+      {
+        "round": "repeat",
+        "duration": 60,
+        "mode": "F512",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 0.03059,
+        "ttft95": 0.587445,
+        "ttft50": 0.561002,
+        "post95": 0.556568,
+        "spacing95ms": 19.764619,
+        "last95": 5.899443,
+        "elapsed": 17.433776,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3597,
+        "errors": 449,
+        "inputBlocks": 426,
+        "durations": [
+          6.250951,
+          5.858508,
+          5.324317
+        ],
+        "terminalSums": [
+          511,
+          512,
+          517
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 180,
+        "mode": "F512",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 20.039396,
+        "ttft95": 20.403524,
+        "ttft50": 6.836136,
+        "post95": 0.670879,
+        "spacing95ms": 30.1148,
+        "last95": 36.650129,
+        "elapsed": 109.018869,
+        "passCount": 9,
+        "caps": 0,
+        "words": 9812,
+        "errors": 1432,
+        "inputBlocks": 990,
+        "durations": [
+          36.700861,
+          36.863431,
+          35.454577
+        ],
+        "terminalSums": [
+          1223,
+          1237,
+          1233
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 300,
+        "mode": "F512",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 123.813668,
+        "ttft95": 124.413951,
+        "ttft50": 29.798504,
+        "post95": 0.748632,
+        "spacing95ms": 116.470561,
+        "last95": 160.081813,
+        "elapsed": 431.385324,
+        "passCount": 6,
+        "caps": 2,
+        "words": 15032,
+        "errors": 5730,
+        "inputBlocks": 1554,
+        "durations": [
+          159.39432,
+          107.279785,
+          164.711219
+        ],
+        "terminalSums": [
+          2104,
+          1947,
+          2144
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": "all",
+        "mode": "F512",
+        "n": 54,
+        "blocks": 546,
+        "wait95": 86.486928,
+        "ttft95": 87.087616,
+        "ttft50": 0.732424,
+        "post95": 0.729291,
+        "spacing95ms": 37.26126,
+        "last95": 142.809473,
+        "elapsed": 557.837969,
+        "passCount": 33,
+        "caps": 2,
+        "words": 28441,
+        "errors": 7611
+      },
+      {
+        "round": "repeat",
+        "duration": 60,
+        "mode": "B2048",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.028819,
+        "ttft95": 0.571973,
+        "ttft50": 0.548055,
+        "post95": 0.542764,
+        "spacing95ms": 19.412332,
+        "last95": 5.708953,
+        "elapsed": 17.033254,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3597,
+        "errors": 446,
+        "inputBlocks": 426,
+        "durations": [
+          6.123617,
+          5.656218,
+          5.253419
+        ],
+        "terminalSums": [
+          511,
+          512,
+          517
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 180,
+        "mode": "B2048",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.060604,
+        "ttft95": 1.300006,
+        "ttft50": 1.132578,
+        "post95": 1.275452,
+        "spacing95ms": 27.418044,
+        "last95": 19.45977,
+        "elapsed": 56.990174,
+        "passCount": 18,
+        "caps": 0,
+        "words": 9812,
+        "errors": 1436,
+        "inputBlocks": 990,
+        "durations": [
+          17.679956,
+          19.833855,
+          19.476363
+        ],
+        "terminalSums": [
+          1223,
+          1237,
+          1233
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 300,
+        "mode": "B2048",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.414987,
+        "ttft95": 25.332026,
+        "ttft50": 1.336649,
+        "post95": 25.10603,
+        "spacing95ms": 35.666402,
+        "last95": 80.31237,
+        "elapsed": 215.500049,
+        "passCount": 9,
+        "caps": 2,
+        "words": 15032,
+        "errors": 5718,
+        "inputBlocks": 1554,
+        "durations": [
+          93.540768,
+          43.922266,
+          78.037016
+        ],
+        "terminalSums": [
+          2104,
+          1947,
+          2144
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": "all",
+        "mode": "B2048",
+        "n": 54,
+        "blocks": 1092,
+        "wait95": 0.397421,
+        "ttft95": 22.635231,
+        "ttft50": 1.035885,
+        "post95": 22.256417,
+        "spacing95ms": 27.688445,
+        "last95": 49.576472,
+        "elapsed": 289.523477,
+        "passCount": 45,
+        "caps": 2,
+        "words": 28441,
+        "errors": 7600
+      },
+      {
+        "round": "repeat",
+        "duration": 60,
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.030737,
+        "ttft95": 0.588883,
+        "ttft50": 0.562125,
+        "post95": 0.557334,
+        "spacing95ms": 19.803336,
+        "last95": 5.795112,
+        "elapsed": 17.347311,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3597,
+        "errors": 449,
+        "inputBlocks": 426,
+        "durations": [
+          6.255284,
+          5.73467,
+          5.357357
+        ],
+        "terminalSums": [
+          511,
+          512,
+          517
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 180,
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.061102,
+        "ttft95": 1.359778,
+        "ttft50": 1.174482,
+        "post95": 1.333524,
+        "spacing95ms": 27.324945,
+        "last95": 19.758934,
+        "elapsed": 57.401493,
+        "passCount": 18,
+        "caps": 0,
+        "words": 9812,
+        "errors": 1435,
+        "inputBlocks": 990,
+        "durations": [
+          17.668325,
+          19.915259,
+          19.817908
+        ],
+        "terminalSums": [
+          1223,
+          1237,
+          1233
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 300,
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.411776,
+        "ttft95": 25.741792,
+        "ttft50": 1.401572,
+        "post95": 25.51444,
+        "spacing95ms": 36.369606,
+        "last95": 82.222555,
+        "elapsed": 218.75425,
+        "passCount": 9,
+        "caps": 2,
+        "words": 15032,
+        "errors": 5726,
+        "inputBlocks": 1554,
+        "durations": [
+          93.695815,
+          44.800333,
+          80.258102
+        ],
+        "terminalSums": [
+          2104,
+          1947,
+          2144
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": "all",
+        "mode": "F1024",
+        "n": 54,
+        "blocks": 1092,
+        "wait95": 0.393762,
+        "ttft95": 23.032036,
+        "ttft50": 1.067519,
+        "post95": 22.656613,
+        "spacing95ms": 27.628079,
+        "last95": 50.850611,
+        "elapsed": 293.503054,
+        "passCount": 45,
+        "caps": 2,
+        "words": 28441,
+        "errors": 7610
+      },
+      {
+        "round": "repeat",
+        "duration": 60,
+        "mode": "F4096",
+        "n": 18,
+        "blocks": 4369,
+        "wait95": 0.027681,
+        "ttft95": 0.572976,
+        "ttft50": 0.552969,
+        "post95": 0.544841,
+        "spacing95ms": 19.456762,
+        "last95": 5.826215,
+        "elapsed": 17.160004,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3597,
+        "errors": 449,
+        "inputBlocks": 426,
+        "durations": [
+          6.003593,
+          5.815854,
+          5.340558
+        ],
+        "terminalSums": [
+          511,
+          512,
+          517
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 180,
+        "mode": "F4096",
+        "n": 18,
+        "blocks": 4369,
+        "wait95": 0.061754,
+        "ttft95": 1.363341,
+        "ttft50": 1.179713,
+        "post95": 1.338947,
+        "spacing95ms": 19.858578,
+        "last95": 16.675107,
+        "elapsed": 50.289678,
+        "passCount": 18,
+        "caps": 0,
+        "words": 9812,
+        "errors": 1434,
+        "inputBlocks": 990,
+        "durations": [
+          16.623557,
+          16.975316,
+          16.690804
+        ],
+        "terminalSums": [
+          1223,
+          1237,
+          1232
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 300,
+        "mode": "F4096",
+        "n": 18,
+        "blocks": 4369,
+        "wait95": 0.411803,
+        "ttft95": 2.261724,
+        "ttft50": 1.736831,
+        "post95": 1.876259,
+        "spacing95ms": 20.831543,
+        "last95": 79.840771,
+        "elapsed": 185.575211,
+        "passCount": 16,
+        "caps": 2,
+        "words": 15032,
+        "errors": 5725,
+        "inputBlocks": 1554,
+        "durations": [
+          79.775823,
+          25.130135,
+          80.669253
+        ],
+        "terminalSums": [
+          2104,
+          1947,
+          2144
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": "all",
+        "mode": "F4096",
+        "n": 54,
+        "blocks": 4369,
+        "wait95": 0.396276,
+        "ttft95": 2.242966,
+        "ttft50": 1.06831,
+        "post95": 1.860958,
+        "spacing95ms": 20.503663,
+        "last95": 26.067888,
+        "elapsed": 253.024893,
+        "passCount": 52,
+        "caps": 2,
+        "words": 28441,
+        "errors": 7608
+      },
+      {
+        "round": "repeat",
+        "duration": 60,
+        "mode": "B4096",
+        "n": 18,
+        "blocks": 2184,
+        "wait95": 0.028531,
+        "ttft95": 0.570463,
+        "ttft50": 0.543806,
+        "post95": 0.542656,
+        "spacing95ms": 19.604063,
+        "last95": 5.816895,
+        "elapsed": 17.274948,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3597,
+        "errors": 446,
+        "inputBlocks": 426,
+        "durations": [
+          6.040739,
+          5.798661,
+          5.435548
+        ],
+        "terminalSums": [
+          511,
+          512,
+          517
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 180,
+        "mode": "B4096",
+        "n": 18,
+        "blocks": 2184,
+        "wait95": 0.060615,
+        "ttft95": 1.299972,
+        "ttft50": 1.132444,
+        "post95": 1.275514,
+        "spacing95ms": 20.259064,
+        "last95": 16.793106,
+        "elapsed": 50.310969,
+        "passCount": 18,
+        "caps": 0,
+        "words": 9812,
+        "errors": 1435,
+        "inputBlocks": 990,
+        "durations": [
+          16.57861,
+          16.814524,
+          16.917834
+        ],
+        "terminalSums": [
+          1223,
+          1237,
+          1233
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": 300,
+        "mode": "B4096",
+        "n": 18,
+        "blocks": 2184,
+        "wait95": 0.412665,
+        "ttft95": 2.131061,
+        "ttft50": 1.642919,
+        "post95": 1.74864,
+        "spacing95ms": 20.326232,
+        "last95": 79.503978,
+        "elapsed": 183.745457,
+        "passCount": 16,
+        "caps": 2,
+        "words": 15032,
+        "errors": 5719,
+        "inputBlocks": 1554,
+        "durations": [
+          79.534235,
+          24.409223,
+          79.801999
+        ],
+        "terminalSums": [
+          2104,
+          1947,
+          2144
+        ]
+      },
+      {
+        "round": "repeat",
+        "duration": "all",
+        "mode": "B4096",
+        "n": 54,
+        "blocks": 2184,
+        "wait95": 0.395335,
+        "ttft95": 2.109846,
+        "ttft50": 1.03786,
+        "post95": 1.727826,
+        "spacing95ms": 20.26326,
+        "last95": 25.729027,
+        "elapsed": 251.331374,
+        "passCount": 52,
+        "caps": 2,
+        "words": 28441,
+        "errors": 7600
+      }
+    ]
+  },
+  "mixed": {
+    "bursts": [
+      {
+        "tier": "L",
+        "burst": "1",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 0.032503,
+        "ttft95": 0.491815,
+        "ttft50": 0.479883,
+        "post95": 0.455786,
+        "spacing95ms": 20.339916,
+        "last95": 6.964504,
+        "elapsed": 7.875818,
+        "passCount": 6,
+        "caps": 0,
+        "words": 925,
+        "errors": 137,
+        "inputBlocks": 357,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "1",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.031836,
+        "ttft95": 0.500943,
+        "ttft50": 0.488553,
+        "post95": 0.465448,
+        "spacing95ms": 19.78971,
+        "last95": 6.992537,
+        "elapsed": 7.901,
+        "passCount": 6,
+        "caps": 0,
+        "words": 925,
+        "errors": 136,
+        "inputBlocks": 357,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "1",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.029849,
+        "ttft95": 0.486937,
+        "ttft50": 0.475663,
+        "post95": 0.453705,
+        "spacing95ms": 20.356799,
+        "last95": 7.325583,
+        "elapsed": 8.34928,
+        "passCount": 6,
+        "caps": 0,
+        "words": 925,
+        "errors": 137,
+        "inputBlocks": 357,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "2",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 0.019887,
+        "ttft95": 0.483704,
+        "ttft50": 0.472626,
+        "post95": 0.458283,
+        "spacing95ms": 18.9612,
+        "last95": 7.004972,
+        "elapsed": 7.168977,
+        "passCount": 6,
+        "caps": 0,
+        "words": 1301,
+        "errors": 179,
+        "inputBlocks": 357,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "2",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.021457,
+        "ttft95": 0.491022,
+        "ttft50": 0.479589,
+        "post95": 0.463939,
+        "spacing95ms": 19.157683,
+        "last95": 7.049546,
+        "elapsed": 7.213962,
+        "passCount": 6,
+        "caps": 0,
+        "words": 1301,
+        "errors": 179,
+        "inputBlocks": 357,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "2",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.021369,
+        "ttft95": 0.482589,
+        "ttft50": 0.4707,
+        "post95": 0.455382,
+        "spacing95ms": 19.385234,
+        "last95": 7.179118,
+        "elapsed": 7.347255,
+        "passCount": 6,
+        "caps": 0,
+        "words": 1301,
+        "errors": 179,
+        "inputBlocks": 357,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "3",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 0.027321,
+        "ttft95": 0.571798,
+        "ttft50": 0.556447,
+        "post95": 0.535836,
+        "spacing95ms": 19.50502,
+        "last95": 7.694799,
+        "elapsed": 8.013371,
+        "passCount": 6,
+        "caps": 0,
+        "words": 1199,
+        "errors": 153,
+        "inputBlocks": 427,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "3",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.027952,
+        "ttft95": 0.587307,
+        "ttft50": 0.571611,
+        "post95": 0.551075,
+        "spacing95ms": 19.95632,
+        "last95": 7.719903,
+        "elapsed": 8.040797,
+        "passCount": 6,
+        "caps": 0,
+        "words": 1199,
+        "errors": 153,
+        "inputBlocks": 427,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "3",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.030884,
+        "ttft95": 0.572769,
+        "ttft50": 0.555982,
+        "post95": 0.532863,
+        "spacing95ms": 19.032309,
+        "last95": 7.525915,
+        "elapsed": 7.844028,
+        "passCount": 6,
+        "caps": 0,
+        "words": 1199,
+        "errors": 153,
+        "inputBlocks": 427,
+        "postOver8": 0
+      },
+      {
+        "tier": "L",
+        "burst": "all",
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 0.029469,
+        "ttft95": 0.565898,
+        "ttft50": 0.483545,
+        "post95": 0.535836,
+        "spacing95ms": 20.116895,
+        "last95": 7.86788,
+        "elapsed": 23.058166,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3425,
+        "errors": 469
+      },
+      {
+        "tier": "L",
+        "burst": "all",
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.030235,
+        "ttft95": 0.581991,
+        "ttft50": 0.49163,
+        "post95": 0.551075,
+        "spacing95ms": 19.826897,
+        "last95": 7.894835,
+        "elapsed": 23.155758,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3425,
+        "errors": 468
+      },
+      {
+        "tier": "L",
+        "burst": "all",
+        "mode": "B2048",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.031992,
+        "ttft95": 0.566936,
+        "ttft50": 0.481106,
+        "post95": 0.532863,
+        "spacing95ms": 19.949717,
+        "last95": 7.880204,
+        "elapsed": 23.540563,
+        "passCount": 18,
+        "caps": 0,
+        "words": 3425,
+        "errors": 469
+      },
+      {
+        "tier": "M",
+        "burst": "1",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 3.753505,
+        "ttft95": 4.045633,
+        "ttft50": 0.691245,
+        "post95": 0.663388,
+        "spacing95ms": 20.28404,
+        "last95": 15.771899,
+        "elapsed": 15.829517,
+        "passCount": 6,
+        "caps": 0,
+        "words": 2179,
+        "errors": 288,
+        "inputBlocks": 639,
+        "postOver8": 0
+      },
+      {
+        "tier": "M",
+        "burst": "1",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.282572,
+        "ttft95": 0.874199,
+        "ttft50": 0.836977,
+        "post95": 0.838393,
+        "spacing95ms": 19.779634,
+        "last95": 15.226605,
+        "elapsed": 15.937966,
+        "passCount": 6,
+        "caps": 0,
+        "words": 2179,
+        "errors": 290,
+        "inputBlocks": 639,
+        "postOver8": 0
+      },
+      {
+        "tier": "M",
+        "burst": "1",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.288381,
+        "ttft95": 0.845778,
+        "ttft50": 0.822029,
+        "post95": 0.812219,
+        "spacing95ms": 23.250725,
+        "last95": 17.679289,
+        "elapsed": 18.533472,
+        "passCount": 6,
+        "caps": 0,
+        "words": 2179,
+        "errors": 289,
+        "inputBlocks": 639,
+        "postOver8": 0
+      },
+      {
+        "tier": "M",
+        "burst": "2",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 5.86512,
+        "ttft95": 6.170925,
+        "ttft50": 0.605761,
+        "post95": 0.569459,
+        "spacing95ms": 30.673666,
+        "last95": 17.838617,
+        "elapsed": 19.484572,
+        "passCount": 5,
+        "caps": 0,
+        "words": 2216,
+        "errors": 288,
+        "inputBlocks": 639,
+        "postOver8": 0
+      },
+      {
+        "tier": "M",
+        "burst": "2",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.040304,
+        "ttft95": 0.78593,
+        "ttft50": 0.72802,
+        "post95": 0.764202,
+        "spacing95ms": 19.845478,
+        "last95": 13.035916,
+        "elapsed": 13.190026,
+        "passCount": 6,
+        "caps": 0,
+        "words": 2216,
+        "errors": 287,
+        "inputBlocks": 639,
+        "postOver8": 0
+      },
+      {
+        "tier": "M",
+        "burst": "2",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.041961,
+        "ttft95": 0.765352,
+        "ttft50": 0.714043,
+        "post95": 0.742559,
+        "spacing95ms": 20.085569,
+        "last95": 12.915547,
+        "elapsed": 13.068207,
+        "passCount": 6,
+        "caps": 0,
+        "words": 2216,
+        "errors": 287,
+        "inputBlocks": 639,
+        "postOver8": 0
+      },
+      {
+        "tier": "M",
+        "burst": "3",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 0.035863,
+        "ttft95": 11.117671,
+        "ttft50": 0.807695,
+        "post95": 11.10715,
+        "spacing95ms": 50.464543,
+        "last95": 16.754599,
+        "elapsed": 17.252409,
+        "passCount": 3,
+        "caps": 0,
+        "words": 2099,
+        "errors": 238,
+        "inputBlocks": 709,
+        "postOver8": 2
+      },
+      {
+        "tier": "M",
+        "burst": "3",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.038938,
+        "ttft95": 0.965706,
+        "ttft50": 0.921908,
+        "post95": 0.947895,
+        "spacing95ms": 19.307235,
+        "last95": 13.491606,
+        "elapsed": 14.312933,
+        "passCount": 6,
+        "caps": 0,
+        "words": 2099,
+        "errors": 239,
+        "inputBlocks": 709,
+        "postOver8": 0
+      },
+      {
+        "tier": "M",
+        "burst": "3",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.036711,
+        "ttft95": 0.919011,
+        "ttft50": 0.880454,
+        "post95": 0.902213,
+        "spacing95ms": 18.950801,
+        "last95": 13.200451,
+        "elapsed": 14.010603,
+        "passCount": 6,
+        "caps": 0,
+        "words": 2099,
+        "errors": 238,
+        "inputBlocks": 709,
+        "postOver8": 0
+      },
+      {
+        "tier": "M",
+        "burst": "all",
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 5.412001,
+        "ttft95": 11.113369,
+        "ttft50": 0.697422,
+        "post95": 11.10715,
+        "spacing95ms": 38.236735,
+        "last95": 17.539811,
+        "elapsed": 52.566499,
+        "passCount": 14,
+        "caps": 0,
+        "words": 6494,
+        "errors": 814
+      },
+      {
+        "tier": "M",
+        "burst": "all",
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.094807,
+        "ttft95": 0.961354,
+        "ttft50": 0.836977,
+        "post95": 0.947895,
+        "spacing95ms": 19.829711,
+        "last95": 14.537169,
+        "elapsed": 43.440926,
+        "passCount": 18,
+        "caps": 0,
+        "words": 6494,
+        "errors": 816
+      },
+      {
+        "tier": "M",
+        "burst": "all",
+        "mode": "B2048",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.097014,
+        "ttft95": 0.91479,
+        "ttft50": 0.822029,
+        "post95": 0.902213,
+        "spacing95ms": 23.154685,
+        "last95": 15.716069,
+        "elapsed": 45.612282,
+        "passCount": 18,
+        "caps": 0,
+        "words": 6494,
+        "errors": 814
+      },
+      {
+        "tier": "H",
+        "burst": "1",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 32.310623,
+        "ttft95": 32.526503,
+        "ttft50": 17.550436,
+        "post95": 0.520009,
+        "spacing95ms": 19.833506,
+        "last95": 42.90178,
+        "elapsed": 44.554631,
+        "passCount": 2,
+        "caps": 0,
+        "words": 3601,
+        "errors": 468,
+        "inputBlocks": 1130,
+        "postOver8": 0
+      },
+      {
+        "tier": "H",
+        "burst": "1",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.284277,
+        "ttft95": 1.560585,
+        "ttft50": 1.431373,
+        "post95": 1.518479,
+        "spacing95ms": 35.276158,
+        "last95": 23.716888,
+        "elapsed": 25.258823,
+        "passCount": 5,
+        "caps": 0,
+        "words": 3601,
+        "errors": 468,
+        "inputBlocks": 1130,
+        "postOver8": 0
+      },
+      {
+        "tier": "H",
+        "burst": "1",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.295552,
+        "ttft95": 1.498092,
+        "ttft50": 1.384983,
+        "post95": 1.454961,
+        "spacing95ms": 40.43784,
+        "last95": 26.949417,
+        "elapsed": 28.530616,
+        "passCount": 5,
+        "caps": 0,
+        "words": 3601,
+        "errors": 468,
+        "inputBlocks": 1130,
+        "postOver8": 0
+      },
+      {
+        "tier": "H",
+        "burst": "2",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 34.206884,
+        "ttft95": 34.42841,
+        "ttft50": 16.412446,
+        "post95": 0.501279,
+        "spacing95ms": 19.124448,
+        "last95": 48.096166,
+        "elapsed": 48.364534,
+        "passCount": 2,
+        "caps": 0,
+        "words": 4350,
+        "errors": 540,
+        "inputBlocks": 1154,
+        "postOver8": 0
+      },
+      {
+        "tier": "H",
+        "burst": "2",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.065895,
+        "ttft95": 1.63454,
+        "ttft50": 1.318939,
+        "post95": 1.598197,
+        "spacing95ms": 38.266693,
+        "last95": 29.504759,
+        "elapsed": 30.275926,
+        "passCount": 5,
+        "caps": 0,
+        "words": 4350,
+        "errors": 540,
+        "inputBlocks": 1154,
+        "postOver8": 0
+      },
+      {
+        "tier": "H",
+        "burst": "2",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.07151,
+        "ttft95": 1.565405,
+        "ttft50": 1.282043,
+        "post95": 1.524558,
+        "spacing95ms": 38.499294,
+        "last95": 29.68264,
+        "elapsed": 30.480673,
+        "passCount": 5,
+        "caps": 0,
+        "words": 4350,
+        "errors": 540,
+        "inputBlocks": 1154,
+        "postOver8": 0
+      },
+      {
+        "tier": "H",
+        "burst": "3",
+        "mode": "B1024",
+        "n": 6,
+        "blocks": 546,
+        "wait95": 28.866351,
+        "ttft95": 29.314979,
+        "ttft50": 7.749426,
+        "post95": 0.570746,
+        "spacing95ms": 22.703728,
+        "last95": 45.679601,
+        "elapsed": 49.699945,
+        "passCount": 3,
+        "caps": 0,
+        "words": 3810,
+        "errors": 543,
+        "inputBlocks": 1154,
+        "postOver8": 0
+      },
+      {
+        "tier": "H",
+        "burst": "3",
+        "mode": "F1024",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.080519,
+        "ttft95": 10.085743,
+        "ttft50": 1.1283,
+        "post95": 10.058341,
+        "spacing95ms": 20.067559,
+        "last95": 26.598507,
+        "elapsed": 29.510233,
+        "passCount": 5,
+        "caps": 0,
+        "words": 3810,
+        "errors": 542,
+        "inputBlocks": 1154,
+        "postOver8": 1
+      },
+      {
+        "tier": "H",
+        "burst": "3",
+        "mode": "B2048",
+        "n": 6,
+        "blocks": 1092,
+        "wait95": 0.074201,
+        "ttft95": 9.87003,
+        "ttft50": 1.086324,
+        "post95": 9.845684,
+        "spacing95ms": 19.622117,
+        "last95": 26.1376,
+        "elapsed": 28.998945,
+        "passCount": 5,
+        "caps": 0,
+        "words": 3810,
+        "errors": 543,
+        "inputBlocks": 1154,
+        "postOver8": 1
+      },
+      {
+        "tier": "H",
+        "burst": "all",
+        "mode": "B1024",
+        "n": 18,
+        "blocks": 546,
+        "wait95": 33.458506,
+        "ttft95": 33.781735,
+        "ttft50": 15.721941,
+        "post95": 0.570746,
+        "spacing95ms": 21.231032,
+        "last95": 48.47635,
+        "elapsed": 142.619109,
+        "passCount": 7,
+        "caps": 0,
+        "words": 11761,
+        "errors": 1551
+      },
+      {
+        "tier": "H",
+        "burst": "all",
+        "mode": "F1024",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.12631,
+        "ttft95": 3.345808,
+        "ttft50": 1.292468,
+        "post95": 3.308383,
+        "spacing95ms": 40.57375,
+        "last95": 29.536983,
+        "elapsed": 85.044981,
+        "passCount": 15,
+        "caps": 0,
+        "words": 11761,
+        "errors": 1550
+      },
+      {
+        "tier": "H",
+        "burst": "all",
+        "mode": "B2048",
+        "n": 18,
+        "blocks": 1092,
+        "wait95": 0.122948,
+        "ttft95": 3.247386,
+        "ttft50": 1.242409,
+        "post95": 3.206115,
+        "spacing95ms": 42.764902,
+        "last95": 29.138273,
+        "elapsed": 88.010234,
+        "passCount": 15,
+        "caps": 0,
+        "words": 11761,
+        "errors": 1551
+      },
+      {
+        "tier": "all",
+        "burst": "all",
+        "mode": "B1024",
+        "n": 54,
+        "blocks": 546,
+        "wait95": 31.284073,
+        "ttft95": 31.509948,
+        "ttft50": 0.622769,
+        "post95": 0.765744,
+        "spacing95ms": 21.721931,
+        "last95": 45.553395,
+        "elapsed": 218.243774,
+        "passCount": 39,
+        "caps": 0,
+        "words": 21680,
+        "errors": 2834
+      },
+      {
+        "tier": "all",
+        "burst": "all",
+        "mode": "F1024",
+        "n": 54,
+        "blocks": 1092,
+        "wait95": 0.077945,
+        "ttft95": 1.601251,
+        "ttft50": 0.836977,
+        "post95": 1.56887,
+        "spacing95ms": 22.666936,
+        "last95": 25.957217,
+        "elapsed": 151.641666,
+        "passCount": 51,
+        "caps": 0,
+        "words": 21680,
+        "errors": 2834
+      },
+      {
+        "tier": "all",
+        "burst": "all",
+        "mode": "B2048",
+        "n": 54,
+        "blocks": 1092,
+        "wait95": 0.076858,
+        "ttft95": 1.532333,
+        "ttft50": 0.822029,
+        "post95": 1.498228,
+        "spacing95ms": 24.958873,
+        "last95": 27.847737,
+        "elapsed": 157.163079,
+        "passCount": 51,
+        "caps": 0,
+        "words": 21680,
+        "errors": 2834
+      }
+    ],
+    "passChanges": {
+      "gained": 12,
+      "lost": 0,
+      "more": 2,
+      "tie": 9,
+      "fewer": 1,
+      "addedWords": 6655
+    },
+    "additionalEditsAmongGains": 1,
+    "allCIpp": [
+      -0.033455,
+      0.03372
+    ]
+  },
+  "attention": {
+    "design": "The FA3 replay and storage reference are separate diagnostics. Vary the rotary base on captured activations. The two paths through the crossover give different conditional attributions. The seven- and four-test adjustments are separate exploratory families.",
+    "comparisons": {
+      "voxtral": {
+        "n": 20,
+        "fa3": 0.068635,
+        "storageReference": 0.02622
+      },
+      "qwen2_audio": {
+        "n": 20,
+        "fa3": 0.042853,
+        "storageReference": 0.026523
+      }
+    },
+    "threeBases": [
+      10000,
+      1000000,
+      100000000
+    ],
+    "voxtral20x5": [
+      0.051215,
+      0.050026,
+      0.06496
+    ],
+    "basesTwoWay": [
+      10000,
+      100000000
+    ],
+    "crossover12x3": {
+      "voxtral": [
+        0.049209,
+        0.061971
+      ],
+      "qwen2_audio": [
+        0.043454,
+        0.052512
+      ]
+    },
+    "heads5x3": {
+      "same": 15,
+      "grouped": 0.061857,
+      "expanded": 0.061857
+    },
+    "selectedCases": {
+      "flagged": 32,
+      "comparison": 40,
+      "meanDriftP": 0.083952,
+      "bestOfSevenAdjustedP": 0.080635,
+      "lowOfFourAdjustedP": 0.0266
+    }
+  },
+  "protection": {
+    "design": "Earlier values are relative deviations. Matched means are attention-output RMSE per layer against a manual FP32 reference. Relative improvement is averaged within recording before pooling. Wins and relative improvement exclude the all-E4M3 baseline and follow high, low, fixed draw.",
+    "earlier": {
+      "n": 50,
+      "arms": [
+        "all",
+        "low",
+        "middle",
+        "high"
+      ],
+      "relativeDeviation": [
+        0.064001,
+        0.043304,
+        0.05629,
+        0.051525
+      ],
+      "wins": [
+        39,
+        0,
+        11
+      ]
+    },
+    "matched": {
+      "nPerLayer": 8,
+      "kBytes": [
+        128,
+        160,
+        160,
+        160
+      ],
+      "arms": [
+        "all",
+        "high",
+        "low",
+        "fixedRandom"
+      ],
+      "randomOverlapHighLow": [
+        5,
+        4
+      ],
+      "layers": [
+        {
+          "layer": 0,
+          "means": [
+            0.000162514,
+            0.00011729,
+            0.000155269,
+            0.000139605
+          ],
+          "wins": [
+            8,
+            0,
+            0
+          ],
+          "relativeImprovement": [
+            27.765729,
+            4.467636,
+            14.086319
+          ]
+        },
+        {
+          "layer": 14,
+          "means": [
+            0.007120937,
+            0.007019563,
+            0.005450404,
+            0.005600781
+          ],
+          "wins": [
+            0,
+            4,
+            4
+          ],
+          "relativeImprovement": [
+            1.420877,
+            23.513505,
+            21.275449
+          ]
+        },
+        {
+          "layer": 29,
+          "means": [
+            0.021716402,
+            0.021188371,
+            0.021351998,
+            0.020682179
+          ],
+          "wins": [
+            0,
+            0,
+            8
+          ],
+          "relativeImprovement": [
+            2.424208,
+            1.675213,
+            4.754045
+          ]
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "calibrationClips": 256,
+    "calibrationSpeakers": 4,
+    "fit": "Separate maximum absolute prefill value for K and V per layer, divided by 448. Voxtral, Transformers SDPA.",
+    "arms": [
+      {
+        "split": "clean",
+        "component": "k",
+        "clips": 2620,
+        "speakers": 40,
+        "words": 52576,
+        "baseline": 1323,
+        "unit": 1313,
+        "calibrated": 1328,
+        "ciPP": [
+          -0.00764,
+          0.06486
+        ],
+        "textsChanged": 76,
+        "moreEdits": 31,
+        "fewerEdits": 24,
+        "extra": 43,
+        "avoided": 28,
+        "capped": [
+          0,
+          0
+        ]
+      },
+      {
+        "split": "clean",
+        "component": "v",
+        "clips": 2620,
+        "speakers": 40,
+        "words": 52576,
+        "baseline": 1323,
+        "unit": 1332,
+        "calibrated": 1323,
+        "ciPP": [
+          -0.04668,
+          0.01144
+        ],
+        "textsChanged": 49,
+        "moreEdits": 14,
+        "fewerEdits": 19,
+        "extra": 16,
+        "avoided": 25,
+        "capped": [
+          0,
+          0
+        ]
+      },
+      {
+        "split": "clean",
+        "component": "kv",
+        "clips": 2620,
+        "speakers": 40,
+        "words": 52576,
+        "baseline": 1323,
+        "unit": 1330,
+        "calibrated": 1330,
+        "ciPP": [
+          -0.05865,
+          0.05067
+        ],
+        "textsChanged": 77,
+        "moreEdits": 33,
+        "fewerEdits": 28,
+        "extra": 42,
+        "avoided": 42,
+        "capped": [
+          0,
+          0
+        ]
+      },
+      {
+        "split": "other",
+        "component": "k",
+        "clips": 2939,
+        "speakers": 33,
+        "words": 52343,
+        "baseline": 2475,
+        "unit": 2447,
+        "calibrated": 2470,
+        "ciPP": [
+          -0.01567,
+          0.10238
+        ],
+        "textsChanged": 156,
+        "moreEdits": 67,
+        "fewerEdits": 51,
+        "extra": 96,
+        "avoided": 73,
+        "capped": [
+          0,
+          0
+        ]
+      },
+      {
+        "split": "other",
+        "component": "v",
+        "clips": 2939,
+        "speakers": 33,
+        "words": 52343,
+        "baseline": 2475,
+        "unit": 2475,
+        "calibrated": 2494,
+        "ciPP": [
+          -0.00395,
+          0.07854
+        ],
+        "textsChanged": 71,
+        "moreEdits": 29,
+        "fewerEdits": 21,
+        "extra": 46,
+        "avoided": 27,
+        "capped": [
+          0,
+          0
+        ]
+      },
+      {
+        "split": "other",
+        "component": "kv",
+        "clips": 2939,
+        "speakers": 33,
+        "words": 52343,
+        "baseline": 2475,
+        "unit": 2474,
+        "calibrated": 2442,
+        "ciPP": [
+          -0.14541,
+          0.0183
+        ],
+        "textsChanged": 179,
+        "moreEdits": 59,
+        "fewerEdits": 75,
+        "extra": 78,
+        "avoided": 110,
+        "capped": [
+          0,
+          0
+        ]
+      }
+    ],
+    "flashInfer": [
+      {
+        "split": "clean",
+        "clips": 2620,
+        "speakers": 40,
+        "ciPP": [
+          -0.0483,
+          0.02041
+        ],
+        "words": 52576,
+        "bf": 1319,
+        "fp": 1312
+      },
+      {
+        "split": "other",
+        "clips": 2939,
+        "speakers": 33,
+        "ciPP": [
+          -0.0511,
+          0.04331
+        ],
+        "words": 52343,
+        "bf": 2467,
+        "fp": 2465
+      }
+    ]
+  },
+  "scoring": {
+    "model": "Qwen2-Audio-7B-Instruct",
+    "rules": "The same normalized hypotheses with no wrapper edits, with a prefix rule, then with outer apostrophes stripped throughout. Last sensitivity also restricts duration. Speaker intervals in percentage points.",
+    "rows": [
+      {
+        "split": "clean",
+        "rule": "asReturned",
+        "clips": 2620,
+        "speakers": 40,
+        "words": 52576,
+        "bf": 9794,
+        "fp": 10061,
+        "ciPP": [
+          0.2715,
+          0.74759
+        ]
+      },
+      {
+        "split": "clean",
+        "rule": "prefix",
+        "clips": 2620,
+        "speakers": 40,
+        "words": 52576,
+        "bf": 2174,
+        "fp": 2143,
+        "ciPP": [
+          -0.12494,
+          0.0058
+        ]
+      },
+      {
+        "split": "clean",
+        "rule": "quotes",
+        "clips": 2620,
+        "speakers": 40,
+        "words": 52576,
+        "bf": 1525,
+        "fp": 1520,
+        "ciPP": [
+          -0.06127,
+          0.03991
+        ]
+      },
+      {
+        "split": "clean",
+        "rule": "quotesUpTo30s",
+        "clips": 2611,
+        "speakers": 40,
+        "words": 51903,
+        "bf": 1457,
+        "fp": 1456,
+        "ciPP": [
+          -0.0501,
+          0.04462
+        ]
+      },
+      {
+        "split": "other",
+        "rule": "asReturned",
+        "clips": 2939,
+        "speakers": 33,
+        "words": 52343,
+        "bf": 12241,
+        "fp": 12513,
+        "ciPP": [
+          0.24355,
+          0.79284
+        ]
+      },
+      {
+        "split": "other",
+        "rule": "prefix",
+        "clips": 2939,
+        "speakers": 33,
+        "words": 52343,
+        "bf": 3464,
+        "fp": 3405,
+        "ciPP": [
+          -0.21639,
+          -0.02637
+        ]
+      },
+      {
+        "split": "other",
+        "rule": "quotes",
+        "clips": 2939,
+        "speakers": 33,
+        "words": 52343,
+        "bf": 2929,
+        "fp": 2892,
+        "ciPP": [
+          -0.16742,
+          0.00549
+        ]
+      },
+      {
+        "split": "other",
+        "rule": "quotesUpTo30s",
+        "clips": 2932,
+        "speakers": 33,
+        "words": 51741,
+        "bf": 2871,
+        "fp": 2834,
+        "ciPP": [
+          -0.16858,
+          0.00554
+        ]
+      }
+    ]
+  },
+  "tails": {
+    "order": [
+      "BF16",
+      "FP8"
+    ],
+    "note": "The initial 54 natural clips, a separate single-request sample of 30 talks and 11 public H100 Qwen3-Omni talks are distinct comparisons. Subsets and rescoring reuse observations. S, D, I denote substitutions, deletions and insertions.",
+    "all": {
+      "n": 54,
+      "words": 28441,
+      "S": [
+        1242,
+        1244
+      ],
+      "D": [
+        1815,
+        1821
+      ],
+      "I": [
+        4543,
+        4545
+      ],
+      "errors": [
+        7600,
+        7610
+      ],
+      "ciPP": [
+        -0.010887,
+        0.07847
+      ],
+      "changed": 19
+    },
+    "stopped": {
+      "n": 52,
+      "words": 27027,
+      "S": [
+        1109,
+        1111
+      ],
+      "D": [
+        1728,
+        1733
+      ],
+      "I": [
+        1228,
+        1230
+      ],
+      "errors": [
+        4065,
+        4074
+      ],
+      "ciPP": [
+        -0.007685,
+        0.069021
+      ],
+      "changed": 17
+    },
+    "capped": {
+      "n": 2,
+      "words": 1414,
+      "S": [
+        133,
+        133
+      ],
+      "D": [
+        87,
+        88
+      ],
+      "I": [
+        3315,
+        3315
+      ],
+      "errors": [
+        3535,
+        3536
+      ]
+    },
+    "talks": {
+      "n": 30,
+      "words": 42910,
+      "S": [
+        1769,
+        1767
+      ],
+      "D": [
+        2825,
+        2828
+      ],
+      "I": [
+        1285,
+        1282
+      ],
+      "errors": [
+        5879,
+        5877
+      ],
+      "ciPP": [
+        -0.03528,
+        0.023862
+      ],
+      "changed": 18
+    },
+    "sensitivity": {
+      "n": 30,
+      "words": 40012,
+      "S": [
+        433,
+        426
+      ],
+      "D": [
+        292,
+        294
+      ],
+      "I": [
+        1650,
+        1646
+      ],
+      "errors": [
+        2375,
+        2366
+      ],
+      "ciPP": [
+        -0.066017,
+        0.015267
+      ]
+    },
+    "h100All": {
+      "n": 11,
+      "words": 27483,
+      "errors": [
+        1521,
+        1999
+      ]
+    },
+    "h100OmitLargestShift": {
+      "n": 10,
+      "words": 26605,
+      "errors": [
+        1510,
+        1564
+      ]
+    },
+    "passSensitivity": [
+      {
+        "firstSeconds": 2,
+        "spacingMs": 20,
+        "passes": [
+          27,
+          38
+        ]
+      },
+      {
+        "firstSeconds": 2,
+        "spacingMs": 30,
+        "passes": [
+          29,
+          44
+        ]
+      },
+      {
+        "firstSeconds": 2,
+        "spacingMs": 40,
+        "passes": [
+          33,
+          45
+        ]
+      },
+      {
+        "firstSeconds": 2,
+        "spacingMs": 50,
+        "passes": [
+          33,
+          46
+        ]
+      },
+      {
+        "firstSeconds": 4,
+        "spacingMs": 20,
+        "passes": [
+          27,
+          38
+        ]
+      },
+      {
+        "firstSeconds": 4,
+        "spacingMs": 30,
+        "passes": [
+          29,
+          44
+        ]
+      },
+      {
+        "firstSeconds": 4,
+        "spacingMs": 40,
+        "passes": [
+          33,
+          45
+        ]
+      },
+      {
+        "firstSeconds": 4,
+        "spacingMs": 50,
+        "passes": [
+          33,
+          46
+        ]
+      },
+      {
+        "firstSeconds": 8,
+        "spacingMs": 20,
+        "passes": [
+          27,
+          38
+        ]
+      },
+      {
+        "firstSeconds": 8,
+        "spacingMs": 30,
+        "passes": [
+          29,
+          44
+        ]
+      },
+      {
+        "firstSeconds": 8,
+        "spacingMs": 40,
+        "passes": [
+          33,
+          45
+        ]
+      },
+      {
+        "firstSeconds": 8,
+        "spacingMs": 50,
+        "passes": [
+          33,
+          46
+        ]
+      },
+      {
+        "firstSeconds": 16,
+        "spacingMs": 20,
+        "passes": [
+          30,
+          38
+        ]
+      },
+      {
+        "firstSeconds": 16,
+        "spacingMs": 30,
+        "passes": [
+          35,
+          44
+        ]
+      },
+      {
+        "firstSeconds": 16,
+        "spacingMs": 40,
+        "passes": [
+          39,
+          45
+        ]
+      },
+      {
+        "firstSeconds": 16,
+        "spacingMs": 50,
+        "passes": [
+          39,
+          46
+        ]
+      }
+    ]
+  }
+}
