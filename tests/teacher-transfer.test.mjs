@@ -80,3 +80,13 @@ test('The transfer brief and evidence are reachable from the journal without cha
   assert.equal(hits[0].date,'2026-12-27');
   assert.match(hits[0].summary,/71.*29/);
 });
+
+test('The two section labels use readable locators and link to the cited pages',()=>{
+  for(const [label,target] of [
+    ['Sundaram and colleagues, Section 5.2','2601.18778v3#page=9'],
+    ['Enigmata, Section 5.4','2505.19914#page=8']
+  ]){
+    assert(page.includes('href="https://arxiv.org/pdf/'+target+'"'),target);
+    assert(page.includes('>'+label+'</a>'),label);
+  }
+});
