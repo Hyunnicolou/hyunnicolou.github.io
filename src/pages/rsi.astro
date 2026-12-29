@@ -22,7 +22,8 @@ const comparisons=[['base','Untuned model'],['static','Original teacher’s stud
     <div class="rs-opening">
       <div>
         <h2>The starting question</h2>
-        <p>I trained a model to write visual puzzles. Its student outscored the base model. Would the original teacher have done just as well?</p>
+        <p>My 4B teacher produced 42 more runnable puzzles after training. The number that elicited both correct and incorrect answers rose by just four. What reached the student?</p>
+        <div class="mini-actions"><a href="/rsi-teacher-transfer.pdf">Teacher study (PDF)</a><a href="/data/rsi/teacher-funnel.csv">Selection counts (CSV)</a></div>
       </div>
       <figure aria-labelledby="rs-baseline">
         <figcaption id="rs-baseline">The same student, two comparisons</figcaption>
@@ -30,7 +31,7 @@ const comparisons=[['base','Untuned model'],['static','Original teacher’s stud
           <span>vs. {name.toLowerCase()}</span><strong>{delta(gap)} pp</strong>
         </div>)}
         <p>Mean score difference across eight benchmarks, in percentage points. The student trained on puzzles from the updated teacher.</p>
-        <a href="/notes/rsi-teacher/">Read the training note →</a>
+        <a href="/notes/rsi-teacher/">Read the teacher study →</a>
       </figure>
     </div>
     <section class="rs-intro">

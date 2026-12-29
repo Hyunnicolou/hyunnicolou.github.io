@@ -67,8 +67,8 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
   <section class="work" id="rsi">
     <aside>Recursive self-improvement</aside>
     <div><h2><a href="/rsi/">What improved between generations?</a></h2>
-      <p>I trained a 4B model to write visual puzzles and tested whether its student improved. Changing the baseline from an untuned model to the original teacher’s student moved the difference from +0.78 to −0.04 percentage points. Training lengths differed. In a separate sandbox, a fixed editor I wrote after seeing the task reproduced all 72 selected programs across 12 histories.</p>
-      <div class="mini-actions"><a href="/rsi/lab/">Test a baseline</a><a href={projects.rsi.source}>GitHub repository ↗</a><a href="/rsi/">Six research notes</a><a href="/notes/rsi-teacher/">Training results</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/notes/rsi-fixed-editor/">The fixed editor</a><a href={projects.rsi.results}>Results by study ↗</a><a href="/rsi/#evidence">Run the checks</a></div>
+      <p>I followed 71 versus 29 distinct runnable puzzles through selection and student training. The updated teacher’s student beat the base model by 0.78 percentage points but trailed the frozen teacher’s student by 0.036 points. Their learning rates differed as early as the second update. In a separate sandbox, a fixed editor I wrote after seeing the task reproduced all 72 selected programs across 12 histories.</p>
+      <div class="mini-actions"><a href="/notes/rsi-teacher/">Teacher study</a><a href="/rsi-teacher-transfer.pdf">One-page brief (PDF)</a><a href="/rsi/lab/">Test a baseline</a><a href={projects.rsi.source}>GitHub repository ↗</a><a href="/rsi/">Six research notes</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/notes/rsi-fixed-editor/">The fixed editor</a><a href={projects.rsi.results}>Results by study ↗</a><a href="/rsi/#evidence">Run the checks</a></div>
     </div>
   </section>
   <section class="work" id="decay">
