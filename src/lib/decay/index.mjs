@@ -1,6 +1,7 @@
 export const study = 'When decisions go stale';
 export const base = '/data/decision-decay/';
 export const repo = 'https://github.com/Hyunnicolou/hyunnicolou.github.io/tree/main/public/data/decision-decay';
+export const colabURL = 'https://colab.research.google.com/github/Hyunnicolou/hyunnicolou.github.io/blob/main/public/data/decision-decay/colab.json';
 export const plan = 'https://github.com/Hyunnicolou/hyunnicolou.github.io/blob/928b496a736a8a295f49314c0f02f52c6015dacf/public/data/decision-decay/protocol.md';
 export const pages = [
   ['mechanisms','Three causes','Identification','channels','Exact model'],

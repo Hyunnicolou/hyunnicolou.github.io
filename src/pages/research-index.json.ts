@@ -1,4 +1,4 @@
-import {study,pages,base,plan,repo} from '../lib/decay/index.mjs';
+import {study,pages,base,plan,repo,colabURL} from '../lib/decay/index.mjs';
 import type {APIRoute} from 'astro';
 import {visibleNotes,notePath,siteTitle,minutes} from '../lib/posts';
 import {chapters} from '../lib/duplex.mjs';
@@ -31,7 +31,7 @@ export const GET:APIRoute=async ({site})=>{
       id:'decay',kind:'journal',title:study,url:absolute('/decay/'),brief:absolute('/decay-research-brief.pdf'),
       tables:absolute('/data/decay.json'),notes:pages.map(c=>c.id),repository:repo,
       results:absolute('/data/decay.json'),reproduction:absolute('/decay/#evidence'),protocol:plan,
-      notebook:absolute(base+'colab.json')
+      notebook:absolute(base+'colab.json'),colab:colabURL
     }],
     notes:notes.map(n=>{
       const d=n.data;

@@ -1,5 +1,5 @@
 ---
-import {sequence,pages as decayChapters,repo as decayRepo} from '../../lib/decay/index.mjs';
+import {sequence,pages as decayChapters,repo as decayRepo,colabURL} from '../../lib/decay/index.mjs';
 import DecayFigure from '../../components/DecayFigure.astro';
 import {projects} from '../../lib/public-projects';
 import AgentFigure from '../../components/AgentFigure.astro';
@@ -129,7 +129,8 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
     {decay && <div class="rs-sources">
       <a href={'/decay/#'+decay.key}>Full interactive study</a>
       <a href="/decay/#notes">Five chapters</a>
-      <a href="/decay/#evidence">Reproduce in Colab</a>
+      <a href="/decay/#evidence">Methods</a>
+      <a href={colabURL}>Open in Colab ↗</a>
       <a href={decayRepo}>Study code ↗</a>
       <a href="/data/decay.json">All results</a>
       <a href="/decay-research-brief.pdf">Brief (PDF)</a>

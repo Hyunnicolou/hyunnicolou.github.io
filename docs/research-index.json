@@ -114,7 +114,8 @@
       "results": "https://hyunnicolou.github.io/data/decay.json",
       "reproduction": "https://hyunnicolou.github.io/decay/#evidence",
       "protocol": "https://github.com/Hyunnicolou/hyunnicolou.github.io/blob/928b496a736a8a295f49314c0f02f52c6015dacf/public/data/decision-decay/protocol.md",
-      "notebook": "https://hyunnicolou.github.io/data/decision-decay/colab.json"
+      "notebook": "https://hyunnicolou.github.io/data/decision-decay/colab.json",
+      "colab": "https://colab.research.google.com/github/Hyunnicolou/hyunnicolou.github.io/blob/main/public/data/decision-decay/colab.json"
     }
   ],
   "notes": [

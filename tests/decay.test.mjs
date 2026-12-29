@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {pages,base,plan,repo} from '../src/lib/decay/index.mjs';
+import {pages,base,plan,repo,colabURL} from '../src/lib/decay/index.mjs';
 import {controlHTML,display,defaults,summaryHTML} from '../src/lib/decay/figures.mjs';
 import {reading} from '../src/lib/decay/reading.mjs';
 import {optics} from '../src/lib/decay/optics.mjs';
@@ -29,6 +29,10 @@ test('Decision decay is a five-note journal series with source, methods, two-way
   assert.equal(item.protocol,plan);
   assert.equal(item.repository,repo);
   assert.equal(item.notebook,host+base+'colab.json');
+  assert.equal(colabURL,repo.replace('https://github.com/','https://colab.research.google.com/github/').replace('/tree/','/blob/')+'/colab.json');
+  assert.equal(item.colab,colabURL);
+  assert(read('data/decision-decay/README.md').includes('('+colabURL+')'));
+  assert(guide.includes('href="'+colabURL+'"'));
   assert.equal(item.results,host+'/data/decay.json');
   assert(guide.includes('href="'+plan+'"')&&guide.includes('href="'+repo+'"'));
   assert(read('index.html').includes('href="/decay/#evidence"'));
@@ -39,6 +43,7 @@ test('Decision decay is a five-note journal series with source, methods, two-way
   assert(guide.includes('download="decision-decay.ipynb"'));
   for (const [i,p] of pages.entries()){
     const doc=read(note(p.key));
+    assert(doc.includes('href="'+colabURL+'"'));
     assert(doc.includes('href="/decay/#'+p.key+'"'));
     assert(guide.includes('id="'+p.key+'"')&&guide.includes('href="/notes/'+p.id+'/"'));
     assert.equal((doc.match(/<section data-plate=/g)||[]).length,1);

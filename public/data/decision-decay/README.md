@@ -18,8 +18,8 @@ The main 1.5B replay lost 11.98 percentage points after masking. The smaller che
 
 ## Reproduce on Google Colab
 
-1. [Download the notebook from the study](https://hyunnicolou.github.io/decay/#evidence). This directory also stores the same notebook as [colab.json](colab.json). If using the raw file, save it as `decision-decay.ipynb`.
-2. In [Google Colab](https://colab.research.google.com/), choose **File → Upload notebook**. Read the cells and choose a fresh T4 runtime before the full run. The first two sections also work on CPU.
+1. [Open in Colab](https://colab.research.google.com/github/Hyunnicolou/hyunnicolou.github.io/blob/main/public/data/decision-decay/colab.json) or [download the notebook from the study](https://hyunnicolou.github.io/decay/#evidence). This directory also stores the same notebook as [colab.json](colab.json). If using the raw file, save it as `decision-decay.ipynb`.
+2. If you downloaded the file, choose **File → Upload notebook** in [Google Colab](https://colab.research.google.com/). Read the cells and choose a fresh T4 runtime before the full run. The first two sections also work on CPU.
 3. Run the cells in order. Section 1 checks an embedded snapshot. Section 2 enumerates the exact example and rebuilds the public-data checks. Sections 3–4 download the public checkpoints and run inference. Section 5 compares new results with the snapshot. The GPU sections consume compute time and download several gigabytes.
 4. Check the source vintage, active library versions, reported intervals and comparison drift. A passing arithmetic check alone cannot establish replication.
 

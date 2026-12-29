@@ -2,7 +2,7 @@
 import Journal from '../layouts/Journal.astro';
 import DecayBeam from '../components/DecayBeam.astro';
 import DecayFigure from '../components/DecayFigure.astro';
-import {sequence,study,repo,plan,base} from '../lib/decay/index.mjs';
+import {sequence,study,repo,plan,base,colabURL} from '../lib/decay/index.mjs';
 import {reading} from '../lib/decay/reading.mjs';
 import {visibleNotes,minutes,notePath} from '../lib/posts';
 const notes=sequence(await visibleNotes());
@@ -69,8 +69,8 @@ const files=[
       <div class="dc-method">
         <div>
           <p>I ran the comparisons on Google Colab. The notebook contains the full source and starts with an audit of the published summaries. Use a fresh GPU runtime for model inference. The industry and identification checks also run on CPU.</p>
-          <div class="dc-links"><a class="dc-download" href={base+'colab.json'} download="decision-decay.ipynb">Download notebook ↓</a><a href={repo}>Source on GitHub ↗</a></div>
-          <p>In <a href="https://colab.research.google.com/">Colab</a>, choose File → Upload notebook. Read the cells before running them. The model sections download public checkpoints and use GPU time. No account keys or Drive mount are needed.</p>
+          <div class="dc-links"><a class="dc-download" href={colabURL}>Open in Colab ↗</a><a href={base+'colab.json'} download="decision-decay.ipynb">Download notebook ↓</a><a href={repo}>Source on GitHub ↗</a></div>
+          <p>Open the notebook directly or use File → Upload notebook in Colab with the downloaded copy. Sections 1 and 2 run on CPU. Sections 3 and 4 download public checkpoints and use GPU time. No account keys or Drive mount are needed.</p>
           <p><a href={plan}>Original analysis plan</a> · <a href={base+'cases.py'}>Task generator</a> · <a href={base+'extension.md'}>Exploratory checks</a> · <a href={base+'stress.md'}>Sensitivity plan</a></p>
         </div>
         <div>
