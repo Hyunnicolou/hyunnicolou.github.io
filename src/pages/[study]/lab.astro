@@ -1,0 +1,15 @@
+---
+import Journal from '../../layouts/Journal.astro';
+import StudyLab from '../../components/StudyLab.astro';
+import {catalogs} from '../../lib/instruments/catalog.mjs';
+import type {ProjectId} from '../../lib/public-projects';
+
+export function getStaticPaths(){
+  return Object.keys(catalogs).map(study=>({params:{study}}));
+}
+const study=Astro.params.study as ProjectId;
+const data=catalogs[study];
+---
+<Journal title={data.name} summary={data.summary} active={data.active}>
+  <StudyLab study={study} standalone />
+</Journal>

@@ -99,22 +99,22 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       <li>
         <h3><a href="/voice-agents/">Voice agent reliability</a></h3>
         <p>A blind retry reached the right state in 82 of 112 solvable cases. My simulator caught 26 where the agent wrote before checking whether its first attempt had failed.</p>
-        <div class="paths"><a href="/voice-agents/#try-it">Try a timeout</a><a href={studyLinks.source} aria-label="GitHub repository for Voice Agent Reliability">GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="paths"><a href="/voice-agents/lab/">Replay a decision</a><a href="/voice-agents/#try-it">Try a timeout</a><a href={studyLinks.source} aria-label="GitHub repository for Voice Agent Reliability">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
       <li>
         <h3><a href="/duplex/">Full-duplex speech</a></h3>
         <p>I swapped the user and loudspeaker roles in an offline mixer. A 10 ms delay in the playback reference cut paired accuracy from 89.6% to 1.0%.</p>
-        <div class="paths"><a href="/notes/full-duplex-speech/#mixture">Role swap</a><a href={projects.duplex.source} aria-label="GitHub repository for Full-Duplex Speech Lab">GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="paths"><a href="/duplex/lab/">Trace the signal</a><a href="/notes/full-duplex-speech/#mixture">Role swap</a><a href={projects.duplex.source} aria-label="GitHub repository for Full-Duplex Speech Lab">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
       <li>
         <h3><a href="/fp8/">FP8 audio inference</a></h3>
         <p>FP8 doubled cache capacity but cut short-clip throughput by 6.6% at 32 clients. With longer recordings, I could match its shorter queue wait by giving BF16 twice the memory.</p>
-        <div class="paths"><a href="/fp8/#evidence">Reproduce</a><a href={projects.fp8.source} aria-label="GitHub repository for FP8 Audio Inference">GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="paths"><a href="/fp8/lab/">Explore the cache</a><a href="/fp8/#evidence">Reproduce</a><a href={projects.fp8.source} aria-label="GitHub repository for FP8 Audio Inference">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
       <li>
         <h3><a href="/rsi/">Recursive self-improvement</a></h3>
         <p>Could a fixed rule explain an apparent gain? An editor I wrote after inspecting the task reproduced all 72 selected programs in a small sandbox.</p>
-        <div class="paths"><a href="/rsi/#notes">Six studies</a><a href={projects.rsi.source} aria-label="GitHub repository for RSI Controls">GitHub <span aria-hidden="true">↗</span></a></div>
+        <div class="paths"><a href="/rsi/lab/">Test a baseline</a><a href="/rsi/#notes">Six studies</a><a href={projects.rsi.source} aria-label="GitHub repository for RSI Controls">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
       {notes.some(p=>p.id==='automated-factor-research') && <li>
         <h3><a href="/notes/automated-factor-research/">Automated factor research</a></h3>

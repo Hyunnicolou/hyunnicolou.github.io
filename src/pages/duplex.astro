@@ -1,4 +1,5 @@
 ---
+import StudyLab from '../components/StudyLab.astro';
 import Journal from '../layouts/Journal.astro';
 import ReplayProject from '../components/ReplayProject.astro';
 import {projects} from '../lib/public-projects';
@@ -14,14 +15,15 @@ const row=conditions.find(c=>c.reference==='late_10ms')!.totals;
 ---
 <Journal title="Full-duplex speech" active="Duplex" summary="Seven engineering notes from Jiaqi Guo on training and aligning speech models, vLLM inference, streaming synthesis, overlapping voices and interruption handling.">
   <article class="rs-guide dx-guide">
-    <header class="rs-opening">
+    <StudyLab study="duplex">
+      <div class="mini-actions">
+        <a href="#notes">7 notes ↓</a><a href="/duplex-research-brief.pdf">PDF brief</a><a href={projects.duplex.source}>GitHub ↗</a><a href="#evidence">Reproduce</a>
+      </div>
+    </StudyLab>
+    <div class="rs-opening">
       <div>
-        <div class="rubric">Research series · Jiaqi Guo</div>
-        <h1>Full-duplex speech</h1>
+        <h2>The starting question</h2>
         <p>A voice assistant is still talking when you start to speak. Whose words does it hear? What does it remember after you cut in?</p>
-        <div class="mini-actions">
-          <a href="#notes">Seven notes ↓</a><a href="/duplex-research-brief.pdf">Research brief (PDF)</a><a href={projects.duplex.source}>GitHub ↗</a><a href="#evidence">Reproduce ↓</a>
-        </div>
       </div>
       <figure aria-labelledby="dx-finding">
         <figcaption id="dx-finding">When the reference was 10 ms late</figcaption>
@@ -30,7 +32,7 @@ const row=conditions.find(c=>c.reference==='late_10ms')!.totals;
         <p>392 pairs of recorded words, each tested in both directions with three training seeds. The range follows from saved counts.</p>
         <a href="/notes/duplex-roles/">How I bounded the errors →</a>
       </figure>
-    </header>
+    </div>
     <section class="rs-intro">
       <h2>Start with sound</h2>
       <div>

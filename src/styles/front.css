@@ -256,3 +256,9 @@
   .cover-caption button svg{display:none}
 }
 @media print{.portfolio .feature-spot button{display:none!important}.selected li{break-inside:avoid}}
+
+@media(min-width:801px){
+  .selected li .paths{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+  .selected li .paths a{display:inline-flex;min-height:27px;line-height:1.35}
+}
+.selected li .paths a:first-child{font-weight:600}

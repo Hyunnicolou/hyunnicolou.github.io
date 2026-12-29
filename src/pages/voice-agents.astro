@@ -1,4 +1,5 @@
 ---
+import StudyLab from '../components/StudyLab.astro';
 import Journal from '../layouts/Journal.astro';
 import AgentFigure from '../components/AgentFigure.astro';
 import {visibleNotes, notePath, minutes} from '../lib/posts';
@@ -10,15 +11,16 @@ const {dev,holdout}=results.controls;
 ---
 <Journal title="Voice agent reliability" active="Agents" summary="Jiaqi Guo’s diagnostic for voice agents. Try a timed-out write, replay a late audio packet, and inspect a matched LoRA pilot that failed to improve paired accuracy.">
   <article class="rs-guide va-guide">
-    <header class="va-top">
+    <StudyLab study="voice-agents">
+      <div class="mini-actions"><a href="#notes">4 notes ↓</a><a href={link.source}>GitHub ↗</a><a href={link.pdf}>PDF brief</a><a href="#evidence">Reproduce</a></div>
+    </StudyLab>
+    <div class="va-top">
       <div>
-        <div class="rubric">A benchmark by Jiaqi Guo</div>
-        <h1>Voice agent reliability</h1>
+        <h2>The starting question</h2>
         <p>The user changes a booking just as the tool times out. The assistant says “done.” How do we tell whether it had enough evidence to act?</p>
-        <div class="mini-actions"><a href="#notes">Four notes</a><a href={link.source}>GitHub ↗</a><a href={link.pdf}>Brief (PDF)</a><a href="#evidence">Reproduce</a></div>
       </div>
       <AgentFigure chapter="overview"/>
-    </header>
+    </div>
     <section class="rs-intro" aria-labelledby="where">
       <h2 id="where">Where I would intervene</h2>
       <div>

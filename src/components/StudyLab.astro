@@ -1,0 +1,95 @@
+---
+import {instrument,catalogs} from '../lib/instruments/catalog.mjs';
+import {definitions} from '../lib/instruments/plates.mjs';
+import {projects, type ProjectId} from '../lib/public-projects';
+import css from '../styles/instruments.css?raw';
+import player from '../lib/instruments/player.js?raw';
+import listening from '../lib/listening.mjs?raw';
+import audition from '../lib/instruments/audition.js?raw';
+interface Props {study:ProjectId; standalone?:boolean;}
+const {study,standalone=false}=Astro.props;
+const x=instrument(study);
+const title=standalone?x.name:x.title;
+const project=projects[study];
+const tour=x.chapters.flatMap(c=>c.tour);
+const clip=standalone?'full':'in-guide';
+const authors=study==='fp8'?JSON.parse((await import('node:fs')).readFileSync('src/data/fp8.json','utf8')).credit:null;
+---
+<style is:inline set:html={css}/>
+<div data-instrument={study} class:list={['gi-desk','gi-'+clip]} id="interactive" data-ui data-base={x.path} data-tour={tour.join(' ')} style={'--accent:'+x.theme+';--pale:'+x.pale}>
+  <svg class="gi-symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg" set:html={definitions(x.art)}/>
+  <header class="gi-heading">
+    <div>
+      <div class="gi-byline">{standalone?<a href={'/'+study+'/'}>← {x.title}</a>:'Research series'}<span>·</span>Jiaqi Guo</div>
+      <h1>{title}</h1>
+    </div>
+    <div class="gi-links">
+      {standalone ? <><a href={'/'+study+'/#notes'}>All notes</a><a href={'/'+study+'/#evidence'}>Reproduce</a><a href={project.source}>GitHub ↗</a></> : <slot/>}
+    </div>
+  </header>
+  <div class="gi-window" role="region" aria-label={x.title+' interactive study'}>
+    <div class="gi-controls gi-needs-js">
+      <div class="gi-chapters" role="group" aria-label="Choose a study">
+        {x.chapters.map((c,i)=><button type="button" data-chapter={c.id} aria-pressed={i===0?'true':'false'} aria-controls={'gi-page-'+c.id}>{c.tab}</button>)}
+      </div>
+      <label class="gi-mobile"><span class="sr-only">Choose a study</span>
+        <select data-pick>{x.chapters.map(c=><option value={c.id}>{c.tab}</option>)}</select>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </label>
+      <div class="gi-run" role="group" aria-label="Guided tour">
+        <button type="button" data-cmd="back" aria-label="Previous view" title="Previous view" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg></button>
+        <button type="button" data-cmd="play" aria-label="Play guided tour" title="Play guided tour"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="gi-play" d="M4 2v12L14 8Z"/><path class="gi-stop" d="M5 2v12m6-12v12"/></svg><span>Play</span></button>
+        <button type="button" data-cmd="next" aria-label="Next view" title="Next view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <div class="gi-seek gi-needs-js" role="group" aria-label="Jump to a tour view">
+      {x.chapters.map(c=>c.tour.map((token,j)=><button type="button" data-jump={token} title={c.tab+(j?' · Comparison':'')} aria-label={'View '+(tour.indexOf(token)+1)+', '+c.tab+(j?' comparison':'')}><i></i></button>))}
+    </div>
+    <div class="gi-content">
+      {x.chapters.map((c,i)=><div class="gi-screen" id={'gi-page-'+c.id} data-page={c.id} data-start={c.initial} hidden={i>0}>
+        <div class="gi-head">
+          <h2>{c.question}</h2>
+          <div class="gi-settings gi-needs-js" data-num={c.groups.length}>
+            {c.groups.map((g,j)=>g.options.length>7?
+              <label class="gi-group"><span>{g.label}</span><select data-param={j}>
+                {g.options.map(([v,t])=><option value={v} selected={v===c.states.find(s=>s.token===c.initial)!.keys[j]}>{t}</option>)}
+              </select></label>:
+              <div class="gi-group" role="group" aria-label={g.label}>
+                <span aria-hidden="true">{g.label}</span><div class="gi-switch">{g.options.map(([v,t])=>
+                  <button type="button" data-param={j} data-value={v} aria-pressed={v===c.states.find(s=>s.token===c.initial)!.keys[j]?'true':'false'}>{t}</button>)}</div>
+              </div>)}
+          </div>
+        </div>
+        {c.states.map(s=><div class="gi-state" data-state={s.token} data-combination={s.keys.join(' ')} hidden={s.token!==c.initial}>
+          <div class="gi-plot" set:html={s.plot}/>
+          <div class="gi-reading">
+            <div class="gi-result">
+              <div class="gi-source">{c.source}</div>
+              <div class="gi-number">{s.value}</div>
+              <div class="gi-unit">{s.meaning}</div>
+            </div>
+            <p>{s.explain}</p>
+            <p class="gi-limit">{s.limit}</p>
+            <div class="gi-detail">
+              <a href={c.article}>Read the study →</a>
+              {study==='duplex'&&i===0&&<a href="/notes/full-duplex-speech/#mixture">Original audio study →</a>}
+            </div>
+          </div>
+        </div>)}
+      </div>)}
+    </div>
+    <div class="gi-footer">
+      <span class="gi-counter gi-needs-js" data-current>View 1 of {tour.length}</span>
+      <a href={x.file}>Data (JSON)</a>
+      {standalone ? <button class="gi-needs-js" type="button" data-cmd="share"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 7 3-3a4 4 0 0 1 6 6l-3 3M12 13l-3 3a4 4 0 0 1-6-6l3-3M7 13l6-6"/></svg><span>Copy view link</span></button> :
+        <a class="gi-expand" data-full href={x.path}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6M12 2h6v6M18 12v6h-6M8 18H2v-6"/></svg>Full view</a>}
+    </div>
+    <div class="gi-alternative" hidden><label>Link to this view<input readonly type="text" /></label></div>
+    <div class="sr-only" role="status" aria-atomic="true" data-announce></div>
+    <noscript><p>To compare settings here, enable JavaScript. The linked studies also include the data and worked comparisons.</p></noscript>
+  </div>
+  <p class="gi-scope">{x.scope} {study==='duplex'&&<span>Audio mixes two <a href="https://research.google/blog/launching-the-speech-commands-dataset/">Speech Commands</a> clips by Pete Warden, Google and contributors (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The player subtracts the selected reference in your browser.</span>} {authors&&<span>H100 data adapted from <a href={authors.source}>{authors.authors}</a> under <a href={authors.license}>CC BY 4.0</a>.</span>}</p>
+  {standalone&&<div class="gi-cross"><span>More interactive studies</span>{Object.entries(catalogs).filter(([id])=>id!==study).map(([id,f])=><a href={'/'+id+'/lab/'}>{f.title}</a>)}<a href="/factor-lab/">Factor research</a></div>}
+</div>
+<script is:inline set:html={player}/>
+{study==='duplex'&&<script is:inline type="module" set:html={listening+'\n'+audition}/>}

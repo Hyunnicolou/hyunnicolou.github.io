@@ -1,4 +1,5 @@
 ---
+import StudyLab from '../components/StudyLab.astro';
 import Journal from '../layouts/Journal.astro';
 import ReplayProject from '../components/ReplayProject.astro';
 import {projects} from '../lib/public-projects';
@@ -17,14 +18,15 @@ const choices=[60,180,300].map(duration=>{
 ---
 <Journal title="FP8 audio inference" active="FP8" summary="Nine notes by Jiaqi Guo on Voxtral, memory pressure, attention precision and word error rate. Explore the measured controls and the predictions that failed.">
   <article class="rs-guide fp-guide">
-    <header class="rs-opening">
+    <StudyLab study="fp8">
+      <div class="mini-actions">
+        <a href="#notes">9 notes ↓</a><a href="/fp8-research-brief.pdf">PDF brief</a><a href={projects.fp8.source}>GitHub ↗</a><a href="#evidence">Reproduce</a>
+      </div>
+    </StudyLab>
+    <div class="rs-opening">
       <div>
-        <div class="rubric">Research series · Jiaqi Guo</div>
-        <h1>FP8 audio inference</h1>
+        <h2>The starting question</h2>
         <p>At startup, Voxtral could cache twice as many tokens. Our short clips finished no faster. What happens when six long recordings share one GiB?</p>
-        <div class="mini-actions">
-          <a href="#notes">Nine notes ↓</a><a href="/fp8-research-brief.pdf">Research brief (PDF)</a><a href={projects.fp8.source}>GitHub ↗</a><a href="#evidence">Reproduce ↓</a>
-        </div>
       </div>
       <figure aria-labelledby="fp-snapshot" class="fp-snapshot">
         <figcaption id="fp-snapshot">How long until the scheduler starts?</figcaption>
@@ -48,7 +50,7 @@ const choices=[60,180,300].map(duration=>{
         <p>Initial wait at p95 · 18 clips per length · A100 · three bursts of six. First text can arrive much later.</p>
         <a href="/notes/fp8-capacity/#figure">Compare time to first token →</a>
       </figure>
-    </header>
+    </div>
     <section class="rs-intro">
       <h2>Where to start</h2>
       <div>

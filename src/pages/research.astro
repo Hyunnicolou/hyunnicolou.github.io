@@ -31,14 +31,14 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
       <h2><a href="/voice-agents/">What can a voice agent safely confirm?</a></h2>
       <p>I built a Python simulator that separates a controller’s decisions from tool writes and audio playback. On 64 pairs of scripted cases, blind retry reached the desired state in 26 episodes that failed the stricter test. The controller had acted before it knew whether a previous write had committed.</p>
       <p>The reference rule completed 112 tasks and correctly deferred 16. A separate text-only study tested two LoRA training sets under matched budgets. All four fits and the base model got both examples right in just 3 of 24 pairs.</p>
-      <div class="mini-actions"><a href={studyLinks.source}>GitHub repository ↗</a><a href="/voice-agents/#evidence">Reproduce the controls</a><a href={studyLinks.results}>Results by scenario</a><a href="/notes/voice-playback/">Scorer review</a><a href="/notes/voice-lora/">Training analysis</a><a href={studyLinks.pdf}>Brief (PDF)</a></div>
+      <div class="mini-actions"><a href="/voice-agents/lab/">Replay a decision</a><a href={studyLinks.source}>GitHub repository ↗</a><a href="/voice-agents/#evidence">Reproduce the controls</a><a href={studyLinks.results}>Results by scenario</a><a href="/notes/voice-playback/">Scorer review</a><a href="/notes/voice-lora/">Training analysis</a><a href={studyLinks.pdf}>Brief (PDF)</a></div>
     </div>
   </section>
   <section class="work" id="speech">
     <aside>Speech systems</aside>
     <div><h2><a href="/duplex/">Listening while speaking</a></h2>
     <p>I helped train and align speech language models, then led work on streaming inference and the serving layer for full-duplex voice interaction. I also built cascaded speech pipelines and worked on speech translation and synthesis.</p>
-    <div class="mini-actions"><a href={projects.duplex.source}>GitHub repository ↗</a><a href="/duplex/">Seven duplex notes</a><a href="/duplex-research-brief.pdf">Speech brief (PDF)</a><a href="/notes/duplex-selection/">Alignment results</a><a href="/notes/duplex-cut/">Deployment</a></div>
+    <div class="mini-actions"><a href="/duplex/lab/">Trace the signal</a><a href={projects.duplex.source}>GitHub repository ↗</a><a href="/duplex/">Seven duplex notes</a><a href="/duplex-research-brief.pdf">Speech brief (PDF)</a><a href="/notes/duplex-selection/">Alignment results</a><a href="/notes/duplex-cut/">Deployment</a></div>
     {published.has('full-duplex-speech') && <div class="speech-study">
       <h3><a href="/notes/full-duplex-speech/">Building a Full-Duplex Voice Assistant</a></h3>
       <p>In a separate offline study, I trained a small speech encoder, then swapped the person and the loudspeaker without changing a single microphone sample. With an exact playback reference, paired accuracy on 392 different-word pairs averaged 89.6% across three seeds. Delaying the reference by 10 ms dropped that average to 1.0% in the mixer.</p>
@@ -54,7 +54,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <p>As first author, I studied how storing the key-value cache at lower precision affects audio language models. We evaluated transcription quality across four models and measured cache capacity and request throughput separately for Voxtral.</p>
     <p>The startup log showed twice as many token slots. In a separate H100 test with 32 concurrent short requests, Voxtral served 12.24 requests per second with BF16 and 11.43 with FP8.</p>
     <p>In A100 tests with six three-minute clips per batch, I matched the cache capacity by giving BF16 twice the memory. The p95 wait for first scheduling fell from 19.423 seconds to 0.061 seconds, matching FP8. With mixed durations, I found where <a href="/notes/fp8-first-token/">that explanation falls short</a>.</p>
-    <div class="mini-actions"><a href="/fp8/">Nine FP8 notes</a><a href="/fp8-research-brief.pdf">Inference brief (PDF)</a><a href="/notes/fp8-capacity/">Capacity controls</a>{published.has('fp8-voxtral') && <a href="/notes/fp8-voxtral/">Read the analysis</a>}<a href={projects.fp8.source}>GitHub and manuscript ↗</a><a href={projects.fp8.results}>Results by workload ↗</a><a href={links.dataset}>H100 data ↗</a></div></div>
+    <div class="mini-actions"><a href="/fp8/lab/">Explore the cache</a><a href="/fp8/">Nine FP8 notes</a><a href="/fp8-research-brief.pdf">Inference brief (PDF)</a><a href="/notes/fp8-capacity/">Capacity controls</a>{published.has('fp8-voxtral') && <a href="/notes/fp8-voxtral/">Read the analysis</a>}<a href={projects.fp8.source}>GitHub and manuscript ↗</a><a href={projects.fp8.results}>Results by workload ↗</a><a href={links.dataset}>H100 data ↗</a></div></div>
   </section>
   <section class="work" id="computer-vision">
     <aside>Electronics, 2021</aside>
@@ -67,7 +67,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <aside>Recursive self-improvement</aside>
     <div><h2><a href="/rsi/">What improved between generations?</a></h2>
       <p>I trained a 4B model to write visual puzzles and tested whether its student improved. Changing the baseline from an untuned model to the original teacher’s student moved the difference from +0.78 to −0.04 percentage points. Training lengths differed. In a separate sandbox, a fixed editor I wrote after seeing the task reproduced all 72 selected programs across 12 histories.</p>
-      <div class="mini-actions"><a href={projects.rsi.source}>GitHub repository ↗</a><a href="/rsi/">Six research notes</a><a href="/notes/rsi-teacher/">Training results</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/notes/rsi-fixed-editor/">The fixed editor</a><a href={projects.rsi.results}>Results by study ↗</a><a href="/rsi/#evidence">Run the checks</a></div>
+      <div class="mini-actions"><a href="/rsi/lab/">Test a baseline</a><a href={projects.rsi.source}>GitHub repository ↗</a><a href="/rsi/">Six research notes</a><a href="/notes/rsi-teacher/">Training results</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/notes/rsi-fixed-editor/">The fixed editor</a><a href={projects.rsi.results}>Results by study ↗</a><a href="/rsi/#evidence">Run the checks</a></div>
     </div>
   </section>
   <section class="work" id="research-agents">

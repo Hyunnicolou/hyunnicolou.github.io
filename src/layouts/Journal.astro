@@ -16,7 +16,8 @@ const collections = [
   ['Agents','Voice agent reliability','/voice-agents/'],['RSI','Recursive self-improvement','/rsi/']
 ];
 const key=article ? Astro.url.pathname.split('/').filter(Boolean).at(-1) : (home||isError?'journal':Astro.url.pathname.split('/')[1]);
-const shareKey=key==='automated-factor-research'?'factor-lab':key && /^[a-z0-9-]+$/.test(key) && existsSync(join(process.cwd(),'public','share',key+'.jpg')) ? key : 'journal';
+const labCard=Astro.url.pathname.endsWith('/lab/') && key && existsSync(join(process.cwd(),'public','share',key+'-lab.jpg'));
+const shareKey=labCard?key+'-lab':key==='automated-factor-research'?'factor-lab':key && /^[a-z0-9-]+$/.test(key) && existsSync(join(process.cwd(),'public','share',key+'.jpg')) ? key : 'journal';
 const portrait = new URL('/share/'+shareKey+'.jpg', Astro.site);
 const person = {
   '@type':'Person','@id':new URL('/about/#jiaqi-guo',Astro.site).href,
