@@ -1,4 +1,5 @@
 ---
+import {sequence,repo as decayRepo} from '../lib/decay/index.mjs';
 import {projects} from '../lib/public-projects';
 import Journal from '../layouts/Journal.astro';
 import Timing from '../components/Timing.astro';
@@ -29,7 +30,8 @@ const series=readingOrder(notes);
 const duplex=duplexOrder(notes);
 const audio=fp8Order(notes);
 const agents=voiceOrder(notes);
-const writing=essays.filter(p=>!papers.includes(p)&&![...series,...duplex,...audio,...agents].some(s=>s.id===p.id));
+const decay=sequence(notes);
+const writing=essays.filter(p=>!papers.includes(p)&&![...series,...duplex,...audio,...agents,...decay].some(s=>s.id===p.id));
 const reports=rest.filter(p=>p.data.tags.includes('public experiment')).map(p=>{
   const study=studies.get(p.id);
   if(!study) throw Error('Missing study data for '+p.id);
@@ -96,6 +98,11 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       <div class="paths"><a href="#notebook">All {notes.length} notes</a><a href="#open-lab">Open lab</a></div>
     </div>
     <ul>
+      <li class="fresh-study">
+        <h3><a href="/decay/">When decisions go stale</a></h3>
+        <p>A model got more answers right at turn eight, yet only 19 of 512 runs stayed perfect. I tested what falling scores can tell us about agents and the value of an old market signal.</p>
+        <div class="paths"><a href="/decay/">Five interactive figures</a><a href="/decay/#evidence">Colab notebook</a><a href={decayRepo} aria-label="Source for the decision decay study">Source ↗</a></div>
+      </li>
       <li>
         <h3><a href="/voice-agents/">Voice agent reliability</a></h3>
         <p>A blind retry reached the right state in 82 of 112 solvable cases. My simulator caught 26 where the agent wrote before checking whether its first attempt had failed.</p>
@@ -156,6 +163,7 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       })}
     </div>
     {[
+      {slug:'decay',name:'When decisions go stale',rows:decay,subject:''},
       {slug:'voice-agents',name:'Voice agent reliability',rows:agents,subject:'Agents'},
       {slug:'fp8',name:'FP8 audio inference',rows:audio,subject:'Inference'},
       {slug:'duplex',name:'Full-duplex speech',rows:duplex,subject:'Speech'}

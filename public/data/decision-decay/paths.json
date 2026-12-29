@@ -1,0 +1,735 @@
+{
+  "fresh": {
+    "rounds": [
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 512,
+        "perfect": 240,
+        "survival": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ]
+      },
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 240,
+        "prevWrong": 272,
+        "recovered": 126,
+        "prevRight": 240,
+        "regressed": 126,
+        "reversedRight": 119,
+        "stableRight": 121,
+        "perfect": 114,
+        "survival": [
+          0.22265625,
+          0.203125,
+          0.23828125
+        ]
+      },
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 114,
+        "prevWrong": 272,
+        "recovered": 126,
+        "prevRight": 240,
+        "regressed": 126,
+        "reversedRight": 119,
+        "stableRight": 121,
+        "perfect": 46,
+        "survival": [
+          0.08984375,
+          0.0703125,
+          0.107421875
+        ]
+      },
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 46,
+        "prevWrong": 272,
+        "recovered": 126,
+        "prevRight": 240,
+        "regressed": 126,
+        "reversedRight": 119,
+        "stableRight": 121,
+        "perfect": 14,
+        "survival": [
+          0.02734375,
+          0.015625,
+          0.041015625
+        ]
+      },
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 14,
+        "prevWrong": 272,
+        "recovered": 126,
+        "prevRight": 240,
+        "regressed": 126,
+        "reversedRight": 119,
+        "stableRight": 121,
+        "perfect": 2,
+        "survival": [
+          0.00390625,
+          0.0,
+          0.009765625
+        ]
+      },
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 2,
+        "prevWrong": 272,
+        "recovered": 126,
+        "prevRight": 240,
+        "regressed": 126,
+        "reversedRight": 119,
+        "stableRight": 121,
+        "perfect": 0,
+        "survival": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 0,
+        "prevWrong": 272,
+        "recovered": 126,
+        "prevRight": 240,
+        "regressed": 126,
+        "reversedRight": 119,
+        "stableRight": 121,
+        "perfect": 0,
+        "survival": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 0,
+        "prevWrong": 272,
+        "recovered": 126,
+        "prevRight": 240,
+        "regressed": 126,
+        "reversedRight": 119,
+        "stableRight": 121,
+        "perfect": 0,
+        "survival": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "finalMinusFirst": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "own": {
+    "rounds": [
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 512,
+        "perfect": 240,
+        "survival": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ]
+      },
+      {
+        "current": [
+          0.591796875,
+          0.548828125,
+          0.634765625
+        ],
+        "correct": 303,
+        "topAB": 512,
+        "atRisk": 240,
+        "prevWrong": 272,
+        "recovered": 159,
+        "prevRight": 240,
+        "regressed": 96,
+        "reversedRight": 151,
+        "stableRight": 152,
+        "perfect": 144,
+        "survival": [
+          0.28125,
+          0.248046875,
+          0.314453125
+        ]
+      },
+      {
+        "current": [
+          0.6171875,
+          0.564453125,
+          0.66796875
+        ],
+        "correct": 316,
+        "topAB": 512,
+        "atRisk": 144,
+        "prevWrong": 209,
+        "recovered": 107,
+        "prevRight": 303,
+        "regressed": 94,
+        "reversedRight": 164,
+        "stableRight": 152,
+        "perfect": 108,
+        "survival": [
+          0.2109375,
+          0.1796875,
+          0.2421875
+        ]
+      },
+      {
+        "current": [
+          0.609375,
+          0.560498046875,
+          0.658203125
+        ],
+        "correct": 312,
+        "topAB": 512,
+        "atRisk": 108,
+        "prevWrong": 196,
+        "recovered": 101,
+        "prevRight": 316,
+        "regressed": 105,
+        "reversedRight": 167,
+        "stableRight": 145,
+        "perfect": 76,
+        "survival": [
+          0.1484375,
+          0.123046875,
+          0.173828125
+        ]
+      },
+      {
+        "current": [
+          0.60546875,
+          0.55859375,
+          0.650390625
+        ],
+        "correct": 310,
+        "topAB": 512,
+        "atRisk": 76,
+        "prevWrong": 200,
+        "recovered": 107,
+        "prevRight": 312,
+        "regressed": 109,
+        "reversedRight": 168,
+        "stableRight": 142,
+        "perfect": 54,
+        "survival": [
+          0.10546875,
+          0.078125,
+          0.1328125
+        ]
+      },
+      {
+        "current": [
+          0.61328125,
+          0.5625,
+          0.662109375
+        ],
+        "correct": 314,
+        "topAB": 512,
+        "atRisk": 54,
+        "prevWrong": 202,
+        "recovered": 104,
+        "prevRight": 310,
+        "regressed": 100,
+        "reversedRight": 170,
+        "stableRight": 144,
+        "perfect": 40,
+        "survival": [
+          0.078125,
+          0.052734375,
+          0.103515625
+        ]
+      },
+      {
+        "current": [
+          0.623046875,
+          0.57421875,
+          0.673828125
+        ],
+        "correct": 319,
+        "topAB": 512,
+        "atRisk": 40,
+        "prevWrong": 198,
+        "recovered": 107,
+        "prevRight": 314,
+        "regressed": 102,
+        "reversedRight": 176,
+        "stableRight": 143,
+        "perfect": 28,
+        "survival": [
+          0.0546875,
+          0.03515625,
+          0.078125
+        ]
+      },
+      {
+        "current": [
+          0.6328125,
+          0.5859375,
+          0.6796875
+        ],
+        "correct": 324,
+        "topAB": 512,
+        "atRisk": 28,
+        "prevWrong": 193,
+        "recovered": 120,
+        "prevRight": 319,
+        "regressed": 115,
+        "reversedRight": 174,
+        "stableRight": 150,
+        "perfect": 19,
+        "survival": [
+          0.037109375,
+          0.017578125,
+          0.05859375
+        ]
+      }
+    ],
+    "finalMinusFirst": [
+      0.1640625,
+      0.12109375,
+      0.20703125
+    ]
+  },
+  "mask": {
+    "rounds": [
+      {
+        "current": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ],
+        "correct": 240,
+        "topAB": 512,
+        "atRisk": 512,
+        "perfect": 240,
+        "survival": [
+          0.46875,
+          0.451171875,
+          0.484375
+        ]
+      },
+      {
+        "current": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "correct": 256,
+        "topAB": 512,
+        "atRisk": 240,
+        "prevWrong": 272,
+        "recovered": 137,
+        "prevRight": 240,
+        "regressed": 121,
+        "reversedRight": 128,
+        "stableRight": 128,
+        "perfect": 119,
+        "survival": [
+          0.232421875,
+          0.216796875,
+          0.244140625
+        ]
+      },
+      {
+        "current": [
+          0.501953125,
+          0.5,
+          0.505859375
+        ],
+        "correct": 257,
+        "topAB": 484,
+        "atRisk": 119,
+        "prevWrong": 256,
+        "recovered": 128,
+        "prevRight": 256,
+        "regressed": 127,
+        "reversedRight": 129,
+        "stableRight": 128,
+        "perfect": 59,
+        "survival": [
+          0.115234375,
+          0.099609375,
+          0.12890625
+        ]
+      },
+      {
+        "current": [
+          0.494140625,
+          0.482421875,
+          0.5078125
+        ],
+        "correct": 253,
+        "topAB": 309,
+        "atRisk": 59,
+        "prevWrong": 255,
+        "recovered": 124,
+        "prevRight": 257,
+        "regressed": 128,
+        "reversedRight": 125,
+        "stableRight": 128,
+        "perfect": 26,
+        "survival": [
+          0.05078125,
+          0.037109375,
+          0.064453125
+        ]
+      },
+      {
+        "current": [
+          0.50390625,
+          0.5,
+          0.509765625
+        ],
+        "correct": 258,
+        "topAB": 205,
+        "atRisk": 26,
+        "prevWrong": 259,
+        "recovered": 129,
+        "prevRight": 253,
+        "regressed": 124,
+        "reversedRight": 129,
+        "stableRight": 129,
+        "perfect": 9,
+        "survival": [
+          0.017578125,
+          0.0078125,
+          0.029296875
+        ]
+      },
+      {
+        "current": [
+          0.50390625,
+          0.494140625,
+          0.513671875
+        ],
+        "correct": 258,
+        "topAB": 124,
+        "atRisk": 9,
+        "prevWrong": 254,
+        "recovered": 126,
+        "prevRight": 258,
+        "regressed": 126,
+        "reversedRight": 128,
+        "stableRight": 130,
+        "perfect": 3,
+        "survival": [
+          0.005859375,
+          0.0,
+          0.01171875
+        ]
+      },
+      {
+        "current": [
+          0.5078125,
+          0.49609375,
+          0.521484375
+        ],
+        "correct": 260,
+        "topAB": 73,
+        "atRisk": 3,
+        "prevWrong": 254,
+        "recovered": 128,
+        "prevRight": 258,
+        "regressed": 126,
+        "reversedRight": 131,
+        "stableRight": 129,
+        "perfect": 2,
+        "survival": [
+          0.00390625,
+          0.0,
+          0.009765625
+        ]
+      },
+      {
+        "current": [
+          0.552734375,
+          0.53125,
+          0.576171875
+        ],
+        "correct": 283,
+        "topAB": 21,
+        "atRisk": 2,
+        "prevWrong": 252,
+        "recovered": 145,
+        "prevRight": 260,
+        "regressed": 122,
+        "reversedRight": 138,
+        "stableRight": 145,
+        "perfect": 1,
+        "survival": [
+          0.001953125,
+          0.0,
+          0.005859375
+        ]
+      }
+    ],
+    "finalMinusFirst": [
+      0.083984375,
+      0.05078125,
+      0.12109375
+    ]
+  },
+  "maskMinusOwn": [
+    {
+      "gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "repair": 0,
+      "damage": 0
+    },
+    {
+      "gap": [
+        -0.091796875,
+        -0.134765625,
+        -0.048828125
+      ],
+      "repair": 30,
+      "damage": 77
+    },
+    {
+      "gap": [
+        -0.115234375,
+        -0.16796875,
+        -0.0625
+      ],
+      "repair": 66,
+      "damage": 125
+    },
+    {
+      "gap": [
+        -0.115234375,
+        -0.16015625,
+        -0.068359375
+      ],
+      "repair": 93,
+      "damage": 152
+    },
+    {
+      "gap": [
+        -0.1015625,
+        -0.146484375,
+        -0.052734375
+      ],
+      "repair": 70,
+      "damage": 122
+    },
+    {
+      "gap": [
+        -0.109375,
+        -0.16015625,
+        -0.056640625
+      ],
+      "repair": 58,
+      "damage": 114
+    },
+    {
+      "gap": [
+        -0.115234375,
+        -0.16796875,
+        -0.0625
+      ],
+      "repair": 71,
+      "damage": 130
+    },
+    {
+      "gap": [
+        -0.080078125,
+        -0.138671875,
+        -0.021484375
+      ],
+      "repair": 96,
+      "damage": 137
+    }
+  ],
+  "freshMinusOwn": [
+    {
+      "gap": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "repair": 0,
+      "damage": 0
+    },
+    {
+      "gap": [
+        -0.123046875,
+        -0.15625,
+        -0.08984375
+      ],
+      "repair": 136,
+      "damage": 199
+    },
+    {
+      "gap": [
+        -0.1484375,
+        -0.191455078125,
+        -0.103515625
+      ],
+      "repair": 129,
+      "damage": 205
+    },
+    {
+      "gap": [
+        -0.140625,
+        -0.181640625,
+        -0.09765625
+      ],
+      "repair": 104,
+      "damage": 176
+    },
+    {
+      "gap": [
+        -0.13671875,
+        -0.177734375,
+        -0.09375
+      ],
+      "repair": 111,
+      "damage": 181
+    },
+    {
+      "gap": [
+        -0.14453125,
+        -0.1875,
+        -0.09765625
+      ],
+      "repair": 102,
+      "damage": 176
+    },
+    {
+      "gap": [
+        -0.154296875,
+        -0.19921875,
+        -0.109375
+      ],
+      "repair": 97,
+      "damage": 176
+    },
+    {
+      "gap": [
+        -0.1640625,
+        -0.20703125,
+        -0.12109375
+      ],
+      "repair": 119,
+      "damage": 203
+    }
+  ],
+  "lastOnlyMinusOwn": {
+    "gap": [
+      -0.025390625,
+      -0.0703125,
+      0.015625
+    ],
+    "repair": 76,
+    "damage": 89
+  },
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "sets": 32,
+  "paths": 512,
+  "steps": 8,
+  "lengths": [
+    [
+      96
+    ],
+    [
+      138
+    ],
+    [
+      180
+    ],
+    [
+      222
+    ],
+    [
+      264
+    ],
+    [
+      306
+    ],
+    [
+      348
+    ],
+    [
+      390
+    ]
+  ],
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "gpu": "Tesla T4",
+  "batch": 20,
+  "seed": 20261229,
+  "draws": 4000,
+  "utcStart": "2026-12-29T02:12:38.903545+00:00",
+  "utcEnd": "2026-12-29T02:19:10.373078+00:00"
+}

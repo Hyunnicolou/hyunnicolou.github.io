@@ -4,7 +4,8 @@ import {readFileSync} from 'node:fs';
 
 const read=path=>readFileSync('docs/'+path,'utf8');
 const html=path=>read((path?path+'/':'')+'index.html');
-const series=JSON.parse(read('research-index.json')).series;
+const allSeries=JSON.parse(read('research-index.json')).series;
+const series=allSeries.filter(s=>s.kind!=='journal');
 const home=html(''),research=html('research'),about=html('about');
 const selected=home.slice(home.indexOf('class="selected'),home.indexOf('id="notebook"'));
 const expected={
@@ -16,6 +17,8 @@ const expected={
 const anchor=(text,path)=>assert(text.includes('href="'+path+'"'),'Missing destination '+path);
 
 test('Each project is discoverable from the homepage and through the release index',()=>{
+  assert.deepEqual(allSeries.map(s=>s.id).sort(),[...Object.keys(expected),'decay'].sort());
+  assert.deepEqual(allSeries.filter(s=>s.kind==='journal').map(s=>s.id),['decay']);
   assert.deepEqual(series.map(item=>item.id).sort(),Object.keys(expected).sort());
   for (const item of series) {
     const [repo,,,size]=expected[item.id];

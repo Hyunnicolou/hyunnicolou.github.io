@@ -1,3 +1,4 @@
+import {study,pages,base,plan,repo} from '../lib/decay/index.mjs';
 import type {APIRoute} from 'astro';
 import {visibleNotes,notePath,siteTitle,minutes} from '../lib/posts';
 import {chapters} from '../lib/duplex.mjs';
@@ -20,20 +21,25 @@ export const GET:APIRoute=async ({site})=>{
   const index={
     version:1,title:siteTitle,home:absolute('/'),research:absolute('/research/'),
     about:absolute('/about/'),rss:absolute('/rss.xml'),
-    series:topics.map(({id,title,chapters})=>({
+    series:[...topics.map(({id,title,chapters})=>({
       id,title,url:absolute('/'+id+'/'),brief:absolute('/'+id+'-research-brief.pdf'),
       tables:absolute('/data/'+id+'.json'),notes:chapters.map(c=>c.id),
       repository:projects[id].source,release:projects[id].release,results:projects[id].results,
       reproduction:projects[id].reproduction,protocol:projects[id].protocol,
       version:projects[id].version,sourceZip:projects[id].zip
-    })),
+    })),{
+      id:'decay',kind:'journal',title:study,url:absolute('/decay/'),brief:absolute('/decay-research-brief.pdf'),
+      tables:absolute('/data/decay.json'),notes:pages.map(c=>c.id),repository:repo,
+      results:absolute('/data/decay.json'),reproduction:absolute('/decay/#evidence'),protocol:plan,
+      notebook:absolute(base+'colab.json')
+    }],
     notes:notes.map(n=>{
       const d=n.data;
       const series=topics.find(s=>s.chapters.some(c=>c.id===n.id));
       return {
         slug:n.id,title:d.title,summary:d.description,author:d.author,
         date:d.date!.toISOString().slice(0,10),url:absolute(notePath(n)),topic:d.topic,
-        tags:d.tags,minutes:minutes(n),featured:d.featured,series:series?.id??null
+        tags:d.tags,minutes:minutes(n),featured:d.featured,series:series?.id??(pages.some(p=>p.id===n.id)?'decay':null)
       };
     })
   };

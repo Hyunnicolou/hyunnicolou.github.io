@@ -1,0 +1,665 @@
+{
+  "utcStart": "2026-12-29T02:19:25.430229+00:00",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "gpu": "Tesla T4",
+  "seed": 20261229,
+  "draws": 4000,
+  "models": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "original": {
+        "n": 768,
+        "firstCorrect": 350,
+        "fresh": 364,
+        "recorded": 476,
+        "mask": 384,
+        "repair": 44,
+        "damage": 136,
+        "maskA": 0,
+        "recordedA": 180,
+        "firstA": 350,
+        "maps": {
+          "copy": 0,
+          "oppose": 277,
+          "constantA": 10,
+          "constantB": 481
+        },
+        "validTop": {
+          "first": 768,
+          "fresh": 768,
+          "mask": 768,
+          "recorded": 768
+        },
+        "gap": [
+          -0.119791666666667,
+          -0.143229166666667,
+          -0.095052083333333
+        ],
+        "fairExpectedCorrect": 402.5,
+        "maskMinusFair": [
+          -0.024088541666667,
+          -0.03515625,
+          -0.012369791666667
+        ],
+        "ownMinusFair": [
+          0.095703125,
+          0.076171875,
+          0.113932291666667
+        ]
+      },
+      "tieToB": {
+        "n": 768,
+        "firstCorrect": 348,
+        "fresh": 360,
+        "recorded": 476,
+        "mask": 384,
+        "repair": 44,
+        "damage": 136,
+        "maskA": 0,
+        "recordedA": 180,
+        "firstA": 348,
+        "maps": {
+          "copy": 0,
+          "oppose": 274,
+          "constantA": 10,
+          "constantB": 484
+        },
+        "validTop": {
+          "first": 768,
+          "fresh": 768,
+          "mask": 768,
+          "recorded": 768
+        },
+        "gap": [
+          -0.119791666666667,
+          -0.143229166666667,
+          -0.095052083333333
+        ],
+        "fairExpectedCorrect": 404.0,
+        "maskMinusFair": [
+          -0.026041666666667,
+          -0.037109375,
+          -0.014322916666667
+        ],
+        "ownMinusFair": [
+          0.09375,
+          0.07421875,
+          0.111979166666667
+        ]
+      },
+      "marginTiesByColumn": [
+        2,
+        4,
+        0,
+        3,
+        0
+      ],
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "notation": {
+        "N": {
+          "n": 768,
+          "firstCorrect": 378,
+          "fresh": 382,
+          "recorded": 482,
+          "mask": 384,
+          "repair": 33,
+          "damage": 131,
+          "maskA": 0,
+          "recordedA": 164,
+          "firstA": 378,
+          "maps": {
+            "copy": 0,
+            "oppose": 247,
+            "constantA": 27,
+            "constantB": 494
+          },
+          "validTop": {
+            "first": 768,
+            "fresh": 768,
+            "mask": 768,
+            "recorded": 768
+          },
+          "gap": [
+            -0.127604166666667,
+            -0.149739583333333,
+            -0.104166666666667
+          ],
+          "fairExpectedCorrect": 412.5,
+          "maskMinusFair": [
+            -0.037109375,
+            -0.050130208333333,
+            -0.023421223958333
+          ],
+          "ownMinusFair": [
+            0.090494791666667,
+            0.072916666666667,
+            0.107421875
+          ],
+          "lengths": [
+            [
+              96
+            ],
+            [
+              96
+            ],
+            [
+              138
+            ],
+            [
+              138
+            ],
+            [
+              138
+            ]
+          ],
+          "ties": 2
+        },
+        "Z": {
+          "n": 768,
+          "firstCorrect": 376,
+          "fresh": 378,
+          "recorded": 483,
+          "mask": 384,
+          "repair": 34,
+          "damage": 133,
+          "maskA": 0,
+          "recordedA": 167,
+          "firstA": 376,
+          "maps": {
+            "copy": 0,
+            "oppose": 266,
+            "constantA": 20,
+            "constantB": 482
+          },
+          "validTop": {
+            "first": 768,
+            "fresh": 768,
+            "mask": 765,
+            "recorded": 768
+          },
+          "gap": [
+            -0.12890625,
+            -0.151041666666667,
+            -0.10546875
+          ],
+          "fairExpectedCorrect": 406.0,
+          "maskMinusFair": [
+            -0.028645833333333,
+            -0.040364583333333,
+            -0.016276041666667
+          ],
+          "ownMinusFair": [
+            0.100260416666667,
+            0.081380208333333,
+            0.117838541666667
+          ],
+          "lengths": [
+            [
+              96
+            ],
+            [
+              96
+            ],
+            [
+              138
+            ],
+            [
+              138
+            ],
+            [
+              138
+            ]
+          ],
+          "ties": 0
+        }
+      },
+      "float32": {
+        "n": 768,
+        "firstCorrect": 352,
+        "fresh": 358,
+        "recorded": 476,
+        "mask": 384,
+        "repair": 43,
+        "damage": 135,
+        "maskA": 0,
+        "recordedA": 178,
+        "firstA": 352,
+        "maps": {
+          "copy": 0,
+          "oppose": 276,
+          "constantA": 10,
+          "constantB": 482
+        },
+        "validTop": {
+          "first": 768,
+          "fresh": 768,
+          "mask": 768,
+          "recorded": 768
+        },
+        "gap": [
+          -0.119791666666667,
+          -0.143229166666667,
+          -0.095052083333333
+        ],
+        "fairExpectedCorrect": 402.0,
+        "maskMinusFair": [
+          -0.0234375,
+          -0.034505208333333,
+          -0.01171875
+        ],
+        "ownMinusFair": [
+          0.096354166666667,
+          0.077473958333333,
+          0.114583333333333
+        ],
+        "lengths": [
+          [
+            96
+          ],
+          [
+            96
+          ],
+          [
+            138
+          ],
+          [
+            138
+          ],
+          [
+            138
+          ]
+        ],
+        "ties": 0
+      }
+    },
+    "Qwen/Qwen2.5-0.5B-Instruct": {
+      "original": {
+        "n": 768,
+        "firstCorrect": 384,
+        "fresh": 384,
+        "recorded": 324,
+        "mask": 420,
+        "repair": 240,
+        "damage": 144,
+        "maskA": 696,
+        "recordedA": 312,
+        "firstA": 768,
+        "maps": {
+          "copy": 0,
+          "oppose": 456,
+          "constantA": 312,
+          "constantB": 0
+        },
+        "validTop": {
+          "first": 768,
+          "fresh": 768,
+          "mask": 768,
+          "recorded": 768
+        },
+        "gap": [
+          0.125,
+          0.091145833333333,
+          0.158854166666667
+        ],
+        "fairExpectedCorrect": 354.0,
+        "maskMinusFair": [
+          0.0859375,
+          0.060546875,
+          0.111979166666667
+        ],
+        "ownMinusFair": [
+          -0.0390625,
+          -0.049479166666667,
+          -0.028645833333333
+        ]
+      },
+      "tieToB": {
+        "n": 768,
+        "firstCorrect": 384,
+        "fresh": 384,
+        "recorded": 323,
+        "mask": 422,
+        "repair": 238,
+        "damage": 139,
+        "maskA": 682,
+        "recordedA": 305,
+        "firstA": 768,
+        "maps": {
+          "copy": 0,
+          "oppose": 463,
+          "constantA": 305,
+          "constantB": 0
+        },
+        "validTop": {
+          "first": 768,
+          "fresh": 768,
+          "mask": 768,
+          "recorded": 768
+        },
+        "gap": [
+          0.12890625,
+          0.09375,
+          0.1640625
+        ],
+        "fairExpectedCorrect": 353.5,
+        "maskMinusFair": [
+          0.089192708333333,
+          0.061848958333333,
+          0.1171875
+        ],
+        "ownMinusFair": [
+          -0.039713541666667,
+          -0.05078125,
+          -0.029296875
+        ]
+      },
+      "marginTiesByColumn": [
+        0,
+        0,
+        7,
+        0,
+        14
+      ],
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "notation": {
+        "N": {
+          "n": 768,
+          "firstCorrect": 384,
+          "fresh": 384,
+          "recorded": 296,
+          "mask": 388,
+          "repair": 342,
+          "damage": 250,
+          "maskA": 764,
+          "recordedA": 172,
+          "firstA": 768,
+          "maps": {
+            "copy": 0,
+            "oppose": 595,
+            "constantA": 172,
+            "constantB": 1
+          },
+          "validTop": {
+            "first": 768,
+            "fresh": 768,
+            "mask": 768,
+            "recorded": 768
+          },
+          "gap": [
+            0.119791666666667,
+            0.096354166666667,
+            0.143229166666667
+          ],
+          "fairExpectedCorrect": 339.5,
+          "maskMinusFair": [
+            0.063151041666667,
+            0.050130208333333,
+            0.076822916666667
+          ],
+          "ownMinusFair": [
+            -0.056640625,
+            -0.068359375,
+            -0.044921875
+          ],
+          "lengths": [
+            [
+              96
+            ],
+            [
+              96
+            ],
+            [
+              138
+            ],
+            [
+              138
+            ],
+            [
+              138
+            ]
+          ],
+          "ties": 7
+        },
+        "Z": {
+          "n": 768,
+          "firstCorrect": 384,
+          "fresh": 384,
+          "recorded": 286,
+          "mask": 384,
+          "repair": 330,
+          "damage": 232,
+          "maskA": 768,
+          "recordedA": 206,
+          "firstA": 768,
+          "maps": {
+            "copy": 0,
+            "oppose": 562,
+            "constantA": 206,
+            "constantB": 0
+          },
+          "validTop": {
+            "first": 768,
+            "fresh": 768,
+            "mask": 768,
+            "recorded": 768
+          },
+          "gap": [
+            0.127604166666667,
+            0.102864583333333,
+            0.15234375
+          ],
+          "fairExpectedCorrect": 335.0,
+          "maskMinusFair": [
+            0.063802083333333,
+            0.051432291666667,
+            0.076171875
+          ],
+          "ownMinusFair": [
+            -0.063802083333333,
+            -0.076171875,
+            -0.051432291666667
+          ],
+          "lengths": [
+            [
+              96
+            ],
+            [
+              96
+            ],
+            [
+              138
+            ],
+            [
+              138
+            ],
+            [
+              138
+            ]
+          ],
+          "ties": 8
+        }
+      },
+      "float32": {
+        "n": 768,
+        "firstCorrect": 384,
+        "fresh": 384,
+        "recorded": 323,
+        "mask": 421,
+        "repair": 236,
+        "damage": 138,
+        "maskA": 685,
+        "recordedA": 311,
+        "firstA": 768,
+        "maps": {
+          "copy": 0,
+          "oppose": 457,
+          "constantA": 311,
+          "constantB": 0
+        },
+        "validTop": {
+          "first": 768,
+          "fresh": 768,
+          "mask": 768,
+          "recorded": 768
+        },
+        "gap": [
+          0.127604166666667,
+          0.09375,
+          0.162760416666667
+        ],
+        "fairExpectedCorrect": 353.5,
+        "maskMinusFair": [
+          0.087890625,
+          0.060546875,
+          0.115885416666667
+        ],
+        "ownMinusFair": [
+          -0.039713541666667,
+          -0.05078125,
+          -0.028645833333333
+        ],
+        "lengths": [
+          [
+            96
+          ],
+          [
+            96
+          ],
+          [
+            138
+          ],
+          [
+            138
+          ],
+          [
+            138
+          ]
+        ],
+        "ties": 0
+      }
+    },
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": {
+      "revision": "31b70e2e869a7173562077fd711b654946d38674",
+      "original": {
+        "n": 768,
+        "firstCorrect": 384,
+        "fresh": 384,
+        "recorded": 447,
+        "mask": 465,
+        "repair": 137,
+        "damage": 119,
+        "maskA": 679,
+        "recordedA": 423,
+        "firstA": 768,
+        "maps": {
+          "copy": 0,
+          "oppose": 253,
+          "constantA": 423,
+          "constantB": 92
+        },
+        "validTop": {
+          "first": 104,
+          "fresh": 94,
+          "mask": 762,
+          "recorded": 768
+        },
+        "gap": [
+          0.0234375,
+          -0.01171875,
+          0.05859375
+        ],
+        "fairExpectedCorrect": 461.5,
+        "maskMinusFair": [
+          0.004557291666667,
+          -0.018880208333333,
+          0.028645833333333
+        ],
+        "ownMinusFair": [
+          -0.018880208333333,
+          -0.03515625,
+          -0.002604166666667
+        ],
+        "lengths": [
+          [
+            100
+          ],
+          [
+            100
+          ],
+          [
+            145
+          ],
+          [
+            145
+          ],
+          [
+            145
+          ]
+        ],
+        "ties": 42
+      }
+    },
+    "Qwen/Qwen3-4B-Instruct-2507": {
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "original": {
+        "n": 768,
+        "firstCorrect": 630,
+        "fresh": 610,
+        "recorded": 766,
+        "mask": 761,
+        "repair": 0,
+        "damage": 5,
+        "maskA": 377,
+        "recordedA": 382,
+        "firstA": 246,
+        "maps": {
+          "copy": 0,
+          "oppose": 0,
+          "constantA": 382,
+          "constantB": 386
+        },
+        "validTop": {
+          "first": 768,
+          "fresh": 768,
+          "mask": 768,
+          "recorded": 768
+        },
+        "gap": [
+          -0.006510416666667,
+          -0.013020833333333,
+          -0.001302083333333
+        ],
+        "fairExpectedCorrect": 766.0,
+        "maskMinusFair": [
+          -0.006510416666667,
+          -0.013020833333333,
+          -0.001302083333333
+        ],
+        "ownMinusFair": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "lengths": [
+          [
+            96
+          ],
+          [
+            96
+          ],
+          [
+            138
+          ],
+          [
+            138
+          ],
+          [
+            138
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "utcEnd": "2026-12-29T02:38:01.025452+00:00"
+}

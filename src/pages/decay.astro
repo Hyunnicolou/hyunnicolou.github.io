@@ -1,0 +1,89 @@
+---
+import Journal from '../layouts/Journal.astro';
+import DecayBeam from '../components/DecayBeam.astro';
+import DecayFigure from '../components/DecayFigure.astro';
+import {sequence,study,repo,plan,base} from '../lib/decay/index.mjs';
+import {reading} from '../lib/decay/reading.mjs';
+import {visibleNotes,minutes,notePath} from '../lib/posts';
+const notes=sequence(await visibleNotes());
+const files=[
+  ['agent','Two-decision replay','768 cases per checkpoint'],
+  ['channels','Identification model','16 states at each age'],
+  ['panel','Industry rankings','30 industries over 720 months'],
+  ['paths','Eight-turn trajectories','32 sets with matched rotations'],
+  ['stress','Representation checks','Markers, precision and model family'],
+  ['exposure','Return attribution','Five factors, then momentum'],
+  ['margins','Pair-level accounting','Spreads and calendar contrasts'],
+  ['prior','Earlier RSI summaries','Checks on published aggregates']
+];
+---
+<Journal title={study} active="Decay" summary="Can a declining success rate diagnose an agent’s ability or the loss of an investment edge? Five interactive studies with controlled model replays and 60 years of public industry returns.">
+  <article data-paper class="dc-paper">
+    <header class="dc-opening">
+      <div>
+        <div class="dc-edition"><a href="/about/">Jiaqi Guo</a> <i></i> <time datetime="2026-12-29">29 December 2026</time></div>
+        <h1>When decisions<br/> go stale</h1>
+        <p>Accuracy rose from 47% to 63%, yet only 19 of 512 runs stayed perfect. What does a falling curve tell us about agents and markets?</p>
+        <div class="dc-links"><a href="#notes">Five notes</a><a href="/decay-research-brief.pdf">Brief (PDF)</a><a href="#evidence">Reproduce</a></div>
+      </div>
+      <DecayBeam/>
+    </header>
+    <DecayFigure/>
+    <section class="dc-results" aria-labelledby="dc-main">
+      <div>
+        <h2 id="dc-main">Two decisions to revisit</h2>
+        <p>I wrote down both comparisons <a href={plan}>before scoring them</a>. They ask what changes when the same case gets a different decision. Each has its own unit and uncertainty.</p>
+      </div>
+      <div class="dc-find">
+        <div><a href="#replay">Hide one earlier reply</a>
+          <strong>−11.98 pp</strong><span>95% interval −14.32 to −9.51</span>
+          <p>Masking the recorded action fixed 44 answers and broke 136 with Qwen2.5 1.5B. With the 0.5B checkpoint the sign reversed.</p></div>
+        <div><a href="#ranks">Refresh a six-month-old ranking</a>
+          <strong>+1.11 pp</strong><span>95% interval +0.37 to +1.85</span>
+          <p>The newer signal ordered more industry pairs correctly. Its return advantage was small and uncertain after adjusting for momentum and five other factors.</p></div>
+      </div>
+    </section>
+    <section id="notes" class="dc-section">
+      <h2>Research notes</h2>
+      <p>Each reading list links to the papers behind that comparison. Together they cover {Object.values(reading).flat().length} works, including recent preprints.</p>
+      <ol>
+        {notes.map(({number,note,key,label})=><li>
+          <span class="dc-serial">{number}</span>
+          <div><span>{label} · {minutes(note)} min read</span>
+            <h3><a href={notePath(note)}>{note.data.title}</a></h3>
+            <p>{note.data.description}</p>
+            <details class="dc-reading" id={'reading-'+key}>
+              <summary>Reading list · {reading[key].length} papers</summary>
+              {reading[key].map(([names,version,title,url])=><div>
+                <a href={url}>{title}</a>
+                <small>{names} · {version}</small>
+              </div>)}
+            </details>
+          </div>
+          <a class="dc-visit" href={'#'+key} aria-label={'Open figure '+number}>Figure {number} ↑</a>
+        </li>)}
+      </ol>
+    </section>
+    <section id="evidence" class="dc-section">
+      <h2>Reproduce the study</h2>
+      <div class="dc-method">
+        <div>
+          <p>I ran the comparisons on Google Colab. The notebook contains the full source and starts with an audit of the published summaries. Use a fresh GPU runtime for model inference. The industry and identification checks also run on CPU.</p>
+          <div class="dc-links"><a class="dc-download" href={base+'colab.json'} download="decision-decay.ipynb">Download notebook ↓</a><a href={repo}>Source on GitHub ↗</a></div>
+          <p>In <a href="https://colab.research.google.com/">Colab</a>, choose File → Upload notebook. Read the cells before running them. The model sections download public checkpoints and use GPU time. No account keys or Drive mount are needed.</p>
+          <p><a href={plan}>Original analysis plan</a> · <a href={base+'cases.py'}>Task generator</a> · <a href={base+'extension.md'}>Exploratory checks</a> · <a href={base+'stress.md'}>Sensitivity plan</a></p>
+        </div>
+        <div>
+          <p>Each checkpoint is frozen. The replay intervals resample whole case blocks. The economic comparisons use circular blocks of 24 consecutive months. Both use 4,000 draws. The three-channel example enumerates every state.</p>
+          <p>The <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth R. French Data Library</a> revises its history. The run used the October 2026 vintage. The notebook reads the source directly. A later vintage or another GPU can change the estimates.</p>
+          <p>The data cover synthetic choices, public summary statistics and an earlier <a href="/rsi/">RSI pilot</a>. There were no live trades. The <a href="/notes/automated-factor-research/">factor research lab</a> supplied the questions about evidence and execution.</p>
+        </div>
+      </div>
+      <p class="dc-method-note">I used AI assistance for the literature review, code and writing. The results report actual Colab runs. The checks below cover internal consistency. Independent replication is still open.</p>
+      <div class="dc-sources">
+        {files.map(([slug,name,n])=><div><span>{name}<small>{n}</small></span><a href={base+slug+'.py'} aria-label={'Python for '+name}>Python</a><a href={base+slug+'.json'} aria-label={'Results for '+name}>JSON</a></div>)}
+      </div>
+      <div class="dc-links"><a href="/data/decay.json">All summary tables</a><a href={base+'verify.py'}>Arithmetic checks</a><a href="/decay-research-brief.pdf">Download the brief</a></div>
+    </section>
+  </article>
+</Journal>

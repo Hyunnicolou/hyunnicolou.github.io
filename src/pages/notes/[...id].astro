@@ -1,4 +1,6 @@
 ---
+import {sequence,pages as decayChapters,repo as decayRepo} from '../../lib/decay/index.mjs';
+import DecayFigure from '../../components/DecayFigure.astro';
 import {projects} from '../../lib/public-projects';
 import AgentFigure from '../../components/AgentFigure.astro';
 import {chapters as agentChapters,voiceOrder,studyLinks} from '../../lib/voice-agents';
@@ -36,6 +38,8 @@ export async function getStaticPaths(){
   const earlier=notes.find(n=>n.id==='fp8-voxtral');
   audio.forEach((p,i)=>nextInSeries.set(p.id,audio[i+1]?.note??earlier));
   if(earlier) nextInSeries.set(earlier.id,audio[0].note);
+  const study=sequence(notes);
+  study.forEach((p,i)=>nextInSeries.set(p.id,study[i+1]?.note??notes.find(n=>n.id==='automated-factor-research')));
   return notes.map((post,i)=>({params:{id:post.id},props:{post,next:nextInSeries.get(post.id)??(notes.length>1?notes[(i+1)%notes.length]:undefined)}}))
 }
 interface Props {post: Note;next?: Note}
@@ -43,6 +47,8 @@ const {post,next}=Astro.props;
 const d=post.data;
 const figure=d.dataFigure;
 if ((post.id==='automated-factor-research') !== (figure==='researchSystem')) throw Error('Unexpected system diagram '+post.id);
+const decay=decayChapters.find(c=>c.id===post.id);
+if(!!decay!==(figure==='decayNote'))throw Error('Unexpected decision decay chapter '+post.id);
 const agent=agentChapters.find(p=>p.id===post.id);
 if(!!agent!==(figure==='agentNote'))throw Error('Unexpected agent chapter '+post.id);
 const chapter=series.find(p=>p.id===post.id);
@@ -59,10 +65,10 @@ if(intro.length!==(figure==='speechlab'?2:1))throw new Error('Unexpected trainin
 const followUp=parts[1]?.split(/<!--\s*replay\s*-->/) ?? [];
 if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Error('Unexpected replay in '+post.id);
 ---
-<Journal title={d.title} active={agent?"Agents":audio||post.id==='fp8-voxtral'?"FP8":voice?"Duplex":chapter?"RSI":"Writing"} summary={d.description} article date={d.date}>
+<Journal title={d.title} active={decay?'Decay':agent?"Agents":audio||post.id==='fp8-voxtral'?"FP8":voice?"Duplex":chapter?"RSI":"Writing"} summary={d.description} article date={d.date}>
   <article class="reader">
     <header>
-      <div class="rubric">{agent ? <a class="rs-back" href="/voice-agents/">Voice agent reliability · {agent.number} / 04 · {agent.label}</a> : audio ? <a class="rs-back" href="/fp8/">FP8 · {audio.number} / {String(fpChapters.length).padStart(2,'0')} · {audio.label}</a> : voice ? <a class="rs-back" href="/duplex/">Duplex · {voice.number} / {String(chapters.length).padStart(2,'0')} · {voice.label}</a> : chapter ? <a class="rs-back" href="/rsi/">RSI · {chapter.number} / {String(series.length).padStart(2,'0')} · {chapter.label}</a> : d.topic}</div>
+      <div class="rubric">{decay ? <a class="rs-back" href="/decay/">When decisions go stale · {decay.number} / 05 · {decay.label}</a> : agent ? <a class="rs-back" href="/voice-agents/">Voice agent reliability · {agent.number} / 04 · {agent.label}</a> : audio ? <a class="rs-back" href="/fp8/">FP8 · {audio.number} / {String(fpChapters.length).padStart(2,'0')} · {audio.label}</a> : voice ? <a class="rs-back" href="/duplex/">Duplex · {voice.number} / {String(chapters.length).padStart(2,'0')} · {voice.label}</a> : chapter ? <a class="rs-back" href="/rsi/">RSI · {chapter.number} / {String(series.length).padStart(2,'0')} · {chapter.label}</a> : d.topic}</div>
       <h1>{d.title}</h1>
       <div class="byline"><a href="/about/">{d.author}</a>{d.date && <time datetime={d.date.toISOString()}>{humanDate(d.date)}</time>}<span>{minutes(post)} min read</span></div>
     </header>
@@ -74,6 +80,7 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       {figure==='speechlab' && <SpeechLab />}
       {figure==='pairedEcho' && post.id==='same-energy-different-echo' && <PairedEcho />}
       {figure==='voxtral' && <Throughput />}
+      {decay && <DecayFigure selected={decay.key}/>}
       {agent && <AgentFigure chapter={agent.key}/>}
       {audio && <Fp8Figure chapter={audio.key}/>}
       {voice && <DuplexFigure chapter={voice.key}/>}
@@ -119,6 +126,16 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       <a href="/duplex-research-brief.pdf">Brief (PDF)</a>
     </div>}
     {post.id==='full-duplex-speech' && <div class="rs-sources"><a href="/duplex/">Continue with seven full-duplex notes →</a><a href={projects.duplex.source}>Speech lab on GitHub ↗</a><a href={projects.duplex.results}>Results and bounds</a></div>}
+    {decay && <div class="rs-sources">
+      <a href={'/decay/#'+decay.key}>Full interactive study</a>
+      <a href="/decay/#notes">Five chapters</a>
+      <a href="/decay/#evidence">Reproduce in Colab</a>
+      <a href={decayRepo}>Study code ↗</a>
+      <a href="/data/decay.json">All results</a>
+      <a href="/decay-research-brief.pdf">Brief (PDF)</a>
+    </div>}
+    {(chapter?.id==='rsi-when-to-edit'||post.id==='automated-factor-research') &&
+      <div class="rs-sources"><a href={chapter?'/notes/decay-replay/':'/notes/decay-ranks/'}>{chapter?'Follow-up experiment on removing an earlier answer':'Follow-up study on the age of an industry ranking'}</a></div>}
     {chapter && <div class="rs-sources">
       <a href={projects.rsi.source}>GitHub repository ↗</a>
       <a href={projects.rsi.results}>Results by study</a>

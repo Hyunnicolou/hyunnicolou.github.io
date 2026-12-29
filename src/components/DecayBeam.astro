@@ -1,0 +1,9 @@
+---
+import {optics} from '../lib/decay/optics.mjs';
+---
+<div class="dc-beam" data-beam>
+  <div data-bench set:html={optics()}/>
+  <div class="dc-lenses" role="group" aria-label="Choose the weakening link">
+    {['Relation','Signal','Execution'].map((word,i)=><button type="button" data-lens={i} aria-pressed={i===0?'true':'false'}>{word}<span>{['0.400','0.900','0.950'][i]}</span></button>)}
+  </div>
+</div>

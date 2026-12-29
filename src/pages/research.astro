@@ -1,4 +1,5 @@
 ---
+import {repo as decayRepo} from '../lib/decay/index.mjs';
 import {projects} from '../lib/public-projects';
 import {studyLinks} from '../lib/voice-agents';
 import Journal from '../layouts/Journal.astro';
@@ -22,7 +23,7 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <p>I work on speech models and the systems that serve them. Two places to start are a <a href="/notes/fp8-capacity/">cache capacity experiment</a> on inference and a <a href="/voice-agents/#try-it">tool timeout</a> you can investigate in your browser.</p>
     <div class="mini-actions"><a href="/jiaqi-guo-research.pdf">One-page profile (PDF)</a><a href={links.orcid}>ORCID</a><a href="/about/#contact">Contact</a></div>
     <div class="work-map" aria-label="Research sections" role="group">
-      <a href="#voice-agents">Voice agents</a><a href="#speech">Speech systems</a><a href="#audio-inference">FP8</a><a href="#computer-vision">Vision</a><a href="#rsi">RSI</a><a href="#research-agents">Retrieval</a>{published.has('automated-factor-research') && <a href="#factor-research">Factor research</a>}{reports.length>0 && <a href="#open-lab">Open lab</a>}
+      <a href="#voice-agents">Voice agents</a><a href="#speech">Speech systems</a><a href="#audio-inference">FP8</a><a href="#computer-vision">Vision</a><a href="#rsi">RSI</a><a href="#decay">Decision decay</a><a href="#research-agents">Retrieval</a>{published.has('automated-factor-research') && <a href="#factor-research">Factor research</a>}{reports.length>0 && <a href="#open-lab">Open lab</a>}
     </div>
   </header>
   <section class="work" id="voice-agents">
@@ -68,6 +69,13 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
     <div><h2><a href="/rsi/">What improved between generations?</a></h2>
       <p>I trained a 4B model to write visual puzzles and tested whether its student improved. Changing the baseline from an untuned model to the original teacher’s student moved the difference from +0.78 to −0.04 percentage points. Training lengths differed. In a separate sandbox, a fixed editor I wrote after seeing the task reproduced all 72 selected programs across 12 histories.</p>
       <div class="mini-actions"><a href="/rsi/lab/">Test a baseline</a><a href={projects.rsi.source}>GitHub repository ↗</a><a href="/rsi/">Six research notes</a><a href="/notes/rsi-teacher/">Training results</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/notes/rsi-fixed-editor/">The fixed editor</a><a href={projects.rsi.results}>Results by study ↗</a><a href="/rsi/#evidence">Run the checks</a></div>
+    </div>
+  </section>
+  <section class="work" id="decay">
+    <aside>Agents and markets</aside>
+    <div><h2><a href="/decay/">When decisions go stale</a></h2>
+      <p>I replayed a controller’s earlier action and tested the age of a public industry ranking across 720 months. Masking the action helped one checkpoint and hurt another. The newer ranking ordered more pairs correctly, yet its return advantage narrowed after accounting for momentum.</p>
+      <div class="mini-actions"><a href="/decay/">Explore the experiments</a><a href="/decay-research-brief.pdf">Brief (PDF)</a><a href="/decay/#evidence">Colab notebook</a><a href={decayRepo}>Study code ↗</a><a href="/data/decay.json">All results</a></div>
     </div>
   </section>
   <section class="work" id="research-agents">

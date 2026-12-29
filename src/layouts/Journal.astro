@@ -13,7 +13,8 @@ const isError=Astro.url.pathname==='/404/' || Astro.url.pathname==='/404.html';
 const address=new URL(isError?'/404.html':Astro.url.pathname,Astro.site);
 const collections = [
   ['Duplex','Full-duplex speech','/duplex/'],['FP8','FP8 audio inference','/fp8/'],
-  ['Agents','Voice agent reliability','/voice-agents/'],['RSI','Recursive self-improvement','/rsi/']
+  ['Agents','Voice agent reliability','/voice-agents/'],['RSI','Recursive self-improvement','/rsi/'],
+  ['Decay','When decisions go stale','/decay/']
 ];
 const key=article ? Astro.url.pathname.split('/').filter(Boolean).at(-1) : (home||isError?'journal':Astro.url.pathname.split('/')[1]);
 const labCard=Astro.url.pathname.endsWith('/lab/') && key && existsSync(join(process.cwd(),'public','share',key+'-lab.jpg'));

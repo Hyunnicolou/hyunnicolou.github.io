@@ -95,9 +95,141 @@
       "protocol": "https://github.com/Hyunnicolou/voice-agent-reliability/blob/v1.0.0/docs/protocol.md",
       "version": "v1.0.0",
       "sourceZip": "https://github.com/Hyunnicolou/voice-agent-reliability/archive/refs/tags/v1.0.0.zip"
+    },
+    {
+      "id": "decay",
+      "kind": "journal",
+      "title": "When decisions go stale",
+      "url": "https://hyunnicolou.github.io/decay/",
+      "brief": "https://hyunnicolou.github.io/decay-research-brief.pdf",
+      "tables": "https://hyunnicolou.github.io/data/decay.json",
+      "notes": [
+        "decay-mechanisms",
+        "decay-replay",
+        "decay-paths",
+        "decay-ranks",
+        "decay-alpha"
+      ],
+      "repository": "https://github.com/Hyunnicolou/hyunnicolou.github.io/tree/main/public/data/decision-decay",
+      "results": "https://hyunnicolou.github.io/data/decay.json",
+      "reproduction": "https://hyunnicolou.github.io/decay/#evidence",
+      "protocol": "https://github.com/Hyunnicolou/hyunnicolou.github.io/blob/928b496a736a8a295f49314c0f02f52c6015dacf/public/data/decision-decay/protocol.md",
+      "notebook": "https://hyunnicolou.github.io/data/decision-decay/colab.json"
     }
   ],
   "notes": [
+    {
+      "slug": "decay-mechanisms",
+      "title": "Three Ways to Lose the Same Edge",
+      "summary": "I built three systems with identical performance at every age. Restoring one link at a time separates them, and a dependence check shows where that explanation can fail.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-29",
+      "url": "https://hyunnicolou.github.io/notes/decay-mechanisms/",
+      "topic": "Evaluation",
+      "tags": [
+        "decision decay",
+        "research methods",
+        "identification",
+        "RSI",
+        "causal inference",
+        "factor decay",
+        "alpha decay",
+        "agents",
+        "feedback"
+      ],
+      "minutes": 7,
+      "featured": false,
+      "series": "decay"
+    },
+    {
+      "slug": "decay-replay",
+      "title": "I Hid One Answer and Got Opposite Results",
+      "summary": "Masking an earlier reply hurt one model and helped another. I forced both possible old letters to see whether the policy copied, ignored or opposed the stored action.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-29",
+      "url": "https://hyunnicolou.github.io/notes/decay-replay/",
+      "topic": "Agents",
+      "tags": [
+        "decision decay",
+        "research methods",
+        "counterfactual replay",
+        "RSI",
+        "multi-turn agents",
+        "label bias",
+        "negative flips",
+        "Qwen",
+        "SmolLM2"
+      ],
+      "minutes": 9,
+      "featured": false,
+      "series": "decay"
+    },
+    {
+      "slug": "decay-paths",
+      "title": "Better Turns, Fewer Perfect Runs",
+      "summary": "The same questions appeared at every turn. Current accuracy rose from 46.9% to 63.3%, while only 19 of 512 paths finished without an error.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-29",
+      "url": "https://hyunnicolou.github.io/notes/decay-paths/",
+      "topic": "Agents",
+      "tags": [
+        "decision decay",
+        "research methods",
+        "agent reliability",
+        "conditional survival",
+        "multi-turn",
+        "trajectory",
+        "LLM evaluation",
+        "selection"
+      ],
+      "minutes": 6,
+      "featured": false,
+      "series": "decay"
+    },
+    {
+      "slug": "decay-ranks",
+      "title": "How Fast Does an Industry Ranking Go Stale?",
+      "summary": "I moved the ranking window back without moving the outcome month. The newer ranking gained 1.11 percentage points over six months, with little evidence of a change in that gap across eras.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-29",
+      "url": "https://hyunnicolou.github.io/notes/decay-ranks/",
+      "topic": "Quant Research",
+      "tags": [
+        "decision decay",
+        "research methods",
+        "factor decay",
+        "industry momentum",
+        "rank IC",
+        "block bootstrap",
+        "signal age",
+        "publication bias"
+      ],
+      "minutes": 6,
+      "featured": false,
+      "series": "decay"
+    },
+    {
+      "slug": "decay-alpha",
+      "title": "A Better Ranking Can Still Be a Bad Trade",
+      "summary": "Refresh or hold? The answer changes with the counterfactual. I reconcile pair accuracy with portfolio returns, costs and factor-adjusted intercepts.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-29",
+      "url": "https://hyunnicolou.github.io/notes/decay-alpha/",
+      "topic": "Quant Research",
+      "tags": [
+        "decision decay",
+        "research methods",
+        "alpha decay",
+        "factor momentum",
+        "transaction costs",
+        "execution",
+        "turnover",
+        "factor exposure"
+      ],
+      "minutes": 7,
+      "featured": false,
+      "series": "decay"
+    },
     {
       "slug": "voice-timeout",
       "title": "The booking was right. The retry was still wrong.",

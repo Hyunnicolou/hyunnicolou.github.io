@@ -1,0 +1,72 @@
+{
+  "source": "https://hyunnicolou.github.io/data/rsi.json",
+  "equalProjectWeight": true,
+  "matchedPrograms": 72,
+  "differentFirstReads": 17,
+  "firstDraw": {
+    "0": {
+      "keep": 0.828508617409271,
+      "feedback": {
+        "accuracy": 0.828508617409271,
+        "repair": 0,
+        "damage": 0,
+        "gain": 0
+      },
+      "masked": {
+        "accuracy": 0.828508617409271,
+        "repair": 0,
+        "damage": 0,
+        "gain": 0
+      },
+      "feedbackOverMasked": 0.0
+    },
+    "1": {
+      "keep": 0.828508617409271,
+      "feedback": {
+        "accuracy": 0.807901741297548,
+        "repair": 0.023700904671194,
+        "damage": 0.044307780782916,
+        "gain": -0.020606876111722
+      },
+      "masked": {
+        "accuracy": 0.796559690228602,
+        "repair": 0.033355642239377,
+        "damage": 0.065304569420046,
+        "gain": -0.031948927180669
+      },
+      "feedbackOverMasked": 0.011342051068947
+    },
+    "2": {
+      "keep": 0.828508617409271,
+      "feedback": {
+        "accuracy": 0.754114266118726,
+        "repair": 0.055343899764133,
+        "damage": 0.129738251054677,
+        "gain": -0.074394351290544
+      },
+      "masked": {
+        "accuracy": 0.717820020366573,
+        "repair": 0.078228829955912,
+        "damage": 0.188917426998609,
+        "gain": -0.110688597042697
+      },
+      "feedbackOverMasked": 0.036294245752153
+    },
+    "4": {
+      "keep": 0.828508617409271,
+      "feedback": {
+        "accuracy": 0.699781572812607,
+        "repair": 0.073527970798964,
+        "damage": 0.202255015395627,
+        "gain": -0.128727044596663
+      },
+      "masked": {
+        "accuracy": 0.63331843111969,
+        "repair": 0.106574372967732,
+        "damage": 0.301764559257313,
+        "gain": -0.195190186289581
+      },
+      "feedbackOverMasked": 0.066463141692917
+    }
+  }
+}
