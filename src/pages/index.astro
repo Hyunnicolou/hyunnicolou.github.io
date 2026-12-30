@@ -99,6 +99,11 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
     </div>
     <ul>
       <li class="fresh-study">
+        <h3><a href="/rsi/">Recursive self-improvement</a></h3>
+        <p>I let students teach their successors. Across twelve seeds, the mean score peaked in generation two and fell in both later rounds. See the <a href="/notes/rsi-teacher/">earlier transfer study</a> (<a href="/rsi-teacher-transfer.pdf" aria-label="One-page teacher study (PDF)">PDF</a>) for the original comparison.</p>
+        <div class="paths"><a href="/notes/rsi-generations/">Four generations</a><a href="/rsi/#generations">Compare 12 seeds</a><a href="/rsi-generations.pdf" aria-label="Four-generation study (PDF)">Brief (PDF)</a><a href="/rsi/lab/" aria-label="Test a baseline in the RSI lab">Lab</a><a href={projects.rsi.source} aria-label="GitHub repository for the original RSI controls">GitHub <span aria-hidden="true">↗</span></a></div>
+      </li>
+      <li>
         <h3><a href="/decay/">When decisions go stale</a></h3>
         <p>A model got more answers right at turn eight, yet only 19 of 512 runs stayed perfect. I tested what falling scores can tell us about agents and the value of an old market signal.</p>
         <div class="paths"><a href="/decay/">Five interactive figures</a><a href="/decay/#evidence">Colab notebook</a><a href={decayRepo} aria-label="Source for the decision decay study">Source ↗</a></div>
@@ -117,11 +122,6 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
         <h3><a href="/fp8/">FP8 audio inference</a></h3>
         <p>FP8 doubled cache capacity but cut short-clip throughput by 6.6% at 32 clients. With longer recordings, I could match its shorter queue wait by giving BF16 twice the memory.</p>
         <div class="paths"><a href="/fp8/lab/">Explore the cache</a><a href="/fp8/#evidence">Reproduce</a><a href={projects.fp8.source} aria-label="GitHub repository for FP8 Audio Inference">GitHub <span aria-hidden="true">↗</span></a></div>
-      </li>
-      <li>
-        <h3><a href="/rsi/">Recursive self-improvement</a></h3>
-        <p>I tested one link in a recursive improvement loop. I trained 16 students for five updates each. The fitted teacher produced more runnable puzzles in all eight pairs. Its student won once, tied once and trailed six times.</p>
-        <div class="paths"><a href="/rsi/#matched">Compare eight pairs</a><a href="/notes/rsi-teacher/">Teacher study</a><a href="/rsi-teacher-transfer.pdf" aria-label="One-page teacher study (PDF)">PDF</a><a href="/rsi/lab/" aria-label="Test a baseline in the RSI lab">Lab</a><a href={projects.rsi.source} aria-label="GitHub repository for RSI Controls">GitHub <span aria-hidden="true">↗</span></a></div>
       </li>
       <li>
         <h3><a href="/research/#self-evolution">Self-evolution in open environments</a></h3>

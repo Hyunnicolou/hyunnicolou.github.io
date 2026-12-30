@@ -21,8 +21,8 @@ test('The RSI series is reachable from home, research, about, each chapter and t
   }
   assert(text('sitemap.xml').includes('<loc>https://hyunnicolou.github.io/rsi/</loc>'));
   assert(home.includes('data-filter="RSI"'));
-  assert.equal(home.match(/<article data-topic="RSI"/g).length,6);
-  assert.equal(text('rss.xml').match(/<category>RSI<\/category>/g).length,6);
+  assert.equal(home.match(/<article data-topic="RSI"/g).length,slugs.length+1);
+  assert.equal(text('rss.xml').match(/<category>RSI<\/category>/g).length,slugs.length+1);
   assert.deepEqual(Object.keys(bundle),slugs);
   for(const [i,k] of slugs.entries()){
     const h=page(k),resource='/data/rsi/'+k+'.json';

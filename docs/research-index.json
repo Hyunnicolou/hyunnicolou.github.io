@@ -36,6 +36,7 @@
       "brief": "https://hyunnicolou.github.io/rsi-research-brief.pdf",
       "tables": "https://hyunnicolou.github.io/data/rsi.json",
       "notes": [
+        "rsi-generations",
         "rsi-teacher",
         "rsi-two-questions",
         "rsi-fixed-editor",
@@ -43,6 +44,16 @@
         "rsi-two-bits",
         "rsi-when-to-edit"
       ],
+      "latestStudy": {
+        "article": "https://hyunnicolou.github.io/notes/rsi-generations/",
+        "results": "https://hyunnicolou.github.io/data/rsi/generations.json",
+        "brief": "https://hyunnicolou.github.io/rsi-generations.pdf",
+        "ledger": "https://hyunnicolou.github.io/data/rsi/generations.csv",
+        "counts": "https://hyunnicolou.github.io/data/rsi/generation-counts.json",
+        "script": "https://hyunnicolou.github.io/data/rsi/replay_generations.py",
+        "methods": "https://hyunnicolou.github.io/data/rsi/generation-methods.md",
+        "reproduction": "https://hyunnicolou.github.io/rsi/#generation-checks"
+      },
       "repository": "https://github.com/Hyunnicolou/rsi-controls",
       "release": "https://github.com/Hyunnicolou/rsi-controls/releases/tag/v1.0.0",
       "results": "https://github.com/Hyunnicolou/rsi-controls/blob/v1.0.0/results/README.md",
@@ -119,6 +130,27 @@
     }
   ],
   "notes": [
+    {
+      "slug": "rsi-generations",
+      "title": "Can Students Teach Stronger Successors?",
+      "summary": "I let each student teach the next. Across 12 seeds, the mean score peaked in generation two. By generation four it was within 0.03 percentage points of both controls.",
+      "author": "Jiaqi Guo",
+      "date": "2026-12-30",
+      "url": "https://hyunnicolou.github.io/notes/rsi-generations/",
+      "topic": "RSI",
+      "tags": [
+        "recursive self-improvement",
+        "teacher succession",
+        "Qwen3-VL",
+        "LoRA",
+        "multimodal reasoning",
+        "paired bootstrap",
+        "curriculum learning"
+      ],
+      "minutes": 18,
+      "featured": false,
+      "series": "rsi"
+    },
     {
       "slug": "decay-mechanisms",
       "title": "Three Ways to Lose the Same Edge",

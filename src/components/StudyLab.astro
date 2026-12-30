@@ -24,7 +24,7 @@ const authors=study==='fp8'?JSON.parse((await import('node:fs')).readFileSync('s
       <h1>{title}</h1>
     </div>
     <div class="gi-links">
-      {standalone ? <>{study==='rsi' && <a href="/rsi/#matched">Five-step study</a>}<a href={'/'+study+'/#notes'}>All notes</a><a href={'/'+study+'/#evidence'}>Reproduce</a><a href={project.source}>GitHub ↗</a></> : <slot/>}
+      {standalone ? <>{study==='rsi' && <><a href="/rsi/#generations">Four generations</a><a href="/rsi/#matched">Five-step study</a></>}<a href={'/'+study+'/#notes'}>All notes</a><a href={'/'+study+'/#evidence'}>Reproduce</a><a href={project.source}>GitHub ↗</a></> : <slot/>}
     </div>
   </header>
   <slot name="latest"/>

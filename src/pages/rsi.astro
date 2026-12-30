@@ -1,4 +1,6 @@
 ---
+import GenerationTrail from '../components/GenerationTrail.astro';
+import {signed} from '../lib/generations.mjs';
 import MatchedTransfer from '../components/MatchedTransfer.astro';
 import StudyLab from '../components/StudyLab.astro';
 import Journal from '../layouts/Journal.astro';
@@ -10,23 +12,46 @@ import {readFileSync} from 'node:fs';
 import '../styles/rsi.css';
 
 const series=readingOrder(await visibleNotes());
+const results=JSON.parse(readFileSync('public/data/rsi/generations.json','utf8'));
+const contrasts=results.anchor.contrasts;
+const endpoints=[['G4 under fixed',contrasts.g4_vs_fixed],['G4 under reset',contrasts.g4_vs_reset],['Own G1',contrasts.g4_vs_g1]] as const;
 const matched=JSON.parse(readFileSync('public/data/rsi/matched.json','utf8'));
 const {base,frozen5,updated5}=matched.primary.means;
 const anchors=[['Untuned model',base],['Frozen teacher',frozen5],['Updated teacher',updated5]] as const;
 ---
-<Journal title="Recursive self-improvement" active="RSI" summary="Can an improvement help a system improve again? Six studies of recursive self-improvement, including a matched teacher–student experiment with eight seed pairs.">
+<Journal title="Recursive self-improvement" active="RSI" summary="What changes when a student becomes the next teacher? Compare four generations across twelve seeds, inspect both controls and replay the estimates.">
   <article class="rs-guide">
     <StudyLab study="rsi">
       <div class="mini-actions">
-        <a href="/notes/rsi-teacher/">Report</a><a href="/rsi-teacher-transfer.pdf">One-page PDF</a><a href="/research/#self-evolution">Self-evolution research question</a><a href="#original-studies">Earlier studies</a><a href="#notes">6 notes ↓</a><a href="#matched-checks">Reproduce</a><a href={projects.rsi.source}>GitHub ↗</a>
+        <a href="/notes/rsi-generations/">Four-generation report</a>
+        <a href="#generation-checks">Reproduce</a>
+        <a href="#matched">Earlier transfer study</a>
+        <a href="#original-studies">Original controls</a>
+        <a href="#notes">{series.length} notes ↓</a>
       </div>
       <Fragment slot="latest">
         <div class="rs-opening mt-overview">
           <div>
+            <h2>When the student writes the next lesson</h2>
+            <p>The teacher writes visual puzzles. A fresh student learns to solve them. In the succession group, that student writes the next set. The two controls keep using either the base model or the first trained teacher.</p>
+            <p>{series[0].note.data.description}</p>
+            <div class="mini-actions"><a href="/notes/rsi-generations/">Read the experiment →</a><a href="/rsi-generations.pdf">One-page brief</a><a href="/notes/rsi-generations/#pair-responses">Explore answer changes</a></div>
+          </div>
+          <figure class="lg-endpoints" aria-labelledby="lg-endpoints">
+            <figcaption id="lg-endpoints">G4 student score gaps</figcaption>
+            {endpoints.map(([name,value])=><div>
+              <span>{name}</span><span class="lg-estimate"><strong>{signed(value.pp)} pp</strong><small>{signed(value.low)} to {signed(value.high)}</small></span>
+            </div>)}
+            <p>Gaps and 95% intervals are in percentage points on 1,024 common questions. Positive values favor succession.</p>
+          </figure>
+        </div>
+        <GenerationTrail/>
+        <div class="rs-opening mt-overview">
+          <div>
             <h2>Can a teacher pass on its gains?</h2>
-            <p>In recursive self-improvement (RSI), one round of improvement changes how the system improves in the next. Here I test one link in that loop. If a teacher gets better at generating puzzles, can a new student learn more from them?</p>
+            <p>Before running the full loop, I tested a single transfer. If a teacher gets better at generating puzzles, can a new student learn more from them?</p>
             <p>A fitted 4B teacher supplied 289 eligible puzzles against 175 for the frozen teacher. I gave each student six puzzles, twelve answers and five updates. The primary gap was −0.112 percentage points. Four new seeds gave −0.195.</p>
-            <div class="mini-actions"><a href="#matched">Compare the runs ↓</a><a href="/notes/rsi-teacher/#visual-pair">Try a visual pair</a></div>
+            <div class="mini-actions"><a href="/notes/rsi-teacher/">Transfer report</a><a href="/rsi-teacher-transfer.pdf">Transfer brief (PDF)</a><a href="#matched-checks">Reproduce</a><a href="/notes/rsi-teacher/#visual-pair">Try a visual pair</a></div>
           </div>
           <figure aria-labelledby="rs-baseline">
             <figcaption id="rs-baseline">Primary scores at step five</figcaption>
@@ -47,9 +72,9 @@ const anchors=[['Untuned model',base],['Frozen teacher',frozen5],['Updated teach
     <section class="rs-intro">
       <h2>What would count?</h2>
       <div>
-        <p>For evidence of recursion, I would let the student become the next teacher. I would compare its successor with a student whose teacher resets each round. If the inherited process improves performance over successive rounds at the same cost, the case for RSI gets stronger.</p>
-        <p>My separate work on <a href="/research/#self-evolution">self-evolution in open environments</a> asks how a system adapts to feedback as the world changes. These six studies use controlled tasks.</p>
-        <p>I tested simpler explanations first. In one, a fixed rule reached the best possible score. In another, an editor lost to the simplest policy I could think of, keeping every old answer. None established a repeatable advantage for a self-modifying learner.</p>
+        <p>For recursive self-improvement (RSI), I ask whether one gain helps produce the next. In the four-generation study, the final student must beat its first generation and both controls. The score and both leads must also grow over the full run. I estimate uncertainty across seeds and questions for each test.</p>
+        <p>My separate work on <a href="/research/#self-evolution">self-evolution in open environments</a> asks how a system adapts to feedback as the world changes. In the succession experiment the rules, tools and task families stay fixed.</p>
+        <p>I tested simpler explanations first. In one, a fixed rule reached the best possible score. In another, an editor lost to the simplest policy I could think of, keeping every old answer. Those earlier controls are still available in the <a href="/rsi/lab/">interactive lab</a>.</p>
       </div>
     </section>
     <section id="notes" aria-labelledby="rs-notes-title">
@@ -65,6 +90,22 @@ const anchors=[['Untuned model',base],['Frozen teacher',frozen5],['Updated teach
           <a class="rs-file" href={url} aria-label={'Data for '+note.data.title}>Data ↗</a>
         </li>)}
       </ol>
+    </section>
+    <section class="rs-intro" id="generation-checks">
+      <h2>Recalculate the estimates</h2>
+      <div>
+        <p>Save the two files below in the same folder. Run the command with Python 3.10 or later and NumPy. The calculation uses grouped scores and works offline.</p>
+        <div class="mini-actions">
+          <a href="/data/rsi/generation-counts.json" download="generation-counts.json">Paired counts (JSON)</a>
+          <a href="/data/rsi/replay_generations.py" download="replay_generations.py">Replay script (Python)</a>
+        </div>
+        <pre><code>python3 -B replay_generations.py generation-counts.json</code></pre>
+        <p>The script reconstructs the four scores for each policy, the six main comparisons and the separate test on 512 diagram pairs. It resamples entire training histories and matched questions 20,000 times. It also shows the eleven histories with full training and the nine that met both the training and screening budgets. It cannot regenerate training examples or fit the models.</p>
+        <div class="mini-actions">
+          <a href="/data/rsi/generation-methods.md">Methods</a><a href="/data/rsi/generations.json">Estimates (JSON)</a>
+          <a href="/data/rsi/generations.csv">All runs (CSV)</a><a href="/notes/rsi-generations/">Interpret the results →</a>
+        </div>
+      </div>
     </section>
     <section id="evidence" class="rs-intro">
       <h2>Reproduce the results</h2>
@@ -87,7 +128,7 @@ const anchors=[['Untuned model',base],['Frozen teacher',frozen5],['Updated teach
     <section class="rs-intro" id="checks">
       <h2>Check the original six studies</h2>
       <div>
-        <p>The six original studies were retrospective. The teacher study now includes a follow-up with matched training. I used AI tools to program, review and draft these notes. Each article identifies the model or program under test.</p>
+        <p>The six original studies were retrospective. Two follow-ups test matched training and teacher succession. I used AI tools to program, review and draft these notes. Each article identifies the model or program under test.</p>
         <div class="mini-actions">
           <a href="/data/rsi.json" download="rsi.json">All six tables (JSON) ↓</a>
           <a href="/data/rsi/check.py" download="check.py">Python checker ↓</a>

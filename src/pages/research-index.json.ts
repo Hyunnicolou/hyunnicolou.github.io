@@ -24,6 +24,10 @@ export const GET:APIRoute=async ({site})=>{
     series:[...topics.map(({id,title,chapters})=>({
       id,title,url:absolute('/'+id+'/'),brief:absolute('/'+id+'-research-brief.pdf'),
       tables:absolute('/data/'+id+'.json'),notes:chapters.map(c=>c.id),
+      ...(id==='rsi' ? {latestStudy:{article:absolute('/notes/rsi-generations/'),results:absolute('/data/rsi/generations.json'),
+        brief:absolute('/rsi-generations.pdf'),ledger:absolute('/data/rsi/generations.csv'),
+        counts:absolute('/data/rsi/generation-counts.json'),script:absolute('/data/rsi/replay_generations.py'),
+        methods:absolute('/data/rsi/generation-methods.md'),reproduction:absolute('/rsi/#generation-checks')}} : {}),
       repository:projects[id].source,release:projects[id].release,results:projects[id].results,
       reproduction:projects[id].reproduction,protocol:projects[id].protocol,
       version:projects[id].version,sourceZip:projects[id].zip

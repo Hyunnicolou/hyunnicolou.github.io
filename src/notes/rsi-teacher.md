@@ -19,6 +19,8 @@ On the four seeds I chose for the main comparison, changing the teacher moved th
 
 In **recursive self-improvement (RSI)**, an improvement feeds back into the process that makes the next improvement. Here the chain ends with a fresh student. I never asked that student to teach its successor. The experiment tests a possible link in the loop and leaves recursion unproven. I keep [self-evolution through feedback from an open environment](/research/#self-evolution) as a separate research question.
 
+In the [four-generation follow-up](/notes/rsi-generations/), I let each student write the next student’s training puzzles. I kept the test questions out of that loop.
+
 <!--matched-->
 
 ## What the equal-step control isolates
@@ -224,9 +226,9 @@ There are two reasons to keep those sets separate. [Sundaram and colleagues, Sec
 
 A second risk is overspecialization. At the same 150-step checkpoint, [Enigmata, Section 5.4](https://arxiv.org/pdf/2505.19914#page=8) found that adding more puzzle data improved performance on related puzzles. At higher doses, performance on other tasks slipped. I would measure both outcomes before deciding how much of a curriculum to replace.
 
-The next comparison I would run is a small factorial experiment. Cross the source of the puzzles with the number of updates while holding the number of distinct puzzles fixed. Give the shorter run its own schedule, or use one fixed learning rate for both durations. That would estimate whether the source advantage changes with training time. The current step-two checkpoint records a point on a five-step schedule. It cannot tell me what a separate two-step training policy would do.
+One open question needs a small factorial experiment. Cross the source of the puzzles with the number of updates while holding the number of distinct puzzles fixed. Give the shorter run its own schedule, or use one fixed learning rate for both durations. That would estimate whether the source advantage changes with training time. The current step-two checkpoint records a point on a five-step schedule. It cannot tell me what a separate two-step training policy would do.
 
-A test of recursion would go one step further. I would let a student write the next round of puzzles, then compare it with a teacher reset to the original model at every round. I would hold generation and training budgets fixed and give each generation fresh test items. The key measurement would be how the performance difference evolves over generations when only one line can inherit the improvement.
+I ran a separate [four-generation succession experiment](/notes/rsi-generations/) to test the recursion directly. I let each student write the next round of puzzles and compared that policy with two controls. One resets the teacher to the base model. The other keeps the first fitted teacher. All three start each new student from the same base.
 
 ## Reproduce the comparison
 

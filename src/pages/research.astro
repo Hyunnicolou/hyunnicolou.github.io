@@ -67,16 +67,18 @@ const reports=notes.filter(n=>n.data.tags.includes('public experiment')).map(n=>
   <section class="work" id="rsi">
     <aside>Recursive self-improvement</aside>
     <div><h2><a href="/rsi/">Does one improvement make the next one easier?</a></h2>
-      <p>In recursive self-improvement (RSI), I ask whether a gain feeds back into the process that produces the next gain. My teacher study tests the first handoff in that loop.</p>
-      <p>I repeated a teacher–student experiment with eight matched pairs, two checkpoints and 1,024 held-out questions. The fitted teacher supplied 289 eligible puzzles against 175. When I held each student to six puzzles and five updates, only 21 questions ever changed score between the two sources.</p>
-      <div class="mini-actions"><a href="/rsi/#matched">Compare eight pairs</a><a href="/notes/rsi-teacher/">Teacher study</a><a href="/rsi-teacher-transfer.pdf">One-page brief (PDF)</a><a href="/rsi/lab/">Test a baseline</a><a href={projects.rsi.source}>GitHub repository ↗</a><a href="/rsi/">Six research notes</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/notes/rsi-fixed-editor/">The fixed editor</a><a href={projects.rsi.results}>Results by study ↗</a><a href="/rsi/#evidence">Run the checks</a></div>
+      <p>{notes.find(n=>n.id==='rsi-generations')?.data.description}</p>
+      <p>I kept the student’s starting weights fixed. Only its predecessor’s ability to write useful exercises could carry over. Every trained student saw six puzzles, twelve answers and five optimizer updates. The report includes every seed and a check on 512 new pairs of diagrams.</p>
+      <div class="mini-actions"><a href="/notes/rsi-generations/">Four-generation report</a><a href="/rsi/#generations">Compare policies</a><a href="/rsi-generations.pdf">Brief (PDF)</a><a href="/rsi/#generation-checks">Replay the estimates</a></div>
+      <p>The earlier transfer study compared eight pairs of students. Its fitted teachers supplied 289 eligible puzzles against 175, yet only 21 of 1,024 questions ever changed score between the two sources.</p>
+      <div class="mini-actions"><a href="/rsi/#matched">Compare eight pairs</a><a href="/notes/rsi-teacher/">Teacher study</a><a href="/rsi-teacher-transfer.pdf">Transfer brief (PDF)</a><a href="/rsi/lab/">Test a baseline</a><a href={projects.rsi.source}>GitHub controls ↗</a><a href="/rsi/#notes">All seven notes</a><a href="/notes/rsi-when-to-edit/">The failed transfer test</a><a href="/notes/rsi-fixed-editor/">The fixed editor</a><a href={projects.rsi.results}>Results by study ↗</a><a href="/rsi/#evidence">Run the checks</a></div>
     </div>
   </section>
   <section class="work" id="self-evolution">
     <aside>Self-evolution</aside>
     <div><h2>How does an agent learn as its environment changes?</h2>
       <p>My question here is how an agent can use feedback from an open environment to change its behavior over time. For example, when a tool changes the meaning of a response, can the agent learn from the outcome of its next action and retain what still works?</p>
-      <p>I would give two copies of an agent the same sequence of tool changes. One could learn from the results of its actions. The other would start each task from the same frozen state. I would count how many interactions it takes to recover after a change, then test whether the agent can still use the old version. This is an open question. The teacher study kept the environment fixed.</p>
+      <p>I would give two copies of an agent the same sequence of tool changes. One could learn from the results of its actions. The other would start each task from the same frozen state. I would count how many interactions it takes to recover after a change, then test whether the agent can still use the old version. This is an open question. The teacher experiments kept the environment fixed.</p>
     </div>
   </section>
   <section class="work" id="decay">

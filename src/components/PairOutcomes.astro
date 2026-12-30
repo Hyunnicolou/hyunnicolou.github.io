@@ -1,0 +1,37 @@
+---
+import {readFileSync} from 'node:fs';
+import {pairDetails,describePair,pairLabels} from '../lib/generations.mjs';
+const get=(f:string)=>readFileSync('public/data/rsi/'+f,'utf8');
+const raw=pairDetails(get('generation-methods.md'),JSON.parse(get('generations.json')).paired);
+const initial=describePair(raw[0]);
+---
+<figure id="pair-responses" class="lineage lg-pairs" data-pair-table={JSON.stringify(raw)} aria-labelledby="lg-pair-title">
+  <figcaption class="lg-head">
+    <span id="lg-pair-title">When the answer flips</span>
+    <label class="lg-set lg-enhanced"><span class="sr-only">Diagram family</span>
+      <select data-family>
+        {raw.map((r:{label:string},i:number)=><option value={i}>{r.label}</option>)}
+      </select>
+    </label>
+  </figcaption>
+  <div class="lg-pair-header">G4 succession · <span data-pair-total>{initial.total}</span> pair responses across 12 seeds</div>
+  <div class="lg-pair-kpis">
+    <div><span>Individual accuracy</span><strong data-pair-one>{initial.one}</strong></div>
+    <div><span>Both answers right</span><strong data-pair-rate>{initial.rate}</strong></div>
+  </div>
+  <div class="lg-stack" aria-hidden="true">
+    {pairLabels.map((_,i)=><span data-pair-widths style={'width:'+initial.widths[i]} class={'lg-kind'+i}/>)}
+  </div>
+  <div class="lg-pair-legend">
+    {pairLabels.map((s,i)=><div>
+      <span><i class={'lg-kind'+i} aria-hidden="true"></i>{s}</span>
+      <span data-pair-counts>{initial.counts[i]}</span><span data-pair-shares>{initial.shares[i]}</span>
+    </div>)}
+  </div>
+  <div class="lg-pair-readout">
+    <span data-pair-conditional>{initial.conditional}</span>
+    <span>That comparison excludes repeated or invalid choices.</span>
+  </div>
+  <div class="lg-foot"><a href="/data/rsi/generation-methods.md">See every family count</a></div>
+  <span class="sr-only" role="status" aria-live="polite" data-pair-summary>{initial.summary}</span>
+</figure>

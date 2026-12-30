@@ -1,0 +1,103 @@
+---
+import { readFileSync } from 'node:fs';
+import { chartData, plot, policies, metrics, format, rootEffects, outcome, effectLabel } from '../lib/generations.mjs';
+import css from '../styles/generations.css?raw';
+import client from '../lib/generations.mjs?raw';
+
+const source = (name:string)=>readFileSync('public/data/rsi/'+name,'utf8');
+const report = JSON.parse(source('generations.json'));
+const data = chartData(report, source('generations.csv'));
+const view = plot(data);
+const rounds = [1,2,3,4];
+const allScores = report.anchor.scores_pct as number[][];
+const comparisons = [
+  {tab:'G4 gaps',label:'G4 succession student minus each reference, in percentage points',head:['Fixed','Reset','Own G1']},
+  {tab:'Slopes',label:'Change per generation in each lead and in the succession score, in percentage points',head:['vs. fixed','vs. reset','Own score']}
+];
+const trials: {id:number,values:number[][]}[] = data.roots.map((id:number)=>({id,values:rootEffects(report.anchor.per_root[id])}));
+for(const [k,field] of report.anchor.decision.criteria.entries()){
+  const values=trials.map(trial=>trial.values[Math.floor(k/3)][k%3]);
+  const r=report.anchor.contrasts[field];
+  if(Math.abs(values.reduce((a:number,b:number)=>a+b,0)/values.length-r.pp)>1e-7 ||
+     values.filter((x:number)=>outcome(x)==='gain').length!==r.wins ||
+     values.filter((x:number)=>outcome(x)==='loss').length!==r.losses)
+    throw Error('Inconsistent seed comparison '+field);
+}
+---
+<style is:inline set:html={css}></style>
+<figure id="generations" class="lineage" data-rsi="rsi-generations" aria-labelledby="lineage-title" data-traces={JSON.stringify(data)}>
+  <figcaption class="lg-head">
+    <span id="lineage-title">When the student takes over</span>
+    <label class="lg-enhanced lg-set"><span class="sr-only">Choose a training seed</span>
+      <select data-seed>
+        <option value="0">All 12 seeds</option>
+        {data.roots.map((s:number,i:number)=><option value={i+1}>Seed {s}</option>)}
+      </select>
+    </label>
+  </figcaption>
+  <div class="lg-enhanced lg-tabs" role="group" aria-label="Choose a measurement">
+    {metrics.map((label,i)=><button type="button" data-measure={i} aria-pressed={i===0?'true':'false'} aria-controls="lg-plot">{label}</button>)}
+  </div>
+  <div class="lg-plot-title"><span data-heading>{view.heading}</span><span data-stage>{view.stage}</span></div>
+  <div class="lg-plot" id="lg-plot" aria-hidden="true">
+    {view.ticks.map((t:string,i:number)=><div class="lg-guide" style={'--level:'+25*i+'%'}><span data-axis>{t}</span></div>)}
+    <div class="lg-band" data-band style="--slot:3"></div>
+    <svg viewBox="0 0 400 160" preserveAspectRatio="none" fill="none" focusable="false">
+      {view.paths.map((path:string,i:number)=><polyline data-curve class={'lg-p'+i} vector-effect="non-scaling-stroke" points={path}/>)}
+    </svg>
+    {view.points.map((line:number[][],a:number)=>line.map(([x,y],g)=><span class={'lg-dot lg-p'+a} data-point={a+','+g} style={'--x:'+x/4+'%;--y:'+y/1.6+'%'}></span>))}
+  </div>
+  <div class="lg-rounds" role="group" aria-label="Which generation to inspect">
+    {rounds.map((g,i)=><button type="button" disabled data-round={i} aria-label={'Generation '+g} aria-pressed={i===3?'true':'false'} aria-controls="lg-readout">G{g}</button>)}
+  </div>
+  <div id="lg-readout">
+    <div class="lg-current" data-current>{view.sentence}</div>
+    <table class="lg-table">
+      <thead>
+        <tr><th scope="col">Policy</th><th scope="col">Teacher</th><th scope="col" data-value-label>Score</th><th scope="col" data-gap-label>Gap (pp)</th></tr>
+      </thead>
+      <tbody>{policies.map((p,i)=><tr class={'lg-p'+i}>
+        <th scope="row"><span class="lg-key" aria-hidden="true"></span>{p}</th>
+        <td data-source>{view.sources[i]}</td>
+        <td data-reading>{view.values[i]}</td>
+        <td data-gap>{view.gaps[i]}</td>
+      </tr>)}</tbody>
+    </table>
+    <div class="lg-notes">
+      <p>Gap = succession minus the value in that row. <span data-unit>A percentage point is abbreviated pp.</span></p>
+      <p data-caption>{view.caption}</p>
+    </div>
+  </div>
+  <span class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-update></span>
+  <details class="lg-fallback">
+    <summary>All four student scores by policy</summary>
+    <table class="lg-table">
+      <thead><tr><th scope="col">Mean</th>{policies.map(a=><th scope="col">{a}</th>)}</tr></thead>
+      <tbody>{allScores.map((values,i)=><tr>
+        <th scope="row">G{i+1}</th>
+        {values.map(v=><td>{format(v,0)}</td>)}
+      </tr>)}</tbody>
+    </table>
+    <p>The same 1,024 questions and twelve training seeds contribute to every mean. In G1, fixed and succession share one fit.</p>
+  </details>
+  <details class="lg-fallback lg-seeds">
+    <summary>Which seeds improved, tied or declined?</summary>
+    <div class="lg-enhanced lg-tabs" role="group" aria-label="Compare all training seeds">
+      {comparisons.map(({tab},k)=><button type="button" aria-pressed={k===0?'true':'false'} data-effect-choice={k} aria-controls={'lg-effect-'+k}>{tab}</button>)}
+    </div>
+    {comparisons.map(({label,head},k)=><table class="lg-table" id={'lg-effect-'+k} data-effect-group={k}>
+      <caption>{label}</caption>
+      <thead><tr><th scope="col">Seed</th>{head.map(name=><th scope="col">{name}</th>)}</tr></thead>
+      <tbody>{trials.map(({id,values},i)=><tr data-trial={i+1}>
+        <th scope="row">{id}</th>
+        {values[k].map((v:number)=><td data-direction={outcome(v)}>{effectLabel(v)}</td>)}
+      </tr>)}</tbody>
+    </table>)}
+    <p>Each row follows one training seed. A positive sign favors succession. Zero means a tie. Select a seed above to follow its path through all four generations.</p>
+  </details>
+  <div class="lg-foot">
+    <a href="/data/rsi/generations.csv" download>Training records (CSV)</a>
+    <a href="/rsi/#generation-checks">Reproduce the estimates</a>
+  </div>
+</figure>
+<script is:inline type="module" set:html={client+'\nmountGenerationCharts(document);'}></script>

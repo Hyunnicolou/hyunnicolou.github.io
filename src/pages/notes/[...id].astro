@@ -17,6 +17,8 @@ import Fp8Figure from '../../components/Fp8Figure.astro';
 import {chapters as fpChapters,fp8Order} from '../../lib/fp8';
 import DuplexFigure from '../../components/DuplexFigure.astro';
 import {chapters,duplexOrder} from '../../lib/duplex.mjs';
+import GenerationTrail from '../../components/GenerationTrail.astro';
+import PairOutcomes from '../../components/PairOutcomes.astro';
 import RsiFigure from '../../components/RsiFigure.astro';
 import VisualPair from '../../components/VisualPair.astro';
 import MatchedTransfer from '../../components/MatchedTransfer.astro';
@@ -36,6 +38,8 @@ export async function getStaticPaths(){
   const nextInSeries=new Map(order.map((p,i)=>[p.id,order[i+1]?.note??main]));
   const reliability=voiceOrder(notes);
   reliability.forEach((p,i)=>nextInSeries.set(p.id,reliability[i+1]?.note??notes.find(n=>n.id==='voice-interruptions')));
+  const rsi=series.map(ch=>notes.find(n=>n.id===ch.id)).filter((n):n is Note=>!!n);
+  rsi.forEach((p,i)=>nextInSeries.set(p.id,rsi[(i+1)%rsi.length]));
   const audio=fp8Order(notes);
   const earlier=notes.find(n=>n.id==='fp8-voxtral');
   audio.forEach((p,i)=>nextInSeries.set(p.id,audio[i+1]?.note??earlier));
@@ -69,6 +73,8 @@ if(teacherParts.length!==(post.id==='rsi-teacher'?2:1)) throw Error('Unexpected 
 const twinParts=teacherParts[1]?.split(/<!--\s*visual-pair\s*-->/) ?? [];
 if(twinParts.length!==(post.id==='rsi-teacher'?2:0)) throw Error('Unexpected paired image example in '+post.id);
 const followUp=parts[1]?.split(/<!--\s*replay\s*-->/) ?? [];
+const answerSections=followUp[0]?.split(/<!--\s*pair-change\s*-->/)??[];
+if((post.id==='rsi-generations'&&answerSections.length!==2)||(post.id!=='rsi-generations'&&answerSections.length>1))throw Error('Unexpected pair diagnostic in '+post.id);
 if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Error('Unexpected replay in '+post.id);
 ---
 <Journal title={d.title} active={decay?'Decay':agent?"Agents":audio||post.id==='fp8-voxtral'?"FP8":voice?"Duplex":chapter?"RSI":"Writing"} summary={d.description} article date={d.date}>
@@ -78,7 +84,7 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       <h1>{d.title}</h1>
       <div class="byline"><a href="/about/">{d.author}</a>{d.date && <time datetime={d.date.toISOString()}>{humanDate(d.date)}</time>}<span>{minutes(post)} min read</span></div>
     </header>
-    <div class="prose">
+    <div class="prose" data-report={post.id==='rsi-generations'?'succession':undefined}>
       <Fragment set:html={teacherParts[0]} />
       {post.id==='rsi-teacher' && <MatchedTransfer/>}
       {twinParts[0] && <Fragment set:html={twinParts[0]} />}
@@ -94,11 +100,13 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       {agent && <AgentFigure chapter={agent.key}/>}
       {audio && <Fp8Figure chapter={audio.key}/>}
       {voice && <DuplexFigure chapter={voice.key}/>}
-      {figure==='rsi' && <RsiFigure id={post.id}/>}
+      {figure==='rsi' && (post.id==='rsi-generations'?<GenerationTrail/>:<RsiFigure id={post.id}/>)}
       {figure==='researchSystem' && <ResearchSystem />}
       {figure==='control' && <Control />}
       {figure==='citations' && <CheckClaim />}
-      {followUp[0] && <Fragment set:html={followUp[0]}/>}
+      {answerSections[0] && <Fragment set:html={answerSections[0]}/>}
+      {post.id==='rsi-generations' && <PairOutcomes/>}
+      {answerSections[1] && <Fragment set:html={answerSections[1]}/> }
       {followUp.length===2 && <PacketReplay/>}
       {followUp[1] && <Fragment set:html={followUp[1]}/>}
     </div>
@@ -148,12 +156,13 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
     {(chapter?.id==='rsi-when-to-edit'||post.id==='automated-factor-research') &&
       <div class="rs-sources"><a href={chapter?'/notes/decay-replay/':'/notes/decay-ranks/'}>{chapter?'Follow-up experiment on removing an earlier answer':'Follow-up study on the age of an industry ranking'}</a></div>}
     {chapter && <div class="rs-sources">
-      <a href={projects.rsi.source}>GitHub repository ↗</a>
-      <a href={projects.rsi.results}>Results by study</a>
+      <a href={projects.rsi.source}>{chapter.id==='rsi-generations'?'Earlier studies on GitHub ↗':'GitHub repository ↗'}</a>
+      <a href={projects.rsi.results}>{chapter.id==='rsi-generations'?'Original six studies':'Results by study'}</a>
+      {chapter.id==='rsi-generations' && <><a href="/data/rsi/generations.csv">Run ledger (CSV)</a><a href="/rsi/#generation-checks">Recalculate the four generations</a><a href="/rsi-generations.pdf">One-page brief (PDF)</a></>}
       {chapter.id==='rsi-teacher' && <><a href="/data/rsi/matched.json">Five-step results (JSON)</a><a href="/rsi/#matched-checks">Recalculate the intervals</a></>}
       <a href={chapter.url}>{chapter.id==='rsi-teacher'?'Pilot results (JSON)':'Results (JSON)'}</a>
-      <a href="/rsi/#evidence">{chapter.id==='rsi-teacher'?'Check the pilot':'Check the numbers'}</a>
-      <a href="/rsi/#notes">All six notes</a>
+      <a href="/rsi/#evidence">{chapter.id==='rsi-teacher'?'Check the pilot':chapter.id==='rsi-generations'?'Check the original controls':'Check the numbers'}</a>
+      <a href="/rsi/#notes">All {series.length} notes</a>
     </div>}
     <div class="after">
       {next && <div><span>Read next</span><h2><a href={notePath(next)}>{next.data.title}</a></h2></div>}

@@ -9,7 +9,7 @@ const series=allSeries.filter(s=>s.kind!=='journal');
 const home=html(''),research=html('research'),about=html('about');
 const selected=home.slice(home.indexOf('class="selected'),home.indexOf('id="notebook"'));
 const expected={
-  rsi:['rsi-controls','rsi_controls','--rule 0111',6,10,32],
+  rsi:['rsi-controls','rsi_controls','--rule 0111',7,10,32],
   duplex:['full-duplex-speech-lab','duplex_speech_lab','--arrival-ms 200',7,12,30],
   fp8:['fp8-kv-audio-llm','fp8_audio','--seconds 180',9,17,33],
   'voice-agents':['voice-agent-reliability','voice_agent_reliability','--pair 9',4,5,36]
