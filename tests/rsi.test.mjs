@@ -37,7 +37,7 @@ test('The RSI series is reachable from home, research, about, each chapter and t
     assert.equal(bundle[k].note,'rsi-'+k);
     assert.equal(text(resource),readFileSync('public'+resource,'utf8'));
   }
-  assert(!/prompt_text|model_path|sample_id|ground_truth|prediction_text|user_prompt|completion_tokens|\/Users\/|https?:|@/i.test(text('data/rsi.json')));
+  assert(!/\w+_(?:text|path|id|truth|transcript|abs|secret|key|uri)|user_prompt|completion_tokens|\/Users\/|https?:|@/i.test(text('data/rsi.json')));
   assert(guide.includes('href="/data/rsi/check.py"'));
   assert(guide.includes('href="/data/rsi.json"'));
   assert(guide.includes('href="/rsi-research-brief.pdf"'));
@@ -63,7 +63,14 @@ test('Published comparisons use the measured means, including fractional score c
     const html=page(k);
     assert.equal(html.match(/id="choice-\d"/g).length,expected);
     assert.equal(html.match(/id="view-\d"/g).length,expected);
-    assert.equal((html.match(/<input [^>]*type="radio"[^>]*checked/g)||[]).length,1);
+    const radios=html.match(/<input [^>]*type="radio"[^>]*>/g)||[];
+    const groups=k==='teacher'?{'rsi-view':expected,'mt-cohort':3,'matched-view':4,club:2}:{'rsi-view':expected};
+    assert.equal(radios.length,Object.values(groups).reduce((a,b)=>a+b,0));
+    for(const [name,count] of Object.entries(groups)){
+      const group=radios.filter(tag=>tag.includes('name="'+name+'"'));
+      assert.equal(group.length,count,k+' '+name+' choices');
+      assert.equal(group.filter(tag=>/\schecked(?:\s|=|\/?>)/.test(tag)).length,1,k+' '+name+' default');
+    }
   }
   for(const scores of Object.values(bundle['when-to-edit'].by_budget.first)){
     assert(page('when-to-edit').includes(signed(scores.feedback.gain)+' pp vs.'));

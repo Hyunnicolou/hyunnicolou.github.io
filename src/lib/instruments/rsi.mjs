@@ -30,12 +30,12 @@ export function rsi(data){
     const scale=Math.max(.03,...contrast.map(s=>Math.abs(s.d)));
     const chart=cap('Student score difference by benchmark · percentage points')+
       `<div class="gi-deltas">`+contrast.map(({name,d})=>`<div><span>${esc(name.replace('ScienceQA_IMG','ScienceQA'))}</span><div aria-hidden="true"><i style="left:${fmt(50+Math.min(0,d/scale)*50)}%;width:${fmt(50*Math.abs(d)/scale)}%;background:${d<0?B:A}"></i></div><b>${pp(d).replace(' pp','')}</b></div>`).join('')+'</div>';
-    return frame(hero+chart+note('I subtract the baseline score from the first update, then average the eight differences before rounding.'),
+    return frame(hero+chart+note('In the original pilot, the two teachers supplied different training budgets. I average eight score differences before rounding.'),
       pp(gap),'Mean difference from the selected baseline',
-      base?'The student improved on the untuned model. That comparison includes the effect of training a student at all. Switch to the original teacher to isolate the harder question.':
+      base?'The student improved on the untuned model. That comparison includes the effect of training a student at all. Switch to the original teacher to compare two trained students.':
       key==='static'?`The updated teacher produced ${checks.updated.solved} solvable puzzles, up from ${checks.static.solved}. Its student improved on ${total(suites,'improved')} items and got worse on ${total(suites,'worse')}. Equal counts can still carry different weights.`:
       'The second update produced more usable puzzles. The students also received different amounts of training, so a score difference mixes several changes.',
-      base?'The untuned baseline never saw the generated examples.':`One student fit per teacher. The comparison used ${u.steps} and ${t.steps} optimizer steps. These runs cannot establish a repeatable recursive gain.`);
+      base?'The untuned baseline never saw the generated examples.':`Pilot with one student fit per teacher. The comparison used ${u.steps} and ${t.steps} optimizer steps. These runs cannot establish a repeatable recursive gain.`);
   }
   const labels={router_first:'Clue first',router_last:'Clue last',renamed:'Renamed'};
   function ask(key){
@@ -104,7 +104,7 @@ export function rsi(data){
       'Two probes were the planned comparison. Probe count measures a budget, not elapsed time or successive retraining.');
   }
   return [
-    lesson('teacher','Teacher','Did a better teacher improve its student?','teacher','4B training pilot',[sub('compare','Compare with',[['base','Untuned model'],['static','Original teacher'],['second','Second update']])],['static'],teacher,['base']),
+    lesson('teacher','Teacher','What did the original teacher pilot show?','teacher','4B training pilot',[sub('compare','Compare with',[['base','Untuned model'],['static','Original teacher'],['second','Second update']])],['static'],teacher,['base']),
     lesson('inquiry','Inquiry','Can it ask for the clue it knows how to use?','two-questions','Frozen 8B model',[sub('menu','Clue menu',Object.entries(labels).map(([k,v])=>[k.replace('_','-'),v]))],['router-last'],k=>ask(k.replace('-','_')),['router-first']),
     lesson('inheritance','Inheritance','Could a fixed editor reproduce the winners?','fixed-editor','Program comparison',[sub('cue','Control',[['cue','Read cue'],['ignore','Ignore cue']])],['cue'],editor,['ignore']),
     lesson('memory','Memory','How much can a selector recover?','memory','Frozen classifiers',[sub('labels','Labels',[0,1,2,4,8,16])],['4'],memory,['0']),

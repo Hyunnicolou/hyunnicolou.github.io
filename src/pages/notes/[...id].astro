@@ -18,6 +18,8 @@ import {chapters as fpChapters,fp8Order} from '../../lib/fp8';
 import DuplexFigure from '../../components/DuplexFigure.astro';
 import {chapters,duplexOrder} from '../../lib/duplex.mjs';
 import RsiFigure from '../../components/RsiFigure.astro';
+import VisualPair from '../../components/VisualPair.astro';
+import MatchedTransfer from '../../components/MatchedTransfer.astro';
 import {parts as series} from '../../lib/rsi';
 import Control from '../../components/Control.astro';
 import CheckClaim from '../../components/CheckClaim.astro';
@@ -62,6 +64,10 @@ const parts=body.split(/<!--\s*figure\s*-->|<div data-figure(?:="")?><\/div>/);
 if(figure && parts.length!==2)throw new Error('Unexpected figure marker in '+post.id+' '+parts.length);
 const intro=parts[0].split(/<!--\s*training\s*-->/);
 if(intro.length!==(figure==='speechlab'?2:1))throw new Error('Unexpected training panel in '+post.id);
+const teacherParts=intro[0].split(/<!--\s*matched\s*-->/);
+if(teacherParts.length!==(post.id==='rsi-teacher'?2:1)) throw Error('Unexpected matched transfer figure in '+post.id);
+const twinParts=teacherParts[1]?.split(/<!--\s*visual-pair\s*-->/) ?? [];
+if(twinParts.length!==(post.id==='rsi-teacher'?2:0)) throw Error('Unexpected paired image example in '+post.id);
 const followUp=parts[1]?.split(/<!--\s*replay\s*-->/) ?? [];
 if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Error('Unexpected replay in '+post.id);
 ---
@@ -73,7 +79,11 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
       <div class="byline"><a href="/about/">{d.author}</a>{d.date && <time datetime={d.date.toISOString()}>{humanDate(d.date)}</time>}<span>{minutes(post)} min read</span></div>
     </header>
     <div class="prose">
-      <Fragment set:html={intro[0]} />
+      <Fragment set:html={teacherParts[0]} />
+      {post.id==='rsi-teacher' && <MatchedTransfer/>}
+      {twinParts[0] && <Fragment set:html={twinParts[0]} />}
+      {post.id==='rsi-teacher' && <VisualPair/>}
+      {twinParts[1] && <Fragment set:html={twinParts[1]} />}
       {figure==='speechlab' && <TrainingProbe/>}
       {intro[1] && <Fragment set:html={intro[1]}/>}
       {figure==='duplex' && <Timing />}
@@ -140,8 +150,9 @@ if(followUp.length>2 || (followUp.length===2 && figure!=='duplex'))throw new Err
     {chapter && <div class="rs-sources">
       <a href={projects.rsi.source}>GitHub repository ↗</a>
       <a href={projects.rsi.results}>Results by study</a>
-      <a href={chapter.url}>Results (JSON)</a>
-      <a href="/rsi/#evidence">Check the numbers</a>
+      {chapter.id==='rsi-teacher' && <><a href="/data/rsi/matched.json">Five-step results (JSON)</a><a href="/rsi/#matched-checks">Recalculate the intervals</a></>}
+      <a href={chapter.url}>{chapter.id==='rsi-teacher'?'Pilot results (JSON)':'Results (JSON)'}</a>
+      <a href="/rsi/#evidence">{chapter.id==='rsi-teacher'?'Check the pilot':'Check the numbers'}</a>
       <a href="/rsi/#notes">All six notes</a>
     </div>}
     <div class="after">

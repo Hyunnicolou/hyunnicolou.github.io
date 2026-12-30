@@ -1,44 +1,55 @@
 ---
+import MatchedTransfer from '../components/MatchedTransfer.astro';
 import StudyLab from '../components/StudyLab.astro';
 import Journal from '../layouts/Journal.astro';
 import ReplayProject from '../components/ReplayProject.astro';
 import {projects} from '../lib/public-projects';
 import {visibleNotes,notePath,minutes} from '../lib/posts';
-import {readingOrder,readTable,mean,delta} from '../lib/rsi';
+import {readingOrder} from '../lib/rsi';
+import {readFileSync} from 'node:fs';
 import '../styles/rsi.css';
 
 const series=readingOrder(await visibleNotes());
-const suites=readTable(series[0].id).suites;
-const difference=(which:string)=>mean(suites.map((s:{means:Record<string,number>})=>s.means.updated-s.means[which]));
-const comparisons=[['base','Untuned model'],['static','Original teacher’s student']].map(([k,name])=>({name,gap:difference(k)}));
+const matched=JSON.parse(readFileSync('public/data/rsi/matched.json','utf8'));
+const {base,frozen5,updated5}=matched.primary.means;
+const anchors=[['Untuned model',base],['Frozen teacher',frozen5],['Updated teacher',updated5]] as const;
 ---
-<Journal title="Recursive self-improvement" active="RSI" summary="Six experiments by Jiaqi Guo on recursive self-improvement, from training a 4B teacher to an 8B editor that broke more answers than it fixed. Results and offline checks.">
+<Journal title="Recursive self-improvement" active="RSI" summary="Can an improvement help a system improve again? Six studies of recursive self-improvement, including a matched teacher–student experiment with eight seed pairs.">
   <article class="rs-guide">
     <StudyLab study="rsi">
       <div class="mini-actions">
-        <a href="#notes">6 notes ↓</a><a href="/rsi-research-brief.pdf">PDF brief</a><a href={projects.rsi.source}>GitHub ↗</a><a href="#evidence">Reproduce</a>
+        <a href="/notes/rsi-teacher/">Report</a><a href="/rsi-teacher-transfer.pdf">One-page PDF</a><a href="/research/#self-evolution">Self-evolution research question</a><a href="#original-studies">Earlier studies</a><a href="#notes">6 notes ↓</a><a href="#matched-checks">Reproduce</a><a href={projects.rsi.source}>GitHub ↗</a>
       </div>
+      <Fragment slot="latest">
+        <div class="rs-opening mt-overview">
+          <div>
+            <h2>Can a teacher pass on its gains?</h2>
+            <p>In recursive self-improvement (RSI), one round of improvement changes how the system improves in the next. Here I test one link in that loop. If a teacher gets better at generating puzzles, can a new student learn more from them?</p>
+            <p>A fitted 4B teacher supplied 289 eligible puzzles against 175 for the frozen teacher. I gave each student six puzzles, twelve answers and five updates. The primary gap was −0.112 percentage points. Four new seeds gave −0.195.</p>
+            <div class="mini-actions"><a href="#matched">Compare the runs ↓</a><a href="/notes/rsi-teacher/#visual-pair">Try a visual pair</a></div>
+          </div>
+          <figure aria-labelledby="rs-baseline">
+            <figcaption id="rs-baseline">Primary scores at step five</figcaption>
+            {anchors.map(([label,score])=><div>
+              <span>{label}</span><strong>{score.toFixed(3)}%</strong>
+            </div>)}
+            <p>Each student score averages {matched.paired.length} fits across eight equally weighted benchmarks. The untuned score comes from the first reference pass.</p>
+          </figure>
+        </div>
+        <MatchedTransfer/>
+        <div class="mt-history" id="original-studies">
+          <h2>Six earlier studies</h2>
+          <p>In the first pilot the teachers produced 71 versus 29 distinct runnable puzzles. The students trained for five updates versus two. Explore those results and the five other studies here.</p>
+          <div class="mini-actions"><a href="/data/rsi/teacher-funnel.csv">Pilot counts (CSV)</a><a href="/rsi-research-brief.pdf">Original brief (PDF)</a></div>
+        </div>
+      </Fragment>
     </StudyLab>
-    <div class="rs-opening">
-      <div>
-        <h2>The starting question</h2>
-        <p>My 4B teacher produced 42 more runnable puzzles after training. The number that elicited both correct and incorrect answers rose by just four. What reached the student?</p>
-        <div class="mini-actions"><a href="/rsi-teacher-transfer.pdf">Teacher study (PDF)</a><a href="/data/rsi/teacher-funnel.csv">Selection counts (CSV)</a></div>
-      </div>
-      <figure aria-labelledby="rs-baseline">
-        <figcaption id="rs-baseline">The same student, two comparisons</figcaption>
-        {comparisons.map(({name,gap})=><div>
-          <span>vs. {name.toLowerCase()}</span><strong>{delta(gap)} pp</strong>
-        </div>)}
-        <p>Mean score difference across eight benchmarks, in percentage points. The student trained on puzzles from the updated teacher.</p>
-        <a href="/notes/rsi-teacher/">Read the teacher study →</a>
-      </figure>
-    </div>
     <section class="rs-intro">
       <h2>What would count?</h2>
       <div>
-        <p>For me, the interesting claim in recursive self-improvement (RSI) is that a system gets better at making its next improvement. A teacher can produce more examples, an agent can pick a useful question, and a classifier can recall the right rule without ever changing how it learns.</p>
-        <p>I tried to separate those effects in six studies. In one, a fixed rule reached the best possible score. In another, an editor lost to the simplest policy I could think of, keeping every old answer. None established a repeatable advantage for a self-modifying learner.</p>
+        <p>For evidence of recursion, I would let the student become the next teacher. I would compare its successor with a student whose teacher resets each round. If the inherited process improves performance over successive rounds at the same cost, the case for RSI gets stronger.</p>
+        <p>My separate work on <a href="/research/#self-evolution">self-evolution in open environments</a> asks how a system adapts to feedback as the world changes. These six studies use controlled tasks.</p>
+        <p>I tested simpler explanations first. In one, a fixed rule reached the best possible score. In another, an editor lost to the simplest policy I could think of, keeping every old answer. None established a repeatable advantage for a self-modifying learner.</p>
       </div>
     </section>
     <section id="notes" aria-labelledby="rs-notes-title">
@@ -57,12 +68,26 @@ const comparisons=[['base','Untuned model'],['static','Original teacher’s stud
     </section>
     <section id="evidence" class="rs-intro">
       <h2>Reproduce the results</h2>
-      <ReplayProject study="rsi">The second traces rule 0111 through four possible histories. Try 0000 to keep the old answer every time. The replay computes all sixteen rules exactly from the published counts.</ReplayProject>
+      <ReplayProject study="rsi">The replay traces rule 0111 through four possible histories. Try 0000 to keep the old answer every time. The replay computes all sixteen rules exactly from the published counts.</ReplayProject>
+    </section>
+    <section class="rs-intro" id="matched-checks">
+      <h2>Reproduce the five-step comparison</h2>
+      <div>
+        <p>The files here cover the primary seeds. Choose <a href="#matched">Replication or Combined</a> above for the corresponding scores. Each row in the score file counts how often a particular combination of scores occurred across models on the same item. That keeps the comparisons paired without publishing any questions, answers or model outputs.</p>
+        <div class="mini-actions">
+          <a href="/data/rsi/matched-patterns.json" download="matched-patterns.json">Score counts (JSON)</a>
+          <a href="/data/rsi/paired.py" download="paired.py">Analysis script (Python)</a>
+        </div>
+        <p>Save both files in one folder. Run the command below with Python 3.10 or later and NumPy installed. The script recovers the mean scores, paired differences and bootstrap intervals. It does not train a model.</p>
+        <pre><code>python3 -B paired.py matched-patterns.json</code></pre>
+        <p>For the paired pictures, use <a href="/data/rsi/visual-patterns.json" download="visual-patterns.json">visual-patterns.json</a> as the input. The <a href="/data/rsi/matched-methods.md" download="matched-methods.md">methods appendix</a> gives the model revision, public datasets, sampling rules and decision thresholds.</p>
+        <div class="mini-actions"><a href="/data/rsi/masked-review.json">Masked review</a><a href="/data/rsi/anchor-check.json">Base model checks</a><a href="/data/rsi/exposure-check.json">Training checks</a><a href="/data/rsi/stability.py">Item stability script</a><a href="/notes/rsi-teacher/">Read the full report →</a></div>
+      </div>
     </section>
     <section class="rs-intro" id="checks">
-      <h2>Check the numbers</h2>
+      <h2>Check the original six studies</h2>
       <div>
-        <p>These are retrospective notes on pilot runs and controls, written with AI assistance. I used AI tools for programming, review and drafting. The figures show saved observations and calculations from those observations. Each article identifies the model or program under test.</p>
+        <p>The six original studies were retrospective. The teacher study now includes a follow-up with matched training. I used AI tools to program, review and draft these notes. Each article identifies the model or program under test.</p>
         <div class="mini-actions">
           <a href="/data/rsi.json" download="rsi.json">All six tables (JSON) ↓</a>
           <a href="/data/rsi/check.py" download="check.py">Python checker ↓</a>

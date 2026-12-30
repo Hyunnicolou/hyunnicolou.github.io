@@ -945,7 +945,7 @@
     {
       "slug": "rsi-teacher",
       "title": "A Better Teacher, a Better Student?",
-      "summary": "I tracked 71 versus 29 runnable puzzles through two rounds of filtering. The students split 164 changes evenly, after five optimizer updates versus two.",
+      "summary": "A teacher wrote 71 runnable puzzles against 29. I matched the training budget across eight new student pairs. Only 21 of 1,024 test questions ever changed score.",
       "author": "Jiaqi Guo",
       "date": "2026-12-27",
       "url": "https://hyunnicolou.github.io/notes/rsi-teacher/",
@@ -962,7 +962,7 @@
         "negative results",
         "paired bootstrap"
       ],
-      "minutes": 11,
+      "minutes": 21,
       "featured": false,
       "series": "rsi"
     },

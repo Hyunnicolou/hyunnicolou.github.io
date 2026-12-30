@@ -1,0 +1,249 @@
+---
+import {readFileSync} from 'node:fs';
+import '../styles/matched-transfer.css';
+
+interface Selection{
+  attempts:number, passed:number, unique:number, solvable:number, eligible:number,
+  all_correct_second:number, all_wrong_second:number
+}
+interface PairCounts {first:Selection,total:Selection}
+interface Run {seed:number,paired:boolean,frozen?:PairCounts,updated?:PairCounts}
+interface Gap {estimate_pp:number,seed_pp:number[],suite_pp:number[],ci95_pp:number[]}
+interface Results {
+  eval:{take:number},
+  seeds:number[], paired:number[], suites:string[], runs:Run[],
+  primary:{comparisons:{step2:Gap,step5:Gap,change:Gap}},
+  counts:{
+    first:{unique:{frozen:number,updated:number}},
+    total:{eligible:{frozen:number,updated:number}}
+  }
+}
+// Limit CSS positions to sub-pixel precision without changing score estimates.
+const pc=(value:number)=>Number(value.toFixed(5));
+const pretty=(v:number)=>v.toLocaleString('en-US');
+const signed=(v:number,places=2)=>{
+  const label=Math.abs(v).toFixed(places);
+  if(!Number(label))return v===0?'0':(v<0?'−':'+')+Math.abs(v).toPrecision(1);
+  return (v<0?'−':'+')+label;
+};
+const delta=(v:number)=>signed(v,3)+' pp';
+const ci=(g:Gap)=>g.ci95_pp.map(x=>signed(x,3)).join(' to ');
+
+const groups=[
+  {key:'primary', label:'Primary', base:'/data/rsi/', note:'The original four seeds define the primary estimate.'},
+  {key:'validation', label:'Replication', base:'/data/rsi/validation/', note:'Four new seeds use the same test items and the same training budget.'},
+  {key:'pooled', label:'Combined', base:'/data/rsi/pooled/', note:'All eight attempted seeds, combined for description. This row reuses both groups above.'}
+];
+const studies=groups.map(group=>{
+  const data:Results=JSON.parse(readFileSync('public'+group.base+'matched.json','utf8'));
+  const {step2,step5,change}=data.primary.comparisons;
+const budget=data.runs.find(r=>r.frozen)?.frozen?.total.attempts ?? 0;
+const count=data.paired.length;
+const available=data.runs.filter(r=>r.frozen&&r.updated);
+const {first,total}=data.counts;
+const phrase=(n:number)=>n===1?'one pair':n+' pairs';
+const transferLabels=['Step 2','Step 5'];
+const yieldLabels=['Frozen','Updated'];
+type Row={name:string,one:number,two:number,missing?:boolean}
+const rows=(names:string[],start:number[],end:number[]):Row[]=>{
+  if(names.length!==start.length || start.length!==end.length)throw Error('Unmatched score rows');
+  return names.map((name,i)=>({name,one:start[i],two:end[i]}));
+};
+const seedRows=rows(data.paired.map(s=>'Seed '+s),step2.seed_pp,step5.seed_pp);
+const suiteRows=rows(data.suites.map(n=>n.replace('_IMG',' IMG')),step2.suite_pp,step5.suite_pp);
+const yieldRows=(which:'first'|'total'):Row[]=>available.map(r=>({
+  name:'Seed '+r.seed,
+  one:which==='first'?r.frozen!.first.unique:r.frozen!.total.eligible,
+  two:which==='first'?r.updated!.first.unique:r.updated!.total.eligible,
+  missing:!r.paired
+}));
+const shortfalls=data.seeds.filter(s=>!data.paired.includes(s));
+const qualification=shortfalls.length
+  ? 'Only '+count+' of '+data.seeds.length+' pairs supplied both training batches. The comparison excludes seeds '+shortfalls.join(', ')+'.'
+  : 'All '+data.seeds.length+' pairs supplied both training batches.';
+const suiteN=data.eval.take;
+const examples=pretty(suiteN*data.suites.length);
+const rawPanels=[
+  {key:'seeds',name:'Seed pairs',head:'Student gap at step five',result:delta(step5.estimate_pp),
+   detail:'Each row compares two fresh students on the same '+examples+' items. A positive gap favors the updated teacher.',
+   direction:['Frozen ahead','Updated ahead'],legend:transferLabels,items:seedRows,
+   caption:'The average gap was '+delta(step2.estimate_pp)+' at step two. It changed by '+delta(change.estimate_pp)+' over the next three updates. '+qualification},
+  {key:'benchmarks',name:'Benchmarks',head:'Student gap by benchmark',result:delta(step5.estimate_pp),
+   detail:'Each row averages '+phrase(count)+' on '+pretty(suiteN)+' held-out items. All eight suites have equal weight.',
+   direction:['Frozen ahead','Updated ahead'],legend:transferLabels,items:suiteRows,
+   caption:'Numbers are score differences in percentage points. DocVQA gives partial credit for near matches. TruthfulQA uses text alone.'},
+  {key:'programs',name:'Distinct puzzles',head:'Distinct puzzles in the first block',result:pretty(first.unique.frozen)+' → '+pretty(first.unique.updated),
+   detail:'The first 400 attempts per teacher, with the same prompts in both groups. The total includes '+phrase(available.length)+'.',
+   direction:['0','More puzzles'],legend:yieldLabels,items:yieldRows('first'),
+   caption:'Each program had to run, produce a readable image and return a question and answer. I removed repeats before either solver screen.'},
+  {key:'groups',name:'Eligible groups',head:'Groups available for training',result:pretty(total.eligible.frozen)+' → '+pretty(total.eligible.updated),
+   detail:'Totals across '+phrase(available.length)+'. Each teacher had '+pretty(budget)+' attempts. The dashed line marks the six groups each student needed.',
+   direction:['0','More groups'],legend:yieldLabels,items:yieldRows('total'),
+   caption:'A group is one puzzle with both correct and incorrect answers in a fresh set of six samples, after an initial solvability check. '+qualification}
+];
+const partition=(cut:'first'|'total')=>{
+  const categories=[
+    'Output check failed',
+    'Duplicate',
+    'First draw · none correct',
+    'Second draw · none correct',
+    'Second draw · all correct',
+    'Eligible for training'
+  ];
+  const totals=(arm:'frozen'|'updated')=>{
+    let attempted=0;
+    const values=categories.map(()=>0);
+    for(const run of available){
+      const x=run[arm]![cut];
+      const counts=[x.attempts-x.passed,x.passed-x.unique,
+        x.unique-x.solvable,x.all_wrong_second,x.all_correct_second,x.eligible];
+      if(counts.some(n=>!Number.isInteger(n)||n<0) || counts.reduce((a,b)=>a+b,0)!==x.attempts)
+        throw Error('The proposal counts do not partition the full budget');
+      counts.forEach((v,i)=>values[i]+=v);
+      attempted+=x.attempts;
+    }
+    return {values,attempted};
+  };
+  const f=totals('frozen'),u=totals('updated');
+  if(f.attempted!==u.attempted)throw Error('Unequal proposal budgets');
+  return {budget:f.attempted, rows:categories.map((label,i)=>({
+    label, frozen:f.values[i], updated:u.values[i], difference:u.values[i]-f.values[i]
+  }))};
+};
+const firstCut=partition('first'),fullCut=partition('total');
+const profile=JSON.parse(readFileSync('public'+group.base+'stability.json','utf8')).matched.step5;
+const affected=profile.items-profile.no_change;
+const itemRows=[
+  {label:'Frozen only',n:profile.negative_only,marker:'frozen'},
+  {label:'Either side',n:profile.both_signs,marker:'both'},
+  {label:'Updated only',n:profile.positive_only,marker:'updated'},
+];
+return {...group, step5, count, attempted:data.seeds.length, rawPanels, firstCut, fullCut, profile, affected, itemRows};
+});
+const intervals=studies.map(s=>s.step5.ci95_pp);
+const limit=Math.max(.75,Math.ceil(4*Math.max(...intervals.flat().map(x=>Math.abs(x))))/4);
+const point=(x:number)=>50+x*50/limit;
+const totals=studies.map(s=>s.rawPanels);
+const us=studies.map(s=>({...s, x:point(s.step5.estimate_pp), lo:point(s.step5.ci95_pp[0]), hi:point(s.step5.ci95_pp[1])}));
+const panels=studies[0].rawPanels.map((panel,i)=>{
+  const all=totals.map(result=>result[i]);
+  const diverging=i<2;
+  const max=Math.max(...all.flatMap(group=>group.items).flatMap(r=>[Math.abs(r.one),Math.abs(r.two)]),diverging ? .25 : 6);
+  const end=diverging?Math.ceil(max*4)/4:Math.ceil(max/5)*5;
+  const pos=(v:number)=>diverging?(v/end+1)*50:v/end*100;
+  const display=(v:number)=>diverging?signed(v):pretty(v);
+  return {key:panel.key,name:panel.name,choices:all.map((choice,k)=>({
+    ...choice,group:studies[k].key,diverging,end,zero:pos(0),threshold:pos(6),lines:choice.items.map(r=>{
+    const a=pos(r.one),b=pos(r.two);
+    return {...r,a,b,left:Math.min(a,b),width:Math.abs(a-b),d1:display(r.one),d2:display(r.two)};
+  })}))};
+});
+---
+<figure class="mt-study" id="matched" aria-labelledby="mt-caption">
+  <figcaption id="mt-caption">What changed by the fifth update?</figcaption>
+  <fieldset class="mt-cohorts">
+    <legend class="sr-only">Select a group of runs to explore</legend>
+    <div class="mt-caption">Select a row to explore its results. Each line spans the 95% bootstrap interval for the student gap at step five.</div>
+    <div class="mt-scale" aria-hidden="true">
+      <span>Training seeds</span>
+      <span><i>−{limit}</i><i>0</i><i>+{limit}</i></span>
+      <span>Gap &amp; interval (pp)</span>
+    </div>
+    {us.map((s,index)=><Fragment>
+      <input type="radio" name="mt-cohort" class="sr-only" value={s.key} id={'mt-cohort-'+s.key} checked={index===0} aria-controls="mt-focus"/>
+      <label class="mt-option" for={'mt-cohort-'+s.key}>
+        <span class="mt-series">{s.label}<small>{s.count} of {s.attempted} pairs</small></span>
+        <span class="mt-range" aria-hidden="true">
+          <i class="mt-band" style={'left:'+pc(point(-.5))+'%;right:'+pc(point(-.5))+'%'}></i>
+          <i class="mt-mid"></i>
+          <i class="mt-whisker" style={'left:'+pc(s.lo)+'%;width:'+pc(s.hi-s.lo)+'%'}></i>
+          <i class="mt-estimate" style={'left:'+pc(s.x)+'%'}></i>
+        </span>
+        <span class="mt-gap">{delta(s.step5.estimate_pp)}<small>{ci(s.step5)}</small></span>
+      </label>
+    </Fragment>)}
+    <div class="mt-key"><span class="mt-swatch" aria-hidden="true"></span>±0.5 percentage points around zero. Positive gaps favor the updated teacher.</div>
+    <fieldset class="mt-controls" id="mt-focus">
+    <legend class="sr-only">Compare students or inspect what each teacher supplied</legend>
+    {panels.map((p,i)=><Fragment>
+      <input class="sr-only" type="radio" name="matched-view" value={p.key} id={'mt-select-'+p.key} checked={i===0} aria-controls={'mt-panel-'+p.key}/>
+      <label for={'mt-select-'+p.key}>{p.name}</label>
+    </Fragment>)}
+     {panels.map(metric=>
+      <div class="mt-panel" id={'mt-panel-'+metric.key} role="group" aria-label={metric.name}>
+        {metric.choices.map(p=><div class="mt-part" data-cohort={p.group}>
+        <div class="mt-section"><span>{p.head}</span><b>{p.result}</b></div>
+        <div class="mt-sub">{p.detail}</div>
+        <div class="mt-matrix" role="table" aria-label={p.head}>
+          <div class="mt-row mt-header" role="row">
+            <span role="columnheader">{p.key==='benchmarks'?'Suite':'Pair'}</span>
+            <span role="columnheader" class="mt-axis">
+              <span class="sr-only">{p.diverging?'Updated minus frozen in percentage points':'Number of puzzles'}</span>
+              <span aria-hidden="true">{p.diverging?'−'+p.end:'0'}</span>
+              {p.diverging && <span aria-hidden="true">0</span>}
+              <span aria-hidden="true">{p.diverging?'+'+p.end:p.end}</span>
+            </span>
+            {p.legend.map((label,i)=><span role="columnheader" class="mt-cell"><i aria-hidden="true" class={i?'mt-end':'mt-start'}></i>{label}</span>)}
+          </div>
+          {p.lines.map(r=>
+            <div class="mt-row" role="row">
+              <span role="rowheader">{r.name}{r.missing && <span class="sr-only">, ineligible for transfer</span>}</span>
+              <span class="mt-track" role="cell">
+                <span class="sr-only">{p.diverging?'Difference':'Count'}</span>
+                <span aria-hidden="true" class="mt-zero" style={'left:'+pc(p.zero)+'%'}></span>
+                {p.key==='groups' && <span aria-hidden="true" class="mt-threshold" style={'left:'+pc(p.threshold)+'%'}></span>}
+                <span class="mt-line" style={'left:'+pc(r.left)+'%;width:'+pc(r.width)+'%'}></span>
+                <i class="mt-start" style={'left:'+pc(r.a)+'%'}></i>
+                <i class="mt-end" style={'left:'+pc(r.b)+'%'}></i>
+              </span>
+              <span class="mt-cell" role="cell">{r.d1}</span>
+              <span class="mt-cell mt-result" role="cell">{r.d2}</span>
+            </div>)}
+        </div>
+        <div class="mt-note">{p.caption}</div>
+        </div>)}
+      </div>)}
+  </fieldset>
+    {studies.map(s=>
+      <div class="mt-part mt-files" data-cohort={s.key}>
+        <details class="mt-supply mt-affected" data-affected={s.affected}>
+          <summary>Which teacher led on the {s.affected} questions that changed score?</summary>
+          <div>At step five the sources tied on {pretty(s.profile.no_change)} questions in every pair. Each mark below stands for one of the remaining questions.</div>
+          <div class="mt-item-bars">
+            {s.itemRows.map(r=><div class="mt-item-row" data-side={r.marker}>
+              <span>{r.label}</span>
+              <span class="mt-item-marks" aria-hidden="true">{Array.from({length:r.n},()=> <i></i>)}</span>
+              <b>{r.n}</b>
+            </div>)}
+          </div>
+          <div>“Either side” means the updated teacher's student scored higher on that question for one seed and lower for another. “Only” allows ties on other seeds. Across {s.count} pairs, {s.profile.single_fit} questions changed in a single pair and {s.profile.multi_fit} in several.</div>
+        </details>
+        <details class="mt-supply">
+          <summary>Where did the other proposals go?</summary>
+          <div>Each attempt ends in one row. Both draws use six answers. The second draw requires at least one success and one failure. Δ is updated minus frozen.</div>
+          {[s.firstCut,s.fullCut].map((cut,index)=>
+            <table>
+              <caption>{index?'All attempts':'First 400 per teacher'} · {pretty(cut.budget)} per source</caption>
+              <thead><tr><th scope="col">Outcome</th><th scope="col">Frozen</th><th scope="col">Updated</th><th scope="col" aria-label="Difference">Δ</th></tr></thead>
+              <tbody>{cut.rows.map(row=>
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{pretty(row.frozen)}</td><td>{pretty(row.updated)}</td>
+                  <td>{row.difference>0?'+':''}{pretty(row.difference).replace('-','−')}</td>
+                </tr>)}</tbody>
+            </table>)}
+          <div>The first 400 proposals are included in the full budget. The filters run in order, so a duplicate never reaches the solver.</div>
+        </details>
+        <div>{s.note}</div>
+        <div class="mt-links">
+          <a href={s.base+'matched-seeds.csv'}>Seed results (CSV)</a>
+          <a href={s.base+'matched-suites.csv'}>Suite results (CSV)</a>
+          <a href={s.base+'matched.json'}>Full tables (JSON)</a>
+          <a href={s.base+'matched-patterns.json'}>Score counts</a>
+          <a href={s.base+'visual-patterns.json'}>Visual counts</a>
+          <a href={s.base+'masked-review.json'}>Masked review</a>
+          <a href={s.base+'stability.json'}>Item changes</a>
+        </div>
+      </div>)}
+  </fieldset>
+</figure>

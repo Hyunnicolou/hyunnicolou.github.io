@@ -120,8 +120,13 @@ const keywords=(p:Note)=>[p.data.title,p.data.topic,p.data.description,...p.data
       </li>
       <li>
         <h3><a href="/rsi/">Recursive self-improvement</a></h3>
-        <p>My updated teacher produced 71 distinct runnable puzzles against 29 for the frozen teacher. Across 3,200 questions their students traded 82 wins for 82 losses.</p>
-        <div class="paths"><a href="/notes/rsi-teacher/">Teacher study</a><a href="/rsi-teacher-transfer.pdf" aria-label="One-page teacher study (PDF)">PDF</a><a href="/rsi/lab/" aria-label="Test a baseline in the RSI lab">Lab</a><a href={projects.rsi.source} aria-label="GitHub repository for RSI Controls">GitHub <span aria-hidden="true">↗</span></a></div>
+        <p>I tested one link in a recursive improvement loop. I trained 16 students for five updates each. The fitted teacher produced more runnable puzzles in all eight pairs. Its student won once, tied once and trailed six times.</p>
+        <div class="paths"><a href="/rsi/#matched">Compare eight pairs</a><a href="/notes/rsi-teacher/">Teacher study</a><a href="/rsi-teacher-transfer.pdf" aria-label="One-page teacher study (PDF)">PDF</a><a href="/rsi/lab/" aria-label="Test a baseline in the RSI lab">Lab</a><a href={projects.rsi.source} aria-label="GitHub repository for RSI Controls">GitHub <span aria-hidden="true">↗</span></a></div>
+      </li>
+      <li>
+        <h3><a href="/research/#self-evolution">Self-evolution in open environments</a></h3>
+        <p>When a familiar tool changes, can an agent learn from the consequences of its actions and still do what it learned before? I want to measure how quickly it adapts and what it forgets.</p>
+        <div class="paths"><a href="/research/#self-evolution">Open research question</a></div>
       </li>
       {notes.some(p=>p.id==='automated-factor-research') && <li>
         <h3><a href="/notes/automated-factor-research/">Automated factor research</a></h3>

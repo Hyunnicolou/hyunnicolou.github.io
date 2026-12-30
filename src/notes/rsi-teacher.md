@@ -1,6 +1,6 @@
 ---
 title: "A Better Teacher, a Better Student?"
-description: "I tracked 71 versus 29 runnable puzzles through two rounds of filtering. The students split 164 changes evenly, after five optimizer updates versus two."
+description: "A teacher wrote 71 runnable puzzles against 29. I matched the training budget across eight new student pairs. Only 21 of 1,024 test questions ever changed score."
 topic: "RSI"
 tags: ["recursive self-improvement","model training","Qwen3-VL","4B","teacher","student","self-play","LoRA","negative results","paired bootstrap"]
 date: 2026-12-27
@@ -9,36 +9,176 @@ draft: false
 dataFigure: "rsi"
 ---
 
-I trained a 4B model to write visual puzzles. In 400 attempts it produced **71 distinct runnable puzzles**. The frozen model produced **29**. I trained a fresh student on each teacher’s output. The updated teacher’s student finished 0.036 percentage points behind, despite getting five optimizer updates to the other student’s two.
+In my first run, a trained teacher wrote **71 distinct runnable puzzles** in 400 attempts. With the same budget, the frozen teacher wrote **29**. The students got almost the same score. I had also given one student five optimizer updates and its partner only two. I couldn't tell how much the source of the puzzles mattered.
 
-Where did the extra 42 puzzles go? In the first screening pass, the solver missed every attempt on 22 more puzzles and got every answer right on 16 more. That leaves a net gain of four puzzles with both successes and failures, the combination my training rule needed.
+I repeated the comparison with eight pairs of fresh students. I gave each student six puzzles, twelve answers and exactly five updates. The fitted teacher produced more runnable puzzles in every pair. Its student scored higher in **one pair**, tied in one and scored lower in six.
 
-*Expanded 29 December 2026. [One-page brief (PDF)](/rsi-teacher-transfer.pdf) · [Selection counts (CSV)](/data/rsi/teacher-funnel.csv) · [Benchmark scores (JSON)](/data/rsi/teacher.json)*
+On the four seeds I chose for the main comparison, changing the teacher moved the student's score by **−0.112 percentage points**. On four new training seeds, the gap was **−0.195**. I would use the fitted teacher to fill a queue of candidate puzzles. For a student with only six puzzles to study, I have little reason to prefer that source.
 
-## How the teacher got to 71
+*Updated 30 December 2026 · [One-page brief (PDF)](/rsi-teacher-transfer.pdf) · [Methods](/data/rsi/matched-methods.md) · [Original 71 vs. 29 experiment](#where-the-71-and-29-came-from)*
 
-I used [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) in two roles. The teacher wrote a program to draw a puzzle and print a question and answer. The solver saw the image and question. I wanted a teacher that could find problems just difficult enough for the solver to learn from.
+In **recursive self-improvement (RSI)**, an improvement feeds back into the process that makes the next improvement. Here the chain ends with a fresh student. I never asked that student to teach its successor. The experiment tests a possible link in the loop and leaves recursion unproven. I keep [self-evolution through feedback from an open environment](/research/#self-evolution) as a separate research question.
 
-In a preliminary search, 560 attempts yielded 86 distinct runnable puzzles. A frozen solver got at least one answer right on 36. I fitted a low-rank adapter to the code for 17 puzzles that produced mixed results and five that the solver always answered correctly. Each mixed example received three times the weight of an easy one. The teacher had six optimizer updates. Its training objective rewarded reproducing selected programs. It never received a reward for improving a new student’s test score.
+<!--matched-->
 
-I then gave both teachers the same generation seed and 50 attempts in each of eight categories. I could extract code from every response. The large difference appeared when I ran the programs and checked their output.
+## What the equal-step control isolates
 
-| Check | Frozen | Updated |
+Imagine a teacher supplies twelve usable puzzles and another supplies six. If I train on everything, the first student gets twice as much practice. If I sample six from each, I ask a narrower question. Given the same number of examples and optimizer updates, which source makes a better training batch?
+
+Each seed starts from [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct). I ask the model to write 560 programs that draw and label visual puzzles, then fit a low-rank adapter to a subset. A program gets more weight if a frozen solver sometimes succeeds and sometimes fails. The teacher learns to reproduce selected programs. Its loss has no term for how a student will perform on a future question.
+
+I give the frozen and fitted teachers the same 1,200 prompts in the same order. I report the first 400 separately so that the budget matches the [original pilot](#where-the-71-and-29-came-from). The frozen solver samples six answers per distinct puzzle. If it gets at least one right, I sample six more at a higher temperature. A correct answer and a mistake in this second draw make the puzzle eligible.
+
+I sample six eligible puzzles per teacher, without replacement. Each supplies its shortest correct answer and shortest incorrect answer. For each pair of students I restore exactly the same new adapter weights, clear optimizer state and use the same learning-rate schedule. Both students see their own twelve answers at every update. Step two is a checkpoint on the way to step five.
+
+The loss pushes up the mean log probability of a correct answer and pushes down that of a mistake with one quarter of the weight. A quadratic penalty limits how far individual token log probabilities can move from their starting values. [The methods appendix](/data/rsi/matched-methods.md) gives the loss, learning rates, truncation rules and model revision.
+
+This design lets the source change which topics appear, how hard they are and how long the answers are. It deliberately discards the chance to train on every extra puzzle. A teacher that saves generation time or supplies a bigger curriculum could still be useful even if the six-puzzle comparison comes out flat.
+
+### What counts as transfer
+
+I reserved 128 fresh items from each of eight benchmarks. I excluded the 150 development and 400 earlier test positions in every suite. I also checked the selected images for duplicate pixels. The test uses short direct answers, with up to 64 generated tokens. The earlier pilot allowed reasoning and used different items. I compare students **within** each experiment.
+
+I chose a half-point margin before the main fits. On this scale, half a percentage point is roughly five fully correct answers in 1,024. DocVQA gives partial credit. Each suite gets the same weight.
+
+For the interval, I resample complete training pairs and resample items inside each benchmark. The same items stay together for both students, all seeds and both checkpoints. The four replication seeds see the same test. They give a second set of training draws and no additional test questions.
+
+## Five updates each
+
+The students in a pair saw the same held-out questions. I subtracted the score of the student trained on the frozen teacher's puzzles from the score of its partner. A positive gap favors the fitted teacher. The columns give student scores, averaged over the eight benchmarks first and then over training seeds.
+
+| At update five | Frozen source | Updated source | Gap (pp) | 95% interval (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| Primary, four seeds | 76.604% | 76.492% | −0.112 | −0.439 to +0.171 |
+| Replication, four new seeds | 76.623% | 76.427% | −0.195 | −0.610 to +0.171 |
+| All eight, descriptive | 76.613% | 76.460% | −0.154 | −0.408 to +0.078 |
+
+I calculated the gaps before rounding. The first interval fits inside my prespecified band of −0.5 to +0.5 points. The replication interval extends past the lower edge. Both intervals include zero and exclude a half-point gain. **A small penalty remains plausible.** The replication leaves room for a larger one. I would not declare the sources interchangeable across new training runs.
+
+A tempting shortcut would have reversed the headline. At update two the replication favored the fitted teacher by 0.146 points. At update five it favored the frozen teacher by 0.195. The estimated change was −0.342 points, with a 95% interval from −0.854 to +0.098. In the primary group the gap moved from −0.049 to −0.112. All these students followed a five-step schedule. Stopping early on the most flattering number would change the question after seeing the answers.
+
+### Can a student learn the lesson and still miss the test?
+
+Seed 3019 makes that distinction concrete. On its own twelve training answers, the student of the updated teacher raised the average log probability per token of correct answers by 0.010 and lowered that of mistakes by 0.478 relative to the untuned model. Its separation between the two grew by **0.489**. The other student's separation grew by **0.011**. On the held-out test the first student trailed by 0.049 points.
+
+Most of that training signal came from pushing down the particular mistakes the student had seen. The two students learned from different answers, so I cannot rank their abilities from the sizes of these shifts. Stronger separation on a batch can coexist with almost no change in the answers a model actually gives elsewhere.
+
+Equal steps also leave room for different amounts of text. For seed 2268, one set of twelve completions used 6,650 tokens per step. The other used 3,043. Those two students tied at step five. I checked all 80 updates and 960 example presentations. No student sequence was truncated. Matching tokens, topics or difficulty would require a different sampling rule.
+
+[Per-seed scores and token counts](/data/rsi/matched-seeds.csv) · [Replication seeds](/data/rsi/validation/matched-seeds.csv) · [Training exposure](/data/rsi/exposure-check.json)
+
+## Twenty-one questions carried the entire gap
+
+Across all eight pairs, the two students earned equal credit on **1,003 of the 1,024 questions in every run**. Of the remaining 21 questions, two only ever favored the updated teacher, eleven only ever favored the frozen teacher and eight went in both directions. Nine changed in just one pair. No question consistently favored the same teacher across all eight pairs.
+
+| Updated student's score relative to its partner | Higher | Lower | Equal |
+| --- | ---: | ---: | ---: |
+| Primary | 8 | 13 | 4,075 |
+| Replication | 8 | 16 | 4,072 |
+| Combined | 16 | 29 | 8,147 |
+
+These are comparisons of a seed and a question. The 8,192 cells reuse the same test. Ties mean equal credit and can include two different wrong answers. The score gap also depends on how much credit changed, particularly on DocVQA.
+
+That concentration helps explain two seemingly different statistical answers. If I treat these exact 1,024 questions as fixed, the eight seed differences lean negative. A two-sided sign-flip check gives *p* = 0.046875 under sign symmetry. A separate seed-only *t* interval runs from −0.287 to −0.020 points. Both figures describe the combined group and the fixed test.
+
+I also want to know how the result might change with a fresh sample of questions from those same eight benchmarks. In the paired bootstrap, a question can be drawn several times or left out entirely. With only 21 questions contributing to the difference, which questions appear matters. The combined interval then reaches +0.078 points. I use the prespecified four-seed result and its joint uncertainty for the main conclusion.
+
+Leaving out one benchmark at a time kept the primary estimate between −0.156 and −0.072 points. The largest losses were on MathVista and AI2D, both −0.391. ScienceQA with images favored the updated source by 0.195. Each suite had just 128 items, so I treat this breakdown as a way to locate changes.
+
+[Item stability across eight pairs](/data/rsi/pooled/stability.json) · [Primary suite scores](/data/rsi/matched-suites.csv) · [Replication suite scores](/data/rsi/validation/matched-suites.csv)
+
+### How much can a baseline move on its own?
+
+I ran the untouched base model before and after evaluation on each device. On one device, six answer strings changed and one score changed. On the other, eight strings changed with no change in credit. The two closing passes differed on two scored items, or 0.195 points.
+
+That variation is large enough to matter for a result this small. Both members of each pair ran on the same device. Matching each pair to its own starting base gives gains of 0.225 points for the frozen source and 0.113 for the updated source in the primary group. Subtracting the same reference from both members leaves the teacher gap unchanged. Repeating the base cannot tell me exactly how variable the student decodes would be.
+
+[Repeat and cross-device checks](/data/rsi/anchor-check.json)
+
+## More puzzles passed, but a smaller share qualified
+
+I first counted what a fixed generation budget buys. In the first 400 attempts per seed, the frozen teacher produced 51 distinct runnable puzzles on average. The updated teacher produced 89. That repeats the direction of [the 71 versus 29 pilot](#where-the-71-and-29-came-from) across a fresh set of training draws.
+
+| Four primary seeds | Frozen | Updated | Change |
+| --- | ---: | ---: | ---: |
+| Attempts | 4,800 | 4,800 | 0 |
+| Passed execution and output checks | 766 | 1,350 | +584 |
+| Removed as duplicates | 230 | 402 | +172 |
+| Distinct runnable puzzles | 536 | 948 | +412 |
+| At least one correct answer in draw one | 262 | 431 | +169 |
+| Both successes and failures in draw two | 86 | 137 | +51 |
+| Sampled for the four students | 24 | 24 | 0 |
+
+The extra 412 distinct puzzles split three ways. The count with zero correct answers on the first draw rose by 243. The next draw produced a uniform result, all successes or all failures, on 118 more. That leaves 51 more eligible puzzles. These are differences in counts across pools. The same generation prompt can produce two entirely different diagrams.
+
+The updated teacher supplied more eligible groups for all four seeds. At a fixed proposal budget, the gain was **59%**, from 86 to 137. If I start counting after deduplication, the eligible share actually fell from **16.0% to 14.5%**. Most of the advantage was already there by the time I knew whether the code would run.
+
+I would care about the first rate if I were paying to generate puzzles. The second matters when checking each new puzzle is expensive. Neither tells me whether a student learns more from its six examples.
+
+The replication gave me a useful counterexample. Its four fitted teachers produced 1,018 distinct puzzles against 564 and supplied 152 eligible groups against 89. But at seed 5021 the count of distinct puzzles rose from 149 to 240, the number the solver could answer at least once rose from 78 to 96, and **eligible groups fell from 35 to 33**. A larger pool does not guarantee more mixed outcomes even with the solver held fixed.
+
+## When a mixed result means a bad question
+
+Consider a diagram that asks for the sum of the squared diagonals of a parallelogram. That is a good exercise if you know two adjacent sides. In one of the selected examples, opposite sides carried different lengths. A solver can alternate between a hit and a miss simply by choosing which labels to trust.
+
+Another puzzle asked for the maximum of an upward-opening quadratic. The plot ended at a finite x-value. The question never said whether to use the plotted range or the entire domain. The first reading gives a number. The second has no maximum.
+
+I asked a single AI reviewer to inspect half of the 96 selected questions. The reviewer saw the shuffled pictures and questions, with the source, program, reference and solver outputs hidden. It recorded a short answer only when it found a defensible reading. I locked the responses before running the original scorer.
+
+| Clear enough to answer | Frozen teacher | Updated teacher |
+| --- | ---: | ---: |
+| Four primary seeds | 8 of 12 | 6 of 12 |
+| Four replication seeds | 9 of 12 | 5 of 12 |
+| Both sets together | 17 of 24 | 11 of 24 |
+
+All **28 proposed answers** passed the scorer. The remaining 20 were abstentions. The reviewer flagged 13 ambiguous problems, four unreadable ones and three with missing information. Counting the 20 as failed labels would confuse two different questions. An abstention tells me that the reviewer couldn't recover a unique answer. It gives me no direct evidence that the stored answer was wrong.
+
+This small audit suggests one reason a mixed solver group might be a poor teaching signal. It covers a selected sample, the reviewer can make mistakes, and even an answerable question can give away the answer in its wording. I did not drop any examples or refit a student after seeing these judgments. To test whether ambiguity matters, I would randomly assign students to equally sized original and independently repaired batches, keeping the underlying problems paired.
+
+[Primary review counts](/data/rsi/masked-review.json) · [Replication review counts](/data/rsi/validation/masked-review.json) · [All 48 judgments in aggregate](/data/rsi/pooled/masked-review.json)
+
+## Does the answer change when the picture changes?
+
+A teacher that writes diagrams might help with visual reasoning without moving a broad benchmark average. I made 128 pairs of pictures across eight families. Both pictures in each pair use identical wording and choices. The correct answer switches. A model earns one point only by getting **both** right.
+
+Try changing the number in the left circle. The six people at the intersection are a distraction. This illustration uses the same rule as one family of test questions.
+
+<!--visual-pair-->
+
+The untouched model got 145 of 256 individual answers right. It solved both halves of just **23 of 128 pairs**. On 99 pairs it got exactly one right. That is why I kept the paired score as a separate diagnostic.
+
+| Both pictures correct at step five | Frozen source | Updated source | Gap (pp) | 95% interval (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| Primary | 16.797% | 16.016% | −0.781 | −3.516 to +1.563 |
+| Replication | 16.016% | 17.188% | +1.172 | −1.172 to +3.906 |
+| All eight, descriptive | 16.406% | 16.602% | +0.195 | −1.855 to +2.148 |
+
+The sign switched. In the primary runs the updated teacher's students gained five paired successes and lost nine. In the replication they gained ten and lost four. This test leaves substantial gains and losses open. It also has a narrow scope. Changing a number in a small, programmatically drawn diagram tests only one part of visual reasoning.
+
+[Paired-picture score counts](/data/rsi/visual-patterns.json) · [Replication counts](/data/rsi/validation/visual-patterns.json)
+
+## Where the 71 and 29 came from
+
+In the original pilot I gave [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) two jobs. The teacher wrote a program that drew a visual puzzle and printed a question and answer. A frozen solver tried to answer using the picture and question. I wanted problems that were just hard enough to learn from.
+
+The teacher’s first 560 attempts yielded 86 distinct runnable puzzles. The solver got at least one of six answers right on 36. I fitted a low-rank adapter to the programs for 17 puzzles with mixed results and five the solver always got right. The mixed puzzles carried three times the weight of the easy ones. The teacher took six optimizer steps. Its objective rewarded reproducing the chosen programs. It received no feedback about a future student’s test score.
+
+I then asked the fitted and frozen teachers for 50 puzzles in each of eight categories, using the same generation seed.
+
+| Original pilot | Frozen | Updated |
 | --- | ---: | ---: |
 | Code extracted | 400 | 400 |
-| Program ran and output passed checks | 42 | 108 |
-| Removed as duplicates | 13 | 37 |
+| Execution and output checks passed | 42 | 108 |
+| Removed as repeats | 13 | 37 |
 | Distinct runnable puzzles | 29 | 71 |
 
-A pass required a successful exit, a readable image within the size limits and nonempty question and answer fields. I dropped a puzzle if its lowercased question repeated, or if its category, answer and coarse image signature matched an earlier puzzle. These checks can’t tell me whether a diagram supports a unique answer.
+A pass required a successful exit, a readable image within the size limits and nonempty question and answer fields. I dropped a puzzle if its lowercased question repeated, or if its category, answer and coarse image signature matched an earlier puzzle. Those checks can’t tell me whether a diagram supports a unique answer.
 
-The updated teacher gained 66 passes and lost 24 more to duplication, leaving **42 additional puzzles**. It actually kept a slightly smaller fraction of its passes, 65.7% against 69.0%. The overall yield rose from 7.25% to 17.75%. The records locate the improvement before deduplication. They don’t separate better programming from better compliance with the output format.
+The updated teacher gained 66 passes and lost 24 more to duplication. That left **42 additional puzzles**. It kept a slightly smaller fraction of its passes, 65.7% against 69.0%. Five frozen and nine updated puzzles reused an earlier question’s wording. Excluding those leaves 24 and 62. That retrospective check can discard different diagrams with the same question and miss paraphrases.
 
-I also checked for recycled questions across rounds. Five frozen and nine updated puzzles reused the exact wording of a question in the 86-puzzle pilot, ignoring case. Excluding those leaves 24 and 62. This retrospective check can discard genuinely different diagrams with the same question. It can also miss paraphrases.
+### The second draw changed which problems survived
 
-## A puzzle gets two chances to qualify
-
-For each distinct puzzle I drew six answers from the frozen solver. I’m comparing counts in two pools here. An individual puzzle in one pool has no natural counterpart in the other.
+I drew six answers per puzzle from the frozen solver at temperature 0.6.
 
 | Correct answers out of six | Frozen | Updated |
 | --- | ---: | ---: |
@@ -46,59 +186,54 @@ For each distinct puzzle I drew six answers from the frozen solver. I’m compar
 | One through five | 4 | 8 |
 | All six | 3 | 19 |
 
-Every puzzle with at least one success advanced. That left 7 and 27 puzzles. Before training, I drew six answers again, with a new seed and a higher sampling temperature, 0.8 after 0.6. I kept a group only if this **second** draw contained both a correct answer and a mistake.
+Of the 42 extra puzzles, the count the solver always missed rose by 22 and the count it always solved rose by 16. That left a net increase of four mixed groups. These are differences between pools. Two puzzles in the same prompt position can ask entirely different questions.
 
-The updated teacher went from eight mixed groups to nine. I matched the puzzle IDs to see what that one-group increase hid. Six stayed mixed, two dropped out and three entered. All three entrants had gone from six correct answers to five. A single miss made each eligible. In the frozen pool the same four groups stayed mixed.
+Every puzzle with at least one successful answer advanced. This left 7 and 27 puzzles. I took six fresh samples at temperature 0.8. A group qualified for training only if the **second** draw contained both a correct answer and a mistake.
 
-There’s a simple reason to expect some movement. If each answer independently succeeds with probability *p*, six draws are mixed with probability 1 − p⁶ − (1 − p)⁶. Even at 90% accuracy, that’s about 47%. This is an illustration. The two draws here used different temperatures, so they can’t measure repeatability under identical conditions.
+The updated teacher went from eight mixed groups to nine. Matching puzzle IDs revealed that six stayed mixed, two dropped out and three entered. Each entrant moved from six correct answers to five. In the frozen pool the same four groups stayed mixed. With independent draws and success probability *p*, the chance of a mixed group is 1 − *p*⁶ − (1 − *p*)⁶. Even at 90% accuracy that’s about 47%. The two temperatures here make this an illustration of sampling variability.
 
-The updated teacher supplied nine training groups spanning five categories, against four spanning two. Per 100 distinct runnable puzzles, that works out to **12.7 versus 13.8** training groups. The larger pool supplied more groups at a similar observed rate. Removing the repeated question texts I found earlier leaves six groups versus three. I haven’t retrained on that subset.
+I ended up with nine qualifying groups in five categories versus four in two. That’s **12.7 versus 13.8 groups per 100 distinct runnable puzzles**. Excluding earlier question texts leaves six groups versus three. I did not retrain on this subset.
 
-## What reached the students
+### How a tie produced a negative score
 
-Both students started from the same base model. I retained up to two distinct correct completions and one incorrect completion per mixed group. The frozen teacher supplied seven positives and four negatives. The updated teacher supplied 17 and nine. I evaluated the final adapters on eight equally weighted benchmarks with 400 items each. I checked that both students saw the same evaluation IDs and reference answers. The 150 development IDs per suite were disjoint from its test IDs. This check cannot rule out pretraining overlap.
+In this first experiment I kept up to two distinct correct completions and one incorrect completion per eligible group. The frozen teacher supplied seven positives and four negatives. The updated teacher supplied 17 and nine. I evaluated the two final student adapters on the same 400 items in each of eight benchmarks. The 150 development IDs in each suite were disjoint from its test IDs.
 
-The updated teacher’s student beat the untuned base by 0.78 percentage points. The frozen teacher’s student beat it by 0.82. Switch the comparison below to see why the choice of baseline changes the story.
+The updated teacher’s student beat the untuned model by 0.78 percentage points. The frozen teacher’s student beat it by 0.82. Switch the comparison to see why the choice of baseline matters.
 
 <!--figure-->
 
-The updated teacher’s student scored **79.087%** against **79.123%** for the frozen teacher’s student. The updated-minus-frozen difference was **−0.036 percentage points**. The recorded 95% interval ran from −0.817 to +0.746 points, using 5,000 bootstrap draws of paired test items within each suite. I trained one student per condition. The interval describes item variation for those two fitted models. It cannot establish equivalence or measure training-seed variation.
+The updated teacher’s student scored **79.087%**, compared with **79.123%** for the frozen teacher’s student. The difference was **−0.036 percentage points**. The original 95% interval ran from −0.817 to +0.746 points over 5,000 bootstrap draws of paired items within each suite. With just one fit per arm, this interval captures item variation only.
 
-I went back to the 3,200 paired scores. The updated teacher’s student won 82 times, lost 82 times and tied 3,036 times. Why does a tie in wins and losses give a nonzero difference? The seven binary-scored suites, including ChartQA with its relaxed accuracy rule, contributed 80 wins and 81 losses. On DocVQA, two gains in normalized edit similarity added 0.0242 score units together. A single loss cost 0.1667. The net change was −1.1425 score units across 3,200 items.
+Across 3,200 answers the updated teacher’s student won 82, lost 82 and tied 3,036. The seven binary-scored suites contributed 80 wins and 81 losses. DocVQA gave partial credit. Two gains in normalized edit similarity added 0.0242 score units together. One loss cost 0.1667. That left a net loss of 1.1425 score units.
 
-Even the sign depends on the benchmark mix. On AI2D the student gained 16 answers and lost 26. On MMBench it gained 12 and lost four. When I left out one suite at a time, the mean difference ranged from −0.327 points without MMBench to +0.316 without AI2D. I keep all eight in the main result. The omissions are a sensitivity check I made after seeing the scores.
+On AI2D the student gained 16 answers and lost 26. On MMBench it gained 12 and lost four. When I left out one suite at a time, the mean difference ranged from −0.327 points without MMBench to +0.316 without AI2D. I kept all eight in the main result.
 
-## Why two epochs gave me two updates or five
+### Why the older comparison couldn’t settle the question
 
-The frozen teacher’s student had 11 examples in its training list. The other had 26. With two passes and an optimizer update every 12 examples, the scheduled counts were 22 and 52 example presentations. Rounding up gives **two updates versus five**, exactly what the run recorded.
+Two passes over 11 and 26 examples gave 22 and 52 presentations. With one optimizer step per 12 examples, rounding up gave **two updates versus five**. The last batches held ten and four examples. Both runs began at 0.000012, but at update two their scheduled learning rates were already **0.00000660** and **0.00001097**. The second checkpoint of the longer run would still have a different history.
 
-There’s a second difference hiding in those counts. The cosine learning-rate schedule stretched or compressed to fit each run. Both runs started at 0.000012. At update two the scheduled rates were already **0.00000660** and **0.00001097**. Both runs ended on partial batches, with ten and four examples scheduled for the final updates. Taking the second checkpoint from a longer run would still leave two different training histories.
+An earlier plan to subsample the larger pool required eight frozen groups. I had four, so it never ran. A comparison with 400 handmade tasks gave the student 299 examples and 50 updates. A second round reached 78.901%, but inherited the previous student and changed the seed, learning rate and update constraint. Those comparisons leave the teacher’s contribution unresolved. The proposed experiment in the December 29 revision of this note became the five-step study above.
 
-I had planned to subsample the larger pool to the smaller pool’s group count. That comparison required at least eight frozen groups. I had four, so it never ran. Equal group counts alone would still allow different numbers of correct completions. A comparison with 400 handmade tasks gave the student 299 examples and 50 updates. A second round reached 78.901%, but it inherited the previous student and changed the seed, learning rate and update constraint. Neither comparison isolates the teacher’s contribution.
+The [pilot selection table](/data/rsi/teacher-funnel.csv) follows the groups through both draws. The [pilot scores](/data/rsi/teacher.json) give the suite totals on a zero-to-one scale. The original runs used rank-32 adapters and the signed objective described in the [methods appendix](/data/rsi/matched-methods.md). The updated teacher’s student saved a direction for the next round. Its initial direction bank was empty and the run recorded zero projection removed.
 
-## What other experiments can tell me
+## A better target for the next teacher
 
-**Can an adaptive generator help at a fixed solver budget?** In [Spatial-Zero, Table 2](https://arxiv.org/pdf/2611.30424v2#page=7), a solver trained for 45 steps scored 48.90 across six benchmarks with fresh tasks from frozen generators. Updating the proposer and coder alongside it raised the mean to 50.53. [RuleZero, Table 3](https://arxiv.org/pdf/2612.23921#page=8) also reports a visual-math gain, from 63.1 to 65.0, with an evolving synthesizer in a shared model. Both preprints follow a learner inside the loop. My question is whether I could hand the resulting teacher to someone with a fresh learner.
+I would give the teacher credit for what happens to a fresh student on **another example of the same skill**. Suppose a program asks for the number of people who belong to exactly one of two clubs. I can generate a second diagram with different counts and a verified answer. The student trains on the first. Its improvement on the second is a candidate teaching signal. A third, sealed set would measure whether optimizing that signal generalizes to new layouts.
 
-**What makes a reusable teacher?** [Sundaram and colleagues, Section 5.2](https://arxiv.org/pdf/2601.18778v3#page=9) sampled 128 math questions per teacher and trained fresh students alongside hard real examples. A teacher rewarded for student progress produced more consistent results on MATH, though some initial-teacher runs did just as well. The curves overlapped more on OlympiadBench. In a separate visual [curriculum study, Table 3](https://arxiv.org/pdf/2612.29446#page=9), rewarding progress on verified questions beat frozen selection by 1.30 points at 8,000 updates. Selecting by uncertainty alone finished slightly below frozen selection. I’d measure progress on independent examples before treating a mixed group as valuable.
+There are two reasons to keep those sets separate. [Sundaram and colleagues, Section 5.2](https://arxiv.org/pdf/2601.18778v3#page=9) tested new students with 128 questions sampled from each teacher, mixed with real math problems. Their trained teacher produced more consistent results on MATH, while the curves overlapped more on OlympiadBench. A teacher can become more reliable on the distribution that supplies its reward.
 
-**Can a stronger training set fail to transfer?** [VisualSphinx, Table 2](https://arxiv.org/pdf/2505.23977v2#page=13) raised a 7B model’s score on its own puzzle benchmark from 29.30 to 55.94, while VisuLogic moved from 24.40 to 26.50. [Enigmata, Section 5.4](https://arxiv.org/pdf/2505.19914#page=8) found that increasing puzzle data at a fixed checkpoint helped on related puzzles and eventually hurt performance outside that distribution. [SPARQ](https://arxiv.org/pdf/2506.06499#page=5) found more distinct skill combinations under a diversity objective, yet the simpler static sampler scored 47% against 44% on MATH. My five categories provide a reason to measure coverage. They give me no estimate of its value.
+A second risk is overspecialization. At the same 150-step checkpoint, [Enigmata, Section 5.4](https://arxiv.org/pdf/2505.19914#page=8) found that adding more puzzle data improved performance on related puzzles. At higher doses, performance on other tasks slipped. I would measure both outcomes before deciding how much of a curriculum to replace.
 
-One failure mode deserves an explicit check. The [MM-Zero ablation](https://arxiv.org/pdf/2603.09206#page=9) found examples that put the answer in the image when solvability was rewarded too strongly. I haven’t established that this happened here. I’d audit a blinded sample for answer leakage and ambiguous diagrams, and compare against a solver that only sees the question.
+The next comparison I would run is a small factorial experiment. Cross the source of the puzzles with the number of updates while holding the number of distinct puzzles fixed. Give the shorter run its own schedule, or use one fixed learning rate for both durations. That would estimate whether the source advantage changes with training time. The current step-two checkpoint records a point on a five-step schedule. It cannot tell me what a separate two-step training policy would do.
 
-## The matched test I would run
+A test of recursion would go one step further. I would let a student write the next round of puzzles, then compare it with a teacher reset to the original model at every round. I would hold generation and training budgets fixed and give each generation fresh test items. The key measurement would be how the performance difference evolves over generations when only one line can inherit the improvement.
 
-I’d keep two separate results. For **yield**, rerun the entire pipeline with 400 attempts per teacher and publish every pair of counts, including runs with no usable groups. For **transfer**, ask whether switching the source of a fixed-size training set changes a fresh student’s score. This is a proposed experiment.
+## Reproduce the comparison
 
-1. **Build paired pools.** Pair the prompt schedule and sampling seeds across teachers. Repeat teacher fitting and generation independently across seed pairs. Freeze a larger generation budget for the transfer study using a separate feasibility pilot. Draw six eligible groups uniformly without replacement per teacher. Report every shortfall. The transfer comparison applies only to pairs where both teachers can supply six groups.
-2. **Make one full batch.** Take one correct and one incorrect completion per group. Each arm now has six distinct problems and 12 examples with the same signed weights. Reuse that batch for five updates. This deliberately changes the original recipe to match exposure. Report token counts and generation cost separately. Equal steps needn’t cost equal compute, a distinction discussed by [Shallue and colleagues](https://www.jmlr.org/papers/volume20/18-789/18-789.pdf#page=11).
-3. **Pair the training runs.** Clone the starting weights and adapter initialization, reset AdamW, disable projection in both arms and use the same five-step cosine schedule. Save steps two and five from each trajectory. Compare teachers at step five as the primary test. Compare them at step two and report how the gap changes from two to five as secondary checks. Never select the better checkpoint after seeing the test.
-4. **Keep an independent test.** Lock a minimum useful effect, seed count and scoring rule using pilot variance before opening a new test set. Report every paired difference. Resample independent seed pairs and matched items within suites, following the distinction in [MultiBERTs](https://arxiv.org/pdf/2106.16163#page=6). If several students share a teacher fit, keep them together when resampling that fit.
+To check the central estimate, download the [analysis script](/data/rsi/paired.py) and [joint score counts](/data/rsi/matched-patterns.json) into one folder. With NumPy installed, run `python3 -B paired.py matched-patterns.json`. Look for `step5` under `comparisons`. Repeating the calculation with the [replication file](/data/rsi/validation/matched-patterns.json) gives the second row of the table. The [combined file](/data/rsi/pooled/matched-patterns.json) reuses both groups.
 
-A persistent advantage at five steps would support better transfer under that selection rule. A narrow interval within a predefined equivalence margin would support similar transfer. A wide interval spanning both useful gains and losses would leave the question open. That last distinction matters most for this pilot. I can trace how the teacher produced more training material. I still don’t know which teacher I’d choose for a new student with five updates to spend.
+To reproduce the count of 21 affected questions, run [stability.py](/data/rsi/stability.py) with the combined file and `paired.py` alongside it. The counts preserve which scores co-occurred, without identifying an item. An item with zero difference in every pair contributes to `no_change` even when both students got the question wrong.
 
-## Training and audit notes
+I checked the original responses against the scoring functions, then restored the saved observations and regenerated the tables in a clean working directory. All 23 exported files matched, comparing JSON values and CSV bytes. That check repeats scoring and analysis. A new training run would also have to regenerate the teacher programs, solver draws and student weights.
 
-I used rank-32 LoRA for both roles. The teacher used two epochs of weighted next-token prediction at an initial learning rate of 0.00002. The students used AdamW, weight decay 0.01 and a cosine floor of one tenth the initial rate. I multiplied the negative mean completion log probability by +1 for a correct answer or −0.25 for an incorrect one. Both objectives added 0.05 times half the mean squared difference in token log probabilities from the frozen reference, clipping differences to ±2.5. The student of the updated teacher saved a direction for the next round. Its initial direction bank was empty and the run recorded zero projection removed.
-
-The [selection table](/data/rsi/teacher-funnel.csv) reports count differences as updated minus frozen. The four overlap rows partition the puzzles that passed screening. The example rows count individual completions. The [suite table](/data/rsi/teacher.json) gives the ingredients for the paired score arithmetic on a zero-to-one scale. These aggregates cannot reconstruct the bootstrap samples or retrain the adapters. The reanalysis uses existing runs. The [next study](/notes/rsi-two-questions/) gives a frozen model two questions to spend.
+[Primary tables](/data/rsi/matched.json) · [Replication tables](/data/rsi/validation/matched.json) · [Combined tables](/data/rsi/pooled/matched.json) · [Loss, data splits and execution details](/data/rsi/matched-methods.md)

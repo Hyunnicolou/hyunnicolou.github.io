@@ -72,9 +72,21 @@ Each series includes a GitHub repository, pinned release, source ZIP, results, p
 
 Enumerate all 16 rules in the two-probe task and check controls from six studies, including the negative results.
 
-The [six research notes](https://hyunnicolou.github.io/rsi/) include pilot comparisons that lost to a simpler method. The [three-page brief](https://hyunnicolou.github.io/rsi-research-brief.pdf) links to the notes and the evidence tables. These are retrospective analyses. The [aggregate data](public/data/rsi/) omit unpublished test materials, model transcripts and raw logs.
+The [matched teacher study](https://hyunnicolou.github.io/notes/rsi-teacher/) tests one transfer in a possible recursive loop. Across eight training pairs the fitted teacher produced more eligible puzzles in seven, but its student finished ahead in only one. The [interactive comparison](https://hyunnicolou.github.io/rsi/#matched), [one-page brief](https://hyunnicolou.github.io/rsi-teacher-transfer.pdf) and [methods](public/data/rsi/matched-methods.md) document the main result and a replication on the same held-out items. Learning from feedback in an open environment belongs to [a separate question about self-evolution](https://hyunnicolou.github.io/research/#self-evolution).
 
-To check the arithmetic offline, use Python 3.10 or later. The first command reads the six separate files. The second reads the combined [download](https://hyunnicolou.github.io/data/rsi.json) produced by the site build.
+Use Python 3.10+ and NumPy to reproduce the estimates from paired score counts. The primary and replication files represent distinct training seeds. The pooled file reuses both sets.
+
+```sh
+cd public/data/rsi
+python3 -B paired.py matched-patterns.json
+python3 -B paired.py validation/matched-patterns.json
+python3 -B paired.py pooled/matched-patterns.json
+python3 -B stability.py pooled/matched-patterns.json
+```
+
+The [six research notes](https://hyunnicolou.github.io/rsi/) include pilot comparisons that lost to a simpler method. The [three-page brief](https://hyunnicolou.github.io/rsi-research-brief.pdf) links to the notes and the evidence tables. The six original analyses were retrospective. The follow-up used a plan recorded before the main teacher fits. The [aggregate data](public/data/rsi/) omit unpublished test materials, model transcripts and raw logs.
+
+From the repository root, to check the original six tables offline, use Python 3.10 or later. The first command reads the six separate files. The second reads the combined [download](https://hyunnicolou.github.io/data/rsi.json) produced by the site build.
 
 ```sh
 python3 -B public/data/rsi/check.py
